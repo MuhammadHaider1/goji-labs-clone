@@ -1,5 +1,5 @@
-import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { stripVTControlCharacters } from 'node:util';
@@ -59,44 +59,6 @@ async function post(url, headers, body, service) {
   }
 }
 
-function openCodePlan(temp, provider, task) {
-  // Export only committed context. The private CLI has no Git metadata, shell tool or publish credentials.
-  const view = join(temp, 'source');
-  const home = join(temp, 'home');
-  const configDir = join(home, '.config', 'opencode');
-  mkdirSync(view);
-  mkdirSync(configDir, { recursive: true });
-  git(['checkout-index', `--prefix=${view}/`, '-z', '--stdin'], {
-    input: git(['ls-files', '-z', '--', 'src/', 'ARCHITECTURE.md']),
-  });
-  const permissions = [
-    { action: '*', resource: '*', effect: 'deny' },
-    ...['read', 'glob', 'grep'].map(action => ({ action, resource: '*', effect: 'allow' })),
-  ];
-  writeFileSync(join(configDir, 'opencode.json'), JSON.stringify({
-    update: 'disable', lsp: false, formatter: false, snapshots: false,
-    agents: { jira: { mode: 'primary', system: rules, permissions } },
-  }));
-  const result = spawnSync('opencode', [
-    'run', '--standalone', '--agent', 'jira', '--model', `${provider.name}/${provider.model}`,
-    '--format', 'json', `${rules}\n\n${planFormat}\n\nJira task (JSON):\n${task}`,
-  ], {
-    cwd: view, env: { HOME: home, PATH: env.PATH, CI: 'true', [provider.key]: env[provider.key] },
-    encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 480_000,
-    killSignal: 'SIGKILL', maxBuffer: 16 * 1024 * 1024,
-  });
-  if (result.status !== 0) {
-    const detail = (result.stderr ?? '').trim().split('\n').slice(-2).join(' | ').slice(0, 240);
-    throw new Error(`OpenCode did not finish${detail ? `: ${detail}` : ''}`,
-      { cause: result.error?.code ?? result.signal ?? result.status });
-  }
-  const events = result.stdout.trim().split('\n').filter(Boolean).map(line => JSON.parse(line));
-  const parts = events.filter(event => event.type === 'text').map(event => event.part);
-  const last = parts.at(-1);
-  if (!last || events.some(event => event.type === 'error')) throw new Error('No completed OpenCode response.');
-  return parts.filter(part => part.messageID === last.messageID).map(part => part.text).join('');
-}
-
 async function complete(provider, system, user, maxTokens) {
   const messages = [{ role: 'user', content: user }];
   let text;
@@ -125,14 +87,15 @@ async function complete(provider, system, user, maxTokens) {
 async function apiPlan(provider, task) {
   // Let the provider request relevant files rather than sending the whole site (including large catalogs).
   const paths = new Set(git(['ls-files', '-z', '--', 'src/']).split('\0').filter(Boolean));
-  const selection = JSON.parse(await complete(provider, `${rules}\nSelect the existing source needed for
+  const selection = await complete(provider, `${rules}\nSelect the existing source needed for
 this task from the manifest. Return only a JSON array of {"path":"src/..."} objects. For large files,
 specify inclusive 1-based startLine and endLine. Select at most 120,000 characters of source.`,
-  `${task}\nSource manifest:\n${[...paths].join('\n')}`, 2048));
-  if (!Array.isArray(selection)) throw new Error('Invalid source selection.');
+  `${task}\nSource manifest:\n${[...paths].join('\n')}`, 2048);
+  const picked = selectionArray(selection);
   const sources = [];
   let size = 0;
-  for (const { path, startLine = 1, endLine } of selection) {
+  for (const entry of picked) {
+    const { path, startLine = 1, endLine } = typeof entry === 'string' ? { path: entry } : entry ?? {};
     if (!paths.has(path)) throw new Error('Requested file is outside the source manifest.');
     const lines = git(['show', `HEAD:${path}`]).split('\n');
     const end = endLine ?? lines.length;
@@ -145,6 +108,20 @@ specify inclusive 1-based startLine and endLine. Select at most 120,000 characte
     sources.push({ path, startLine, content });
   }
   return complete(provider, `${rules}\n${planFormat}`, `${task}\nSource excerpts:\n${JSON.stringify(sources)}`, 8192);
+}
+
+function selectionArray(text) {
+  // Providers sometimes wrap the array in an object or a code fence; accept both shapes.
+  const body = unfence(text).trim();
+  const start = Math.min(...[body.indexOf('['), body.indexOf('{')].filter(index => index !== -1));
+  const array = (() => {
+    try { return JSON.parse(body.slice(start, body.lastIndexOf(']') + 1)); } catch { return null; }
+  })();
+  const list = Array.isArray(array) ? array
+    : Array.isArray(array?.files) ? array.files
+      : Array.isArray(array?.paths) ? array.paths : null;
+  if (!list || !list.length) throw new Error('Invalid source selection.');
+  return list;
 }
 
 function sourcePath(path) {
@@ -239,33 +216,29 @@ async function generate() {
   const task = JSON.stringify({ issue_key: key, summary, description: env.ISSUE_DESCRIPTION ?? '' });
   if (git(['status', '--porcelain'])) throw new Error('A clean checkout is required.');
   const providers = [
+    { name: 'google', key: 'GOOGLE_API_KEY', model: env.GOOGLE_MODEL ?? 'gemini-3.5-flash',
+      chatCompletionsUrl: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions' },
+    { name: 'anthropic', key: 'ANTHROPIC_API_KEY', model: 'claude-sonnet-4-6' },
     { name: 'openai', key: 'OPENAI_API_KEY', model: 'gpt-4.1',
       chatCompletionsUrl: 'https://api.openai.com/v1/chat/completions' },
-    { name: 'anthropic', key: 'ANTHROPIC_API_KEY', model: 'claude-sonnet-4-6' },
     { name: 'groq', key: 'GROQ_API_KEY', model: 'openai/gpt-oss-120b',
       chatCompletionsUrl: 'https://api.groq.com/openai/v1/chat/completions' },
   ].filter(provider => env[provider.key]);
-  if (!providers.length) throw new Error('Configure OPENAI_API_KEY, ANTHROPIC_API_KEY or GROQ_API_KEY.');
-  console.log(`OpenCode model: ${providers[0].name}/${providers[0].model}`);
+  if (!providers.length) throw new Error('Configure GOOGLE_API_KEY, ANTHROPIC_API_KEY, OPENAI_API_KEY or GROQ_API_KEY.');
 
   const temp = mkdtempSync(join(env.RUNNER_TEMP || tmpdir(), 'jira-agent-'));
   try {
     let proposal;
-    try {
-      proposal = openCodePlan(temp, providers[0], task);
-    } catch (error) {
-      console.warn(`OpenCode unavailable (${error.cause ?? error.code ?? error.name}): ${error.message.split('\n')[0]}`);
-      console.warn('Falling back to the provider API.');
-      for (const provider of providers) {
-        try {
-          proposal = await apiPlan(provider, task);
-          break;
-        } catch (failure) {
-          console.warn(`${provider.name} fallback failed: ${failure.message.split('\n')[0]}`);
-        }
+    for (const provider of providers) {
+      console.log(`Agent model: ${provider.name}/${provider.model}`);
+      try {
+        proposal = await apiPlan(provider, task);
+        break;
+      } catch (failure) {
+        console.warn(`${provider.name} failed: ${failure.message.split('\n')[0]}`);
       }
-      if (!proposal) throw new Error('No provider returned a complete proposal.');
     }
+    if (!proposal) throw new Error('No provider returned a complete proposal.');
     applyPlan(proposal, join(temp, 'candidate.index'));
   } finally {
     rmSync(temp, { recursive: true, force: true });
