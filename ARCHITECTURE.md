@@ -8,6 +8,14 @@ The [MuhammadHaider1/goji-labs-clone](https://github.com/MuhammadHaider1/goji-la
 
 `main` is the production branch. The connected Vercel project, `h-a1/gojilabs_replica`, builds from the repository root and publishes production releases at **<https://gojilabsreplica.vercel.app>**.
 
+### Automated Jira → GitHub Actions → OpenCode → Vercel loop
+
+Creating an issue labeled `ai-agent` makes Jira Automation send a `jira-task` repository dispatch to [the workflow](.github/workflows/jira-auto-deploy.yml). A manual Actions run accepts the same issue key, summary and description. Runs queue against `main`, so each task starts from the latest production source.
+
+[The agent](.github/scripts/jira-agent.mjs) gives headless OpenCode a read-only copy of the source and requests a patch. If the CLI fails, the direct OpenAI or Anthropic API selects source excerpts and proposes the patch. Both paths use the same scope check: Git resolves the patch in a private index, and only regular files under `src/` can reach the checkout. The prompt keeps sections in `src/components/sections/`, uses the theme tokens, requires internal links and preserves the existing motion unless the issue requests otherwise.
+
+Actions exports the staged tree to a disposable Node 20 build with no network or credentials. Route type generation, `tsc --noEmit` and the production build must pass before the bot commits and pushes the tested source. A no-op makes no commit; a concurrent update to `main` rejects a stale push. Vercel's Git integration picks up a successful push. Jira gets the Actions run link and the pushed SHA, changed paths and production URL, or a failure notice with the build log excerpt. A retry of the same run recognizes its published commit. See [Jira automation setup](docs/JIRA_AUTOMATION_SETUP.md) for credentials, webhook JSON and a manual test.
+
 ## Repository structure
 
 ```text

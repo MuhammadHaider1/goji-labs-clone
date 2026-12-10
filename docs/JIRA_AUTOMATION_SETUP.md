@@ -1,0 +1,54 @@
+# Jira → GitHub Actions → Vercel
+
+A labeled Jira issue or a manual dispatch can change production. Enable the rule in a Jira project where only trusted release authors can create or edit qualifying issues; if others can, add a trusted-author condition before the web request. Ticket text and relevant committed source are sent to the configured model provider.
+
+## 1. Configure GitHub and Vercel
+
+In **Settings → Secrets and variables → Actions → Repository secrets**, create these five secrets for the OpenAI setup:
+
+| Repository secret | Value |
+| --- | --- |
+| `OPENAI_API_KEY` | OpenAI API key with access to `gpt-4.1`. |
+| `JIRA_BASE_URL` | Jira Cloud site URL, e.g. `https://your-team.atlassian.net`. |
+| `JIRA_USER_EMAIL` | Email of the Atlassian account used to post comments. |
+| `JIRA_API_TOKEN` | API token for that account. It needs **Browse projects** and **Add comments** on the target issues. For a scoped token, use `https://api.atlassian.com/ex/jira/<cloud-id>` as the base URL and grant the comment-write scope. |
+| `VERCEL_LIVE_URL` | Production URL: `https://gojilabsreplica.vercel.app`. |
+
+`ANTHROPIC_API_KEY` is optional: use a key with access to `claude-sonnet-4-6` as an alternative or secondary provider. The default OpenAI setup needs no Anthropic key.
+
+Enable GitHub Actions and confirm repository/organization rules permit this workflow's `contents: write` token to push to `main`. A rule requiring a pull request or disallowing the bot's push will stop publication. In Vercel, connect the GitHub repository, select `main` as the production branch, and verify Git deployments from the bot author are permitted. No Vercel API token is used.
+
+## 2. Create the Jira Cloud Automation rule
+
+1. Create a **fine-grained GitHub personal access token** for a service account with access to the target repository. Select only that repository and grant **Contents: Read and write**. This PAT authenticates the dispatch; store it in Jira's hidden header, not in the request body or GitHub secrets.
+2. In **Project settings → Automation → Create rule**, select **When: Issue created** (also called **Work item created**).
+3. Add an **Issue fields condition**: **Labels → contains → `ai-agent`**. The label must be present when the issue is created.
+4. Add **Then: Send web request**. Set method **POST** and URL `https://api.github.com/repos/<OWNER>/<REPO>/dispatches`. For this repo, replace `<OWNER>/<REPO>` with `MuhammadHaider1/goji-labs-clone`.
+5. Add these headers, replacing `<GITHUB_PAT>` with the token and marking **Authorization** hidden:
+
+   ```text
+   Authorization: Bearer <GITHUB_PAT>
+   Accept: application/vnd.github+json
+   Content-Type: application/json
+   ```
+
+6. Choose **Custom data** and paste this body exactly. The `.jsonEncode` values belong **inside** the quotes so multiline text, quotes and backslashes remain valid JSON.
+
+   ```json
+   {
+     "event_type": "jira-task",
+     "client_payload": {
+       "issue_key": "{{issue.key}}",
+       "summary": "{{issue.summary.jsonEncode}}",
+       "description": "{{issue.description.jsonEncode}}"
+     }
+   }
+   ```
+
+7. Enable the rule. Create a labeled issue and check the automation audit log: GitHub returns **204 No Content** when it accepts the dispatch. The **Jira auto-deploy** Actions run shows the build and push result.
+
+## 3. Test from the Actions UI
+
+Open **Actions → Jira auto-deploy → Run workflow**, select `main`, enter an existing `issue_key`, `summary`, and `description`, and run it. This uses the same production path. For a no-change test, describe an already-satisfied requirement (for example, “Verify the homepage has a `hero-video-grid` canvas; leave it unchanged if present”).
+
+Jira receives the run link and either the pushed SHA, file list and Vercel URL, a no-change result, or the failed stage. A failed type-check/build includes the end of the log. A push requests deployment; Vercel's deployment view reports whether it went live.

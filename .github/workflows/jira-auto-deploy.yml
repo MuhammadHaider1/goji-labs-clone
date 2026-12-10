@@ -1,0 +1,132 @@
+name: Jira auto-deploy
+
+on:
+  repository_dispatch:
+    types: [jira-task]
+  workflow_dispatch:
+    inputs:
+      issue_key:
+        description: Jira issue key (e.g. GOJI-123)
+        required: true
+        type: string
+      summary:
+        description: One-line Jira summary
+        required: true
+        type: string
+      description:
+        description: Issue description and acceptance criteria
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jira-auto-deploy-main
+  queue: max
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      ISSUE_KEY: ${{ inputs.issue_key || github.event.client_payload.issue_key }}
+      ISSUE_SUMMARY: ${{ inputs.summary || github.event.client_payload.summary }}
+      ISSUE_DESCRIPTION: ${{ inputs.description || github.event.client_payload.description }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Find this run's commit on a retry
+        id: prior
+        if: github.run_attempt > 1
+        run: |
+          sha=$(git log --first-parent -1 --format=%H --grep="^Jira-Actions-Run: ${GITHUB_RUN_ID}$")
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+      - name: Install locked dependencies
+        if: steps.prior.outputs.sha == ''
+        run: npm ci
+
+      - name: Install OpenCode CLI
+        if: steps.prior.outputs.sha == ''
+        continue-on-error: true # The agent also supports direct provider API calls.
+        run: |
+          npm install -g @opencode/cli@2.4.5
+          opencode --version
+
+      - name: Apply the Jira task
+        id: agent
+        if: steps.prior.outputs.sha == ''
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # The wrapper forwards only the selected provider key to OpenCode.
+          JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
+          JIRA_USER_EMAIL: ${{ secrets.JIRA_USER_EMAIL }}
+          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+          VERCEL_LIVE_URL: ${{ secrets.VERCEL_LIVE_URL }}
+        run: node .github/scripts/jira-agent.mjs
+
+      - name: Type-check and build the staged source
+        id: build
+        if: steps.prior.outputs.sha == ''
+        run: |
+          build_dir=$(mktemp -d "$RUNNER_TEMP/jira-build.XXXXXXXX")
+          git checkout-index --all --prefix="$build_dir/"
+
+          # Generated Next.js code executes at build time. Give it a disposable copy
+          # of the candidate, without Git, network, secrets or runner command files.
+          marker=$(uuidgen)
+          echo "::stop-commands::$marker"
+          trap 'printf "\n::%s::\n" "$marker"' EXIT
+          docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges \
+            --user "$(id -u):$(id -g)" --workdir /app --env HOME=/tmp \
+            --env CI=true --env NEXT_TELEMETRY_DISABLED=1 \
+            --volume "$build_dir:/app" --volume "$GITHUB_WORKSPACE/node_modules:/app/node_modules:ro" \
+            node:20-bookworm-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0 \
+            sh -ec 'npx next typegen && npx tsc --noEmit && npm run build' \
+            2>&1 | tee /dev/stderr | tail -c 6000 > "$RUNNER_TEMP/jira-build-tail.log"
+
+      - name: Commit and push the verified changes
+        id: publish
+        if: steps.prior.outputs.sha == '' && steps.build.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          if [[ -z "$(git status --porcelain)" ]]; then
+            echo 'No source changes to publish.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git config credential.https://github.com.helper '!gh auth git-credential'
+          git commit --quiet -m "feat(${ISSUE_KEY}): ${ISSUE_SUMMARY}" -m "Jira-Actions-Run: ${GITHUB_RUN_ID}"
+          git push origin main
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Report the outcome to Jira
+        if: always()
+        env:
+          RUN_STATUS: ${{ job.status }}
+          AGENT_OUTCOME: ${{ steps.agent.outcome }}
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          PUBLISH_OUTCOME: ${{ steps.publish.outcome }}
+          PUSHED_SHA: ${{ steps.publish.outputs.sha || steps.prior.outputs.sha }}
+          JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
+          JIRA_USER_EMAIL: ${{ secrets.JIRA_USER_EMAIL }}
+          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+          VERCEL_LIVE_URL: ${{ secrets.VERCEL_LIVE_URL }}
+        run: node .github/scripts/jira-agent.mjs --notify
