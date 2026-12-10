@@ -42,12 +42,21 @@ function unfence(text) {
 }
 
 async function post(url, headers, body, service) {
-  const response = await fetch(url, {
-    method: 'POST', redirect: 'error', signal: AbortSignal.timeout(120_000),
-    headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body),
-  });
-  if (!response.ok) throw new Error(`${service} returned HTTP ${response.status}.`);
-  return response;
+  // Provider free tiers answer 429 under short bursts; retry those and transient 5xx before giving up.
+  for (let attempt = 1; ; attempt++) {
+    const response = await fetch(url, {
+      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(120_000),
+      headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body),
+    });
+    if (response.ok) return response;
+    const retryable = response.status === 429 || response.status === 500 || response.status === 503;
+    if (!retryable || attempt >= 4) throw new Error(`${service} returned HTTP ${response.status}.`);
+    const retryAfter = Number(response.headers.get('retry-after'));
+    const wait = Number.isFinite(retryAfter) && retryAfter > 0
+      ? Math.min(retryAfter, 45) * 1000 : attempt * 5000;
+    console.warn(`${service} HTTP ${response.status}; retrying in ${Math.round(wait / 1000)}s.`);
+    await new Promise(resolve => setTimeout(resolve, wait));
+  }
 }
 
 function openCodePlan(temp, provider, task) {
@@ -77,7 +86,9 @@ function openCodePlan(temp, provider, task) {
     killSignal: 'SIGKILL', maxBuffer: 16 * 1024 * 1024,
   });
   if (result.status !== 0) {
-    throw new Error('OpenCode did not finish', { cause: result.error?.code ?? result.signal ?? result.status });
+    const detail = (result.stderr ?? '').trim().split('\n').slice(-2).join(' | ').slice(0, 240);
+    throw new Error(`OpenCode did not finish${detail ? `: ${detail}` : ''}`,
+      { cause: result.error?.code ?? result.signal ?? result.status });
   }
   const events = result.stdout.trim().split('\n').filter(Boolean).map(line => JSON.parse(line));
   const parts = events.filter(event => event.type === 'text').map(event => event.part);
@@ -243,7 +254,8 @@ async function generate() {
     try {
       proposal = openCodePlan(temp, providers[0], task);
     } catch (error) {
-      console.warn(`OpenCode unavailable (${error.cause ?? error.code ?? error.name}). Using the provider API.`);
+      console.warn(`OpenCode unavailable (${error.cause ?? error.code ?? error.name}): ${error.message.split('\n')[0]}`);
+      console.warn('Falling back to the provider API.');
       for (const provider of providers) {
         try {
           proposal = await apiPlan(provider, task);
