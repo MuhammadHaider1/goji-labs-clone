@@ -14,9 +14,12 @@ canvas, scroll-zoom video, 7000ms re-triggering stats and flywheel case study sw
 explicitly requests a change to that animation. Make the smallest complete change. Do not introduce
 credentials, network callbacks or new dependencies. Do not run commands, commit or deploy.`;
 
-const patchFormat = `Return only a git unified diff starting with "diff --git ", with a/ and b/ paths,
-standard @@ hunks and surrounding context. A trusted caller applies it. Return exactly NO_CHANGES if
-the task is already satisfied, or BLOCKED if it cannot be fulfilled within the rules.`;
+const planFormat = `Return only a JSON object with no prose and no code fences:
+{"edits":[{"path":"src/...","find":"exact committed text","replace":"replacement text"}],"writes":[{"path":"src/...","content":"entire new file"}]}
+Prefer edits: each find string must occur exactly once in the committed file, so include enough
+surrounding text to be unique. Use writes only for new files or a full rewrite. A trusted caller turns
+the plan into a diff and validates it. Return exactly NO_CHANGES if the task is already satisfied, or
+BLOCKED if it cannot be fulfilled within the rules.`;
 
 function git(args, { input, index } = {}) {
   const gitEnv = { PATH: env.PATH, HOME: env.HOME, GIT_TERMINAL_PROMPT: '0' };
@@ -47,7 +50,7 @@ async function post(url, headers, body, service) {
   return response;
 }
 
-function openCodePatch(temp, provider, task) {
+function openCodePlan(temp, provider, task) {
   // Export only committed context. The private CLI has no Git metadata, shell tool or publish credentials.
   const view = join(temp, 'source');
   const home = join(temp, 'home');
@@ -67,7 +70,7 @@ function openCodePatch(temp, provider, task) {
   }));
   const result = spawnSync('opencode', [
     'run', '--standalone', '--agent', 'jira', '--model', `${provider.name}/${provider.model}`,
-    '--format', 'json', `${rules}\n\n${patchFormat}\n\nJira task (JSON):\n${task}`,
+    '--format', 'json', `${rules}\n\n${planFormat}\n\nJira task (JSON):\n${task}`,
   ], {
     cwd: view, env: { HOME: home, PATH: env.PATH, CI: 'true', [provider.key]: env[provider.key] },
     encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 480_000,
@@ -108,7 +111,7 @@ async function complete(provider, system, user, maxTokens) {
   return unfence(text);
 }
 
-async function apiPatch(provider, task) {
+async function apiPlan(provider, task) {
   // Let the provider request relevant files rather than sending the whole site (including large catalogs).
   const paths = new Set(git(['ls-files', '-z', '--', 'src/']).split('\0').filter(Boolean));
   const selection = JSON.parse(await complete(provider, `${rules}\nSelect the existing source needed for
@@ -130,46 +133,89 @@ specify inclusive 1-based startLine and endLine. Select at most 120,000 characte
     if (size > 120_000 || content.includes('\0')) throw new Error('Selected context is too large or binary.');
     sources.push({ path, startLine, content });
   }
-  return complete(provider, `${rules}\n${patchFormat}`, `${task}\nSource excerpts:\n${JSON.stringify(sources)}`, 8192);
+  return complete(provider, `${rules}\n${planFormat}`, `${task}\nSource excerpts:\n${JSON.stringify(sources)}`, 8192);
 }
 
-function normalizePatch(proposal) {
-  // Models often wrap the diff in prose or fences and pad the header before the first hunk.
-  // Everything here only removes framing, never changes a hunk's payload lines.
-  const stripped = unfence(proposal).replace(/\uFEFF/g, '')
-    .replace(/^[ \t]*```[\w-]*[ \t]*$/gm, '')
-    .replace(/(^\+\+\+ [^\n]*)\n[ \t]*\n(?=@@ )/gm, '$1\n');
-  const start = stripped.indexOf('diff --git ');
-  return (start === -1 ? stripped : stripped.slice(start)).replace(/\r\n?/g, '\n');
-}
-
-function applyPatch(proposal, index) {
-  const patch = normalizePatch(proposal);
-  if (patch.trim() === 'NO_CHANGES') return;
-  if (!patch.startsWith('diff --git ')) throw new Error('The provider did not return an applicable patch.');
-
-  // Resolve the proposed tree in a private index before touching any checkout files. Inspect both
-  // ends of renames, including deletions; reject symlinks, gitlinks, executable bits and dotfiles.
-  git(['read-tree', 'HEAD'], { index });
-  try {
-    git(['apply', '--cached', '--recount', '--whitespace=nowarn', '-'], {
-      index, input: patch.endsWith('\n') ? patch : `${patch}\n`,
-    });
-  } catch (error) {
-    const detail = patch.split('\n').slice(0, 8).map((line, i) => `${i + 1}: ${JSON.stringify(line)}`).join('\n');
-    console.error(`Patch rejected by git apply:\n${detail}`);
-    throw error;
+function sourcePath(path) {
+  if (typeof path !== 'string' || !path.startsWith('src/') ||
+      path.split('/').some(part => part.startsWith('.')) || /[\\\x00-\x1f\x7f]/.test(path)) {
+    throw new Error('Rejected plan: only regular application files inside src/ may change.');
   }
+  return path;
+}
+
+function parsePlan(proposal) {
+  const body = unfence(proposal).replace(/\uFEFF/g, '').trim();
+  if (body === 'NO_CHANGES') return null;
+  const start = body.indexOf('{');
+  const end = body.lastIndexOf('}');
+  if (start === -1 || end <= start) throw new Error('The provider did not return a JSON edit plan.');
+  let plan;
+  try {
+    plan = JSON.parse(body.slice(start, end + 1));
+  } catch {
+    throw new Error('The provider returned malformed JSON instead of an edit plan.');
+  }
+  const edits = plan.edits ?? [];
+  const writes = plan.writes ?? [];
+  if (!Array.isArray(edits) || !Array.isArray(writes)) throw new Error('Rejected plan: edits and writes must be arrays.');
+  if (!edits.length && !writes.length) throw new Error('Empty plan; expected an explicit NO_CHANGES.');
+  return { edits, writes };
+}
+
+function applyPlan(proposal, index) {
+  const plan = parsePlan(proposal);
+  if (!plan) return;
+
+  // Materialize the plan in memory, then resolve it in a private index before touching any checkout
+  // file. Every path is forced to mode 100644, so symlinks, gitlinks and executable bits cannot appear.
+  git(['read-tree', 'HEAD'], { index });
+  const contents = new Map();
+  const current = path => {
+    if (!contents.has(path)) contents.set(path, git(['show', `HEAD:${path}`]));
+    return contents.get(path);
+  };
+
+  for (const { path, find, replace } of plan.edits) {
+    const target = sourcePath(path);
+    if (typeof find !== 'string' || find === '' || typeof replace !== 'string') {
+      throw new Error(`Rejected plan: ${target} needs nonempty find and replace strings.`);
+    }
+    let text;
+    try {
+      text = current(target);
+    } catch {
+      throw new Error(`Rejected plan: ${target} does not exist in the committed source.`);
+    }
+    const matches = text.split(find).length - 1;
+    if (matches === 0) throw new Error(`Rejected plan: find text is not present in ${target}.`);
+    if (matches > 1) throw new Error(`Rejected plan: find text is ambiguous in ${target} (${matches} matches).`);
+    contents.set(target, text.replace(find, replace));
+  }
+
+  for (const { path, content } of plan.writes) {
+    const target = sourcePath(path);
+    if (typeof content !== 'string' || content.includes('\0') || content.length > 400_000) {
+      throw new Error(`Rejected plan: ${target} needs textual content under 400 kB.`);
+    }
+    contents.set(target, content.endsWith('\n') ? content : `${content}\n`);
+  }
+
+  for (const [path, text] of contents) {
+    const blob = git(['hash-object', '-w', '--stdin'], { input: text }).trim();
+    git(['update-index', '--add', '--cacheinfo', `100644,${blob},${path}`], { index });
+  }
+
   const changes = git(['diff', '--cached', '--raw', '--no-renames', '-z', 'HEAD'], { index }).split('\0');
   for (let i = 0; i < changes.length - 1; i += 2) {
     const path = changes[i + 1];
     if (!/^:(000000|100644) (000000|100644) /.test(changes[i]) || !path.startsWith('src/') ||
         path.split('/').some(part => part.startsWith('.')) || /[\\\x00-\x1f\x7f]/.test(path)) {
-      throw new Error('Rejected patch: only regular application files inside src/ may change.');
+      throw new Error('Rejected plan: only regular application files inside src/ may change.');
     }
   }
   const verified = git(['diff', '--cached', '--binary', '--no-renames', '--no-ext-diff', '--no-textconv', 'HEAD'], { index });
-  if (!verified) throw new Error('Empty patch; expected an explicit NO_CHANGES.');
+  if (!verified) throw new Error('Empty plan; expected an explicit NO_CHANGES.');
   git(['apply', '--index', '--whitespace=nowarn', '-'], { input: verified });
 }
 
@@ -195,12 +241,12 @@ async function generate() {
   try {
     let proposal;
     try {
-      proposal = openCodePatch(temp, providers[0], task);
+      proposal = openCodePlan(temp, providers[0], task);
     } catch (error) {
       console.warn(`OpenCode unavailable (${error.cause ?? error.code ?? error.name}). Using the provider API.`);
       for (const provider of providers) {
         try {
-          proposal = await apiPatch(provider, task);
+          proposal = await apiPlan(provider, task);
           break;
         } catch (failure) {
           console.warn(`${provider.name} fallback failed: ${failure.message.split('\n')[0]}`);
@@ -208,7 +254,7 @@ async function generate() {
       }
       if (!proposal) throw new Error('No provider returned a complete proposal.');
     }
-    applyPatch(proposal, join(temp, 'candidate.index'));
+    applyPlan(proposal, join(temp, 'candidate.index'));
   } finally {
     rmSync(temp, { recursive: true, force: true });
   }
