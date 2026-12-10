@@ -23,6 +23,8 @@ Enable GitHub Actions and confirm repository/organization rules permit this work
 Use an account that can manage automation in the Jira project. The Jira scope used by Actions to post comments does not grant permission to install rules.
 
 1. Create a **fine-grained GitHub personal access token** for a service account with access to the target repository. Select only that repository and grant **Contents: Read and write**. This PAT authenticates the dispatch; store it in Jira's hidden header, not in the request body or GitHub secrets.
+
+   An existing token that can write repository contents also works, but it is wider: the KAN rule as installed uses the local `gh` CLI OAuth token, whose `repo` scope covers every repository that account can push to. Prefer a repo-scoped fine-grained PAT, and rotate the value in the rule if the token is revoked — a revoked token makes every dispatch fail with `401`.
 2. In **Project settings → Automation → Create rule**, select **When: Issue created** (also called **Work item created**).
 3. Add an **Issue fields condition**: **Labels → contains → `ai-agent`**. The label must be present when the issue is created.
 4. Add **Then: Send web request**. Set method **POST** and URL `https://api.github.com/repos/<OWNER>/<REPO>/dispatches`. For this repo, replace `<OWNER>/<REPO>` with `MuhammadHaider1/goji-labs-clone`.
