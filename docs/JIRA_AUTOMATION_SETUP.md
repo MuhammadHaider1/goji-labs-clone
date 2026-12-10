@@ -11,7 +11,7 @@ In **Settings → Secrets and variables → Actions → Repository secrets**, ad
 | `GROQ_API_KEY`, `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` | Groq (`openai/gpt-oss-120b`), OpenAI (`gpt-4.1`) or Anthropic (`claude-sonnet-4-6`), respectively. |
 | `JIRA_BASE_URL` | Jira Cloud site URL, e.g. `https://your-team.atlassian.net`. |
 | `JIRA_USER_EMAIL` | Email of the Atlassian account used to post comments. |
-| `JIRA_API_TOKEN` | API token for that account. It needs **Browse projects** and **Add comments** on the target issues. For a scoped token, use `https://api.atlassian.com/ex/jira/<cloud-id>` as the base URL and grant the comment-write scope. |
+| `JIRA_API_TOKEN` | API token for that account. It needs **Browse projects** and **Add comments** on the target issues. For a scoped token, use `https://api.atlassian.com/ex/jira/<cloud-id>` as the base URL and select the classic `write:jira-work` scope. If using granular scopes, grant the full set listed under [Add comment](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-comments/#api-rest-api-3-issue-issueidorkey-comment-post); `write:comment:jira` alone is insufficient. |
 | `VERCEL_LIVE_URL` | Production URL: `https://gojilabsreplica.vercel.app`. |
 
 With only `GROQ_API_KEY`, both OpenCode and the direct API fallback call Groq; no OpenAI account is needed. If multiple keys are configured, the order is OpenAI, Anthropic, then Groq.
@@ -19,6 +19,8 @@ With only `GROQ_API_KEY`, both OpenCode and the direct API fallback call Groq; n
 Enable GitHub Actions and confirm repository/organization rules permit this workflow's `contents: write` token to push to `main`. A rule requiring a pull request or disallowing the bot's push will stop publication. In Vercel, connect the GitHub repository, select `main` as the production branch, and verify Git deployments from the bot author are permitted. No Vercel API token is used.
 
 ## 2. Create the Jira Cloud Automation rule
+
+Use an account that can manage automation in the Jira project. The Jira scope used by Actions to post comments does not grant permission to install rules.
 
 1. Create a **fine-grained GitHub personal access token** for a service account with access to the target repository. Select only that repository and grant **Contents: Read and write**. This PAT authenticates the dispatch; store it in Jira's hidden header, not in the request body or GitHub secrets.
 2. In **Project settings → Automation → Create rule**, select **When: Issue created** (also called **Work item created**).
