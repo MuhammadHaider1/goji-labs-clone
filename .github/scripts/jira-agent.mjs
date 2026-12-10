@@ -133,17 +133,33 @@ specify inclusive 1-based startLine and endLine. Select at most 120,000 characte
   return complete(provider, `${rules}\n${patchFormat}`, `${task}\nSource excerpts:\n${JSON.stringify(sources)}`, 8192);
 }
 
+function normalizePatch(proposal) {
+  // Models often wrap the diff in prose or fences and pad the header before the first hunk.
+  // Everything here only removes framing, never changes a hunk's payload lines.
+  const stripped = unfence(proposal).replace(/\uFEFF/g, '')
+    .replace(/^[ \t]*```[\w-]*[ \t]*$/gm, '')
+    .replace(/(^\+\+\+ [^\n]*)\n[ \t]*\n(?=@@ )/gm, '$1\n');
+  const start = stripped.indexOf('diff --git ');
+  return (start === -1 ? stripped : stripped.slice(start)).replace(/\r\n?/g, '\n');
+}
+
 function applyPatch(proposal, index) {
-  const patch = unfence(proposal);
+  const patch = normalizePatch(proposal);
   if (patch.trim() === 'NO_CHANGES') return;
   if (!patch.startsWith('diff --git ')) throw new Error('The provider did not return an applicable patch.');
 
   // Resolve the proposed tree in a private index before touching any checkout files. Inspect both
   // ends of renames, including deletions; reject symlinks, gitlinks, executable bits and dotfiles.
   git(['read-tree', 'HEAD'], { index });
-  git(['apply', '--cached', '--recount', '--whitespace=nowarn', '-'], {
-    index, input: patch.endsWith('\n') ? patch : `${patch}\n`,
-  });
+  try {
+    git(['apply', '--cached', '--recount', '--whitespace=nowarn', '-'], {
+      index, input: patch.endsWith('\n') ? patch : `${patch}\n`,
+    });
+  } catch (error) {
+    const detail = patch.split('\n').slice(0, 8).map((line, i) => `${i + 1}: ${JSON.stringify(line)}`).join('\n');
+    console.error(`Patch rejected by git apply:\n${detail}`);
+    throw error;
+  }
   const changes = git(['diff', '--cached', '--raw', '--no-renames', '-z', 'HEAD'], { index }).split('\0');
   for (let i = 0; i < changes.length - 1; i += 2) {
     const path = changes[i + 1];
