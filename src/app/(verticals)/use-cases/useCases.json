@@ -1,0 +1,72 @@
+[
+  {
+    "slug": "ai-trust-failures-real-product-examples",
+    "title": "AI Trust Failures: Real Product Examples",
+    "summary": "We help executives find the design decisions that turn AI mistakes into public trust failures, and fix them before customers, press, or regulators do."
+  },
+  {
+    "slug": "ai-product-development-saas",
+    "title": "How a SaaS Team Layered AI Into Core Workflows Without Disruption",
+    "summary": "We help SaaS teams identify the right integration points, ship AI features users actually trust, and avoid the technical debt that slows every sprint after."
+  },
+  {
+    "slug": "ai-product-ux-audit",
+    "title": "How to Audit Your AI Product UX for Perceived Intelligence and Usefulness",
+    "summary": "We help product teams surface where AI features lose user trust and what to fix before it shows up in retention data."
+  },
+  {
+    "slug": "concept-validation",
+    "title": "How to Validate Product Concepts Before You Build",
+    "summary": "We help founders and product leaders reduce risk, gain clarity, and test ideas fast—before writing a single line of code."
+  },
+  {
+    "slug": "nonprofit-donor-growth",
+    "title": "How to Grow a Nonprofit Donor Base With Digital Engagement",
+    "summary": "We help nonprofits increase donor retention, drive engagement, and scale giving through intentional product design and modern technology."
+  },
+  {
+    "slug": "fintech-digital-transformation",
+    "title": "How to Drive Growth With FinTech Digital Transformation",
+    "summary": "We help FinTech teams modernize legacy systems, improve UX, and unlock scalable infrastructure—while staying secure, compliant, and fast."
+  },
+  {
+    "slug": "healthcare-platform-revamp",
+    "title": "Modernizing Healthcare Platforms to Improve Patient Engagement",
+    "summary": "How to align patient needs, provider workflows, and compliance—so adoption rises and support drops."
+  },
+  {
+    "slug": "scaling-impact",
+    "title": "How to Scale Impact Through Strategic Digital Product Design",
+    "summary": "We help mission-driven teams reach more users, improve outcomes, and grow sustainably—with systems built to scale your purpose."
+  },
+  {
+    "slug": "reduce-churn-customer-reactivation",
+    "title": "How to Reduce Churn and Drive Customer Reactivation in Your Mobile App",
+    "summary": "We identify drop-off points, optimize lifecycle flows, and design re-engagement strategies that keep users coming back."
+  },
+  {
+    "slug": "scale-revenue-software-product",
+    "title": "How to Scale Revenue With a Digital Product That Supports Growth",
+    "summary": "We optimize product strategy, monetization flows, and feature design to help you grow sustainably—without sacrificing user experience."
+  },
+  {
+    "slug": "technical-debt-paydown",
+    "title": "How to Pay Down Technical Debt Without Starting From Scratch",
+    "summary": "From refactors to documentation, we help product teams clean up fragile systems, boost velocity, and scale with confidence."
+  },
+  {
+    "slug": "experience-redesign",
+    "title": "How to Redesign Your Digital Product for Usability and Growth",
+    "summary": "Whether you’re modernizing a legacy product or aligning UX with a rebrand, we help you rethink and rebuild the right way—without losing momentum."
+  },
+  {
+    "slug": "conversion-optimization",
+    "title": "How to Improve Conversion Rates Across Your Product Experience",
+    "summary": "We help teams uncover friction, streamline user flows, and convert high-intent users into paying customers—across web, app, and in-product touchpoints."
+  },
+  {
+    "slug": "onboarding-optimization",
+    "title": "How to Optimize Onboarding to Increase User Activation",
+    "summary": "We design onboarding experiences that reduce friction and accelerate time-to-value—turning first-time users into engaged customers."
+  }
+]

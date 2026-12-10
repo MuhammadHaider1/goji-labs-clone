@@ -1,0 +1,56 @@
+.values {
+  position: relative;
+  overflow: clip;
+  padding: calc(96 * var(--unit)) var(--gutter) calc(72 * var(--unit));
+  background: var(--paper);
+  color: var(--hero-text);
+}
+.values h2 {
+  margin-bottom: calc(48 * var(--unit));
+  font-size: calc(48 * var(--unit));
+  line-height: 1.0833;
+  letter-spacing: normal;
+}
+.values ul { border-top: 1px solid var(--line); }
+.values li { border-bottom: 1px solid var(--line); }
+.values summary {
+  padding-block: calc(28 * var(--unit));
+  cursor: pointer;
+  list-style: none;
+}
+.values summary::-webkit-details-marker { display: none; }
+.values summary:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.values h3 { font-size: calc(48 * var(--unit)); line-height: 1.125; }
+.values svg, .values img { display: none; }
+.values details p { max-width: 640px; padding-bottom: calc(36 * var(--unit)); font-size: 20px; line-height: 1.5; }
+
+@media (min-width: 782px) and (hover: hover) and (pointer: fine) {
+  .values { --photo-width: calc(320 * var(--unit)); }
+  .values summary { color: var(--nav-muted); }
+  .values details[open] summary { color: var(--hero-text); }
+  .values details[open]:hover img {
+    position: absolute;
+    z-index: 1;
+    top: var(--photo-y);
+    left: clamp(8px, var(--photo-x), calc(100% - var(--photo-width) - 8px));
+    display: block;
+    width: var(--photo-width);
+    height: calc(200 * var(--unit));
+    object-fit: cover;
+    transform: rotate(-3deg);
+    box-shadow: 0 24px 48px rgb(0 0 0 / 18%);
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 781px) {
+  .values { padding-block: 72px 64px; }
+  .values h2 { margin-bottom: 32px; font-size: 32px; line-height: 36px; letter-spacing: -.01em; }
+  .values summary { padding-block: 22px; color: var(--nav-muted); }
+  .values summary h3 { display: flex; justify-content: space-between; gap: 16px; font-size: 22px; line-height: 28px; }
+  .values svg { display: block; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; }
+  .values details[open] summary { color: var(--hero-text); }
+  .values details[open] path + path { opacity: 0; }
+  .values details p { max-width: none; padding-bottom: 16px; font-size: 15px; line-height: 22px; }
+  .values img { display: block; width: 100%; height: 210px; margin-bottom: 28px; object-fit: cover; }
+}

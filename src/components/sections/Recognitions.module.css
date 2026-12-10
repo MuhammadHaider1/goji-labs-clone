@@ -1,0 +1,22 @@
+.recognitions { padding-block: var(--section-space); background: var(--paper); }
+.recognitions h2 { padding-block: 16px; color: var(--hero-text); }
+.recognitions h2 span { color: var(--nav-accent); }
+.badgeStrip { --travel-time: 221s; --tile-gap: 16px; margin-top: var(--section-space); }
+.badgeStrip:has(:focus-visible) { overflow-x: auto; scrollbar-width: none; }
+.badgeStrip:has(:focus-visible) > div { animation: none; }
+.badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 290px;
+  aspect-ratio: 1;
+  background: #fff;
+}
+.badge:focus-visible { outline-offset: -3px; }
+
+@media (max-width: 781px) {
+  .recognitions h2 { padding-block: 8px; }
+  .badgeStrip { --travel-time: 100s; --tile-gap: 8px; margin-top: 56px; }
+  .badge { width: 130px; }
+  .badge img { width: auto; height: 86px; object-fit: contain; }
+}

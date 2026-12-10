@@ -1,0 +1,51 @@
+.brief { padding-block: var(--section-space); }
+.briefCopy { margin-block: var(--section-gap); }
+.brief a { display: inline-flex; align-items: center; gap: 8px; font: 500 16px/1.3 var(--display); }
+.brief a:is(:hover, :focus-visible) { color: var(--nav-accent); }
+.briefActions { display: flex; flex-wrap: wrap; gap: 16px; }
+.briefActions a { border: 1px solid currentColor; padding: 8px 12px; }
+
+.reel { margin-top: 16px; }
+
+.directory { padding-block: var(--section-space); scroll-margin-top: var(--nav-height); }
+.categories { margin-bottom: var(--section-gap); }
+.categories ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.categories details { display: none; }
+.categories a, .categories summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid var(--silver);
+  padding: 7px 12px;
+  background: #fff;
+  font: 500 16px/1.2 var(--display);
+}
+.categories a:is(:hover, :focus-visible) { border-color: var(--nav-accent); color: var(--nav-accent); }
+.categories a[aria-current="page"] { border-color: var(--nav-accent); background: var(--nav-accent); color: #fff; }
+
+@media (max-width: 781px) {
+  .reel { margin-top: 8px; }
+}
+
+@media (max-width: 599px) {
+  .categories > ul { display: none; }
+  .categories details { display: block; }
+  .categories summary { justify-content: center; padding: 11px 16px; cursor: pointer; list-style: none; }
+  .categories summary::-webkit-details-marker { display: none; }
+  .categories summary::after {
+    width: 9px;
+    height: 9px;
+    margin-top: -4px;
+    transform: rotate(45deg);
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    content: "";
+  }
+  .categories summary:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
+  .categories details[open] summary { border-color: var(--nav-accent); color: var(--nav-accent); }
+  .categories details[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
+  .categories details ul { flex-direction: column; gap: 0; margin-top: 8px; border: 1px solid var(--line); padding: 8px; background: var(--paper); }
+  .categories details a { min-height: 40px; border: 0; background: transparent; }
+  .categories details a[aria-current="page"] { background: transparent; color: var(--nav-accent); }
+}
+

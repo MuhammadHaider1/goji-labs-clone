@@ -1,0 +1,221 @@
+.home,
+.banner {
+  background-color: var(--hero-surface);
+  color: var(--hero-text);
+  font-family: var(--hero-font);
+}
+
+.home {
+  position: relative;
+  isolation: isolate;
+  padding: var(--hero-padding-top) 0 0;
+  text-align: center;
+}
+
+.grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 46vw;
+  pointer-events: none;
+  mask-image: linear-gradient(180deg, #000 0, #000 55%, transparent 96%);
+}
+
+.home .title {
+  position: relative;
+  z-index: 1;
+  width: calc(100% - 2 * var(--hero-gutter));
+  max-width: 900px;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+.title {
+  font-family: var(--hero-display-font);
+  font-size: var(--hero-title-size);
+  font-weight: var(--hero-title-weight);
+  line-height: var(--hero-title-leading);
+  letter-spacing: var(--hero-title-tracking);
+  overflow-wrap: anywhere;
+}
+
+.period {
+  color: #f04e5e;
+}
+
+.spacer {
+  height: 8vw;
+  margin-top: 16px;
+}
+
+.mobileSpacer {
+  display: none;
+  height: 10vw;
+}
+
+.reelStage {
+  height: calc(100svh + 55vh);
+  position: relative;
+  margin-top: 0;
+}
+
+.reelWrap {
+  --p: 0;
+  position: sticky;
+  top: calc(87px * (1 - var(--p)));
+  z-index: 1;
+  width: 100%;
+  padding-inline: calc(11vw * (1 - var(--p)));
+}
+
+.reelMedia {
+  position: relative;
+  height: calc(100svh * var(--p) + 40vw * (1 - var(--p)));
+  overflow: hidden;
+  background: #000;
+  margin: 0;
+}
+
+.reel {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.reelCursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 510;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-family: var(--hero-display-font);
+  font-size: clamp(15px, 1.15vw, 19px);
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: capitalize;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  mix-blend-mode: difference;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.22s ease;
+  will-change: left, top, opacity;
+}
+
+.reelCursor svg {
+  display: block;
+  flex: none;
+}
+
+.cursorVisible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.videoModalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 90%);
+}
+
+.videoModal {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+.videoModal video {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.videoModalClose {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 15%);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.banner {
+  padding: var(--hero-padding-top) var(--hero-gutter);
+  overflow-wrap: anywhere;
+}
+
+.bannerInner {
+  display: grid;
+  gap: var(--space-4);
+  max-inline-size: 1200px;
+  margin-inline: auto;
+}
+
+.eyebrow {
+  color: var(--hero-cta-bg);
+  font-weight: var(--weight-medium);
+}
+
+.subtitle {
+  max-inline-size: 60ch;
+  font-size: var(--hero-cta-size);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .reelMedia {
+    cursor: none;
+  }
+}
+
+@media (min-width: 783px) {
+  /* The grid begins on the desktop header's one-pixel bottom border. */
+  .home { margin-block-start: -1px; }
+}
+
+@media (min-width: 900px) {
+  .home .title { max-inline-size: 80vw; }
+}
+
+@media (max-width: 781px) {
+  .spacer, .mobileSpacer { margin-top: 8px; }
+}
+
+@media (max-width: 600px) {
+  .titleBreak { display: none; }
+}
+
+@media (max-width: 480px) {
+  .spacer { display: none; }
+  .mobileSpacer { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reelWrap { --p: 1; }
+  .reelCursor { transition: none; }
+}

@@ -1,0 +1,11 @@
+.confirmation {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: var(--section-space) var(--home-gutter);
+  background: #fff url("/brand/booking-grid.svg") no-repeat center / cover;
+  color: var(--hero-text);
+  text-align: center;
+}
+.confirmation h1 { font: 500 clamp(36px, 5vw, 64px)/1.2 var(--hero-display-font); letter-spacing: .02em; }
+.confirmation form { width: min(100%, 520px); margin-top: 16px; }

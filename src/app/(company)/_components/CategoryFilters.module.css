@@ -1,0 +1,33 @@
+.filters { margin-bottom: 56px; scroll-margin-top: 100px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips a {
+  padding: 7px 12px;
+  border: 1px solid var(--silver);
+  background: #fff;
+  color: #000;
+  font: 500 16px/1.2 var(--display);
+  transition: border-color .2s, color .2s, background .2s;
+}
+.chips a:is(:hover, :focus-visible) { border-color: var(--nav-accent); color: var(--nav-accent); }
+.chips a[aria-current] { border-color: var(--nav-accent); background: var(--nav-accent); color: #fff; }
+.mobileFilters { display: none; }
+
+@media (max-width: 781px) {
+  .chips { display: none; }
+  .mobileFilters { display: block; font-family: var(--display); }
+  .mobileFilters details { position: relative; }
+  .mobileFilters summary { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 11px 16px; border: 1px solid var(--line); background: #fff; font: 500 16px/1.2 var(--display); cursor: pointer; list-style: none; }
+  .mobileFilters summary::-webkit-details-marker { display: none; }
+  .mobileFilters [open] > summary { border-color: var(--nav-accent); color: var(--nav-accent); }
+  .mobileFilters [open] > summary svg { transform: rotate(180deg); }
+  .mobileFilters form { position: absolute; z-index: 2; top: calc(100% + 6px); inset-inline: 0; border: 1px solid var(--line); background: var(--paper); box-shadow: 0 8px 24px rgb(0 0 0 / 8%); }
+  .mobileFilters fieldset { max-height: min(46dvh, 450px); overflow-y: auto; overscroll-behavior: contain; }
+  .mobileFilters label { display: flex; align-items: center; gap: 12px; padding: 8px; min-height: 40px; cursor: pointer; }
+  .mobileFilters input[type="radio"] { width: 20px; height: 20px; accent-color: var(--nav-accent); }
+  .mobileFilters input:checked + span { color: var(--nav-accent); }
+  .filterActions { display: flex; gap: 8px; padding: 8px; }
+  .filterActions > * { flex: 1; padding: 12px 16px; font: 500 16px/1.4 var(--display); }
+  .filterActions a { display: flex; align-items: center; border: 1px solid #000; }
+  .filterActions button { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: #000; color: #fff; }
+  .activeFilter { display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; border: 1px solid var(--line); padding: 4px 8px; }
+}

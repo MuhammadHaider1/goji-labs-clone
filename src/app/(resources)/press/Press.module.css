@@ -1,0 +1,16 @@
+.hero, .discovery { padding-block: var(--section-space); }
+.hero :is(h1, p) { max-width: 650px; }
+.announcements { --category-badges-min-width: min-content; padding-bottom: var(--section-space); }
+
+.discovery {
+  background: url("/press/discovery-call.webp") no-repeat center top / auto 100%;
+}
+.discovery h2, .invitation { text-align: center; }
+.discovery h2 { color: var(--hero-text); font-size: 64px; }
+.invitation { margin-block: 32px; color: var(--dark-line); }
+
+@media (max-width: 781px) {
+  .discovery { background-image: none; }
+  .discovery h2 { font-size: 32px; }
+  .invitation { margin-block: 24px; }
+}

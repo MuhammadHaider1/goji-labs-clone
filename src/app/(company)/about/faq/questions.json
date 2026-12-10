@@ -1,0 +1,583 @@
+[
+  {
+    "slug": "about-goji-labs",
+    "label": "About Goji Labs",
+    "headingId": "About_Goji_Labs",
+    "questions": [
+      {
+        "id": "who-is-goji-labs",
+        "question": "Who Is Goji Labs?",
+        "answer": "Goji Labs is a strategy-led digital product agency based in Los Angeles. We design and build AI-powered products, custom software, mobile and web applications, and the UX behind them for enterprise teams, private equity-backed portfolio companies, and startups. Our four service pillars are AI Product Development, App & Software Development, UI/UX Design, and Product Strategy Consulting."
+      },
+      {
+        "id": "when-was-goji-labs-founded",
+        "question": "When Was Goji Labs Founded?",
+        "answer": "Goji Labs was founded in 2014 and has been in business for over 12 years. In that time we have launched more than 500 products, supported over 25 million users, and worked with clients who have collectively raised more than $1 billion."
+      },
+      {
+        "id": "where-is-goji-labs-located",
+        "question": "Where Is Goji Labs Located?",
+        "answer": "Goji Labs is headquartered in Los Angeles, California. We are a US-based agency with team members across multiple cities, and we serve clients nationwide through dedicated regional pages for Los Angeles, Seattle, Dallas, Houston, Philadelphia, Phoenix, San Jose, San Antonio, and Chicago."
+      },
+      {
+        "id": "how-many-products-has-goji-labs-launched",
+        "question": "How Many Products Has Goji Labs Launched?",
+        "answer": "Goji Labs has launched more than 500 products over 12+ years in business. Those products have collectively supported over 25 million users and have helped client companies raise more than $1 billion in funding."
+      },
+      {
+        "id": "what-industries-does-goji-labs-work-with",
+        "question": "What Industries Does Goji Labs Work With?",
+        "answer": "Goji Labs has shipped products across 20 industries, including AI, SaaS, fintech, healthcare and fitness, education, ecommerce and retail, energy and sustainability, government, gaming, HR and recruiting, insurance, legal and regulation tech, logistics and transportation, media and entertainment, nonprofit, private equity, real estate, social media, and travel and hospitality."
+      },
+      {
+        "id": "what-awards-and-recognition-has-goji-labs-received",
+        "question": "What Awards and Recognition Has Goji Labs Received?",
+        "answer": "Goji Labs made the Inc. 5000 list of fastest-growing private companies in America for 3 years in a row, and has been named the top-reviewed UX agency in Los Angeles by The Manifest. We hold a top 1% Clutch rating among digital product agencies and were recognized in the 2024 New York Product Design Awards."
+      },
+      {
+        "id": "who-are-some-notable-goji-labs-clients",
+        "question": "Who Are Some Notable Goji Labs Clients?",
+        "answer": "Goji Labs has built products for clients including KCRW, WWF, the World Health Organization (WHO), Mural, Animoca Brands, PredictionStrike, k-ID, Hard Assets Alliance, the Educated Choices Program, BYOU, TGS, Gaido, Kabata, Fitness Pact, Wayfarer, and ADAK."
+      },
+      {
+        "id": "is-goji-labs-a-us-based-agency",
+        "question": "Is Goji Labs a US-Based Agency?",
+        "answer": "Yes. Goji Labs is headquartered in Los Angeles, California, contracts under US legal frameworks, and works primarily in US time zones."
+      }
+    ]
+  },
+  {
+    "slug": "why-goji-labs-differentiators",
+    "label": "Why Goji Labs / Differentiators",
+    "headingId": "Why_Goji_Labs_Differentiators",
+    "questions": [
+      {
+        "id": "how-is-goji-labs-different-from-other-digital-product-agencies",
+        "question": "How Is Goji Labs Different From Other Digital Product Agencies?",
+        "answer": "Goji Labs is strategy-led, not feature-led. We bring product strategy, UX, engineering, and AI under one team, so the roadmap, the experience, and the architecture are coordinated from day one. Clients choose Goji when they want a partner who pushes back on the brief when the brief is wrong."
+      },
+      {
+        "id": "when-should-i-choose-goji-labs-over-a-larger-agency",
+        "question": "When Should I Choose Goji Labs Over a Larger Agency?",
+        "answer": "Choose Goji Labs when you need a senior team that engages directly with the work, faster decision cycles, and strategy-led thinking without enterprise consultancy overhead. Larger agencies excel at multi-year transformation programs; Goji is built for focused product engagements where speed and clarity matter more than scale of headcount."
+      },
+      {
+        "id": "when-should-i-choose-goji-labs-over-hiring-freelancers",
+        "question": "When Should I Choose Goji Labs Over Hiring Freelancers?",
+        "answer": "Choose Goji Labs when you need a coordinated team across product strategy, design, engineering, QA, and project management, not a single discipline. Freelancers work for narrow tasks; product builds require all those disciplines moving together against one roadmap and one accountability point."
+      },
+      {
+        "id": "when-should-i-choose-goji-labs-over-building-an-in-house-team",
+        "question": "When Should I Choose Goji Labs Over Building an In-House Team?",
+        "answer": "Choose Goji Labs when you need to move faster than a hiring cycle, validate a direction before committing to permanent headcount, or fill a gap that does not justify a full-time hire. Many clients use Goji to ship the first version, then transition to an internal team once the direction is proven."
+      },
+      {
+        "id": "what-makes-the-goji-labs-approach-strategy-first",
+        "question": "What Makes the Goji Labs Approach ‘Strategy-First’?",
+        "answer": "Strategy-first means we define what should be built, who it serves, and why it creates value before any screen is designed or any code is written. The result: design and development time invested only where it creates real value, not on features that get cut later."
+      },
+      {
+        "id": "why-do-clients-keep-working-with-goji-labs-after-their-first-project",
+        "question": "Why Do Clients Keep Working With Goji Labs After Their First Project?",
+        "answer": "Most digital products are never truly finished. Clients return because launches are followed by feature expansion, optimization, and adaptation as the business evolves, and Goji Labs’s maintenance, post-launch support, and AI Optimization engagements are built for that ongoing work."
+      }
+    ]
+  },
+  {
+    "slug": "getting-started",
+    "label": "Getting Started",
+    "headingId": "Getting_Started",
+    "questions": [
+      {
+        "id": "do-you-work-with-startups-enterprise-teams-and-private-equity-backed-companies",
+        "question": "Do You Work With Startups, Enterprise Teams, And Private Equity-Backed Companies?",
+        "answer": "Yes. We partner with organizations across industries and maturity stages. Our strategy-first approach adapts to the needs of scaling startups, enterprise teams navigating complexity, and PE groups managing product portfolios."
+      },
+      {
+        "id": "how-long-does-it-take-to-build-an-app",
+        "question": "How Long Will It Take to Create My Website or App?",
+        "answer": "Timelines depend on scope, complexity, and the level of strategy needed. Simpler projects can move quickly, while full product builds typically range from several weeks to several months. The best way to get an accurate timeline is to schedule a discovery call so we can understand your goals and requirements."
+      },
+      {
+        "id": "how-much-does-it-cost-to-design-and-develop-a-digital-product",
+        "question": "How Much Does It Cost to Design And Develop a Digital Product?",
+        "answer": "Costs vary based on scope, functionality, platform, and level of strategy required. We take a blended-rate approach that covers design, development, quality assurance, and project management. After understanding your needs, we provide a clear estimate so you know exactly what to expect."
+      },
+      {
+        "id": "what-are-the-steps-in-getting-my-site-built",
+        "question": "What Are the Steps in Getting My Product Built?",
+        "answer": "Every project begins with discovery—aligning on goals, users, and requirements. From there, we move into design, where we shape the product experience. Then development brings those designs to life, followed by QA and launch. Each step is intentional and designed to reduce risk and move the product forward with clarity."
+      },
+      {
+        "id": "what-industries-does-goji-labs-specialize-in",
+        "question": "What Industries Does Goji Labs Specialize in?",
+        "answer": "We’ve partnered across healthcare, finance, energy, logistics, retail, entertainment, HR tech, government, real estate, and more. Our strength is applying strategy, design, and engineering fundamentals to any product category with clarity and precision."
+      },
+      {
+        "id": "what-information-do-you-need-from-me-before-we-begin",
+        "question": "What Information Do You Need From Me Before We Begin?",
+        "answer": "We’ll ask about your business goals, success metrics, users, existing assets, technical requirements, and any constraints or timelines. The more clarity you bring early, the more efficiently we can move through design and development."
+      },
+      {
+        "id": "what-results-can-i-expect-from-your-services",
+        "question": "What Results Can I Expect From Your Services?",
+        "answer": "Our work is designed to deliver strategic, measurable outcomes—not just polished interfaces. That includes improved user experience, clearer product direction, reduced complexity, stronger adoption, and digital products that support your business goals long after launch."
+      },
+      {
+        "id": "whats-the-process-to-get-my-product-from-idea-to-market",
+        "question": "What’s the Process to Take My Product From Idea to Market?",
+        "answer": "We move through structured phases: discovery, design, development, QA, launch, and post-launch optimization. Each phase is collaborative and transparent, ensuring that what we build is aligned with the strategic direction established at the start."
+      }
+    ]
+  },
+  {
+    "slug": "product-strategy-consulting",
+    "label": "Product Strategy & Consulting",
+    "headingId": "Product_Strategy_Consulting",
+    "questions": [
+      {
+        "id": "can-you-collaborate-with-my-internal-leadership-product-or-engineering-teams",
+        "question": "Can You Collaborate With My Internal Leadership, Product, or Engineering Teams?",
+        "answer": "Yes. We frequently work alongside internal teams—founders, CTOs, PMs, engineers—and plug into your existing workflow. Our role is to bring clarity, reduce uncertainty, and help your organization move faster with strategic alignment."
+      },
+      {
+        "id": "can-you-help-validate-my-product-idea-before-i-invest-in-development",
+        "question": "Can You Help Validate My Product Idea Before I Invest in Development?",
+        "answer": "Absolutely. Through discovery sprints, user interviews, and rapid prototyping, we help you test concepts quickly and cost-effectively. The goal is to validate core assumptions early so you can move forward with confidence—and avoid expensive pivots later."
+      },
+      {
+        "id": "do-you-offer-product-market-fit-research-or-competitive-analysis",
+        "question": "Do You Offer Product-Market Fit Research or Competitive Analysis?",
+        "answer": "Yes. We conduct qualitative and quantitative research, competitor audits, and market analysis to understand user behaviors and opportunities in your space. This gives your team data-driven insights that strengthen positioning, reduce assumptions, and guide smarter product decisions."
+      },
+      {
+        "id": "do-you-run-discovery-workshops-or-product-strategy-sprints",
+        "question": "Do You Run Discovery Workshops or Product Strategy Sprints?",
+        "answer": "Yes. Our strategy sprints bring your team and ours together to define goals, unpack user needs, map core flows, and align on success metrics. These workshops compress weeks of decision-making into focused sessions that create clarity and unlock momentum."
+      },
+      {
+        "id": "what-deliverables-come-out-of-a-product-strategy-engagement",
+        "question": "What Deliverables Come Out of a Product Strategy Engagement?",
+        "answer": "Depending on scope, deliverables may include user personas, journey maps, feature prioritization, competitive landscape analysis, technical feasibility assessments, and a strategic roadmap. These become the foundation for design and development, ensuring the product is built right."
+      },
+      {
+        "id": "what-is-product-strategy-and-why-does-it-matter-before-design-and-development",
+        "question": "What Is Product Strategy and Why Does It Matter Before Design and Development?",
+        "answer": "Product strategy clarifies what you’re building, who it serves, and why it matters—before a single screen is designed. It reduces risk by aligning your business goals, user needs, and technical constraints into a clear plan. The result is a focused roadmap that ensures design and development time is invested where it creates real value."
+      },
+      {
+        "id": "do-you-offer-fractional-product-leadership",
+        "question": "Do You Offer Fractional Product Leadership?",
+        "answer": "Yes. Goji Labs provides fractional product leadership for companies that need senior product judgment without committing to a full-time hire, paired with the design and engineering capability to ship the work."
+      },
+      {
+        "id": "can-you-advise-on-go-to-market-strategy",
+        "question": "Can You Advise on Go-to-Market Strategy?",
+        "answer": "Yes. Goji Labs’s product strategy work includes go-to-market positioning, customer segmentation, pricing strategy, and launch planning where relevant. We do not replace a dedicated marketing agency, but we ensure the product is built to support the GTM motion the business is pursuing."
+      }
+    ]
+  },
+  {
+    "slug": "ai-product-development",
+    "label": "AI Product Development",
+    "headingId": "AI_Product_Development",
+    "questions": [
+      {
+        "id": "what-does-ai-product-development-mean-at-goji-labs",
+        "question": "What Does AI Product Development Mean at Goji Labs?",
+        "answer": "AI product development at Goji Labs is the work of designing and building AI-powered products, copilots, assistants, and workflows that produce measurable business outcomes. We treat AI as part of the product system, not as a feature layered on top. Every engagement is grounded in a clear use case, a defined data strategy, and a path from prototype to production."
+      },
+      {
+        "id": "when-does-it-make-sense-to-build-ai-into-a-product-versus-wait",
+        "question": "When Does It Make Sense to Build AI Into a Product Versus Wait?",
+        "answer": "It makes sense when the use case has a clear business outcome, a usable data foundation, and a user workflow AI can meaningfully improve. It does not when AI is being added for novelty or when the problem can be solved more reliably with conventional software. Goji Labs runs a 2-to-4 week AI Strategy & Opportunity Mapping engagement to answer this question with specifics."
+      },
+      {
+        "id": "how-much-does-it-cost-to-build-an-ai-powered-product",
+        "question": "How Much Does It Cost to Build an AI-Powered Product?",
+        "answer": "Cost depends on scope, data complexity, and whether you are building net-new or enhancing an existing product. Goji Labs uses a blended rate covering strategy, design, development, QA, and project management. A focused AI prototype runs 2 to 6 weeks; a full AI product build typically spans several months."
+      },
+      {
+        "id": "how-long-does-it-take-to-build-an-ai-product-from-idea-to-launch",
+        "question": "How Long Does It Take to Build an AI Product From Idea to Launch?",
+        "answer": "Goji Labs AI engagements follow a phased timeline: 2 to 4 weeks for AI Strategy & Opportunity Mapping, 2 to 6 weeks for AI Prototyping & Rapid Validation, and several months for full design, build, and launch. Phasing reduces risk by validating feasibility before committing to full development."
+      },
+      {
+        "id": "what-is-an-ai-data-layer-and-why-does-it-matter",
+        "question": "What Is an AI Data Layer and Why Does It Matter?",
+        "answer": "An AI data layer is the infrastructure that connects AI models to your proprietary data through retrieval pipelines, vector databases, and orchestration logic. It matters because AI outputs are only as accurate as the data the model can access. Without a structured data layer, AI systems produce inconsistent results, hallucinate information, and lose value over time. Goji Labs designs the data layer that makes AI accurate, reliable, and grounded in your business context."
+      },
+      {
+        "id": "should-we-build-ai-features-in-house-or-partner-with-an-agency",
+        "question": "Should We Build AI Features In-House or Partner With an Agency?",
+        "answer": "In-house makes sense when you have an established ML team and a long AI roadmap. An agency like Goji Labs makes sense when you need to move fast, validate before hiring, or build AI capability without committing to a full internal team. Many clients use Goji to ship the first production version, then hand off ongoing work to their internal team."
+      },
+      {
+        "id": "do-you-build-with-custom-ai-models-or-use-existing-apis-like-openai-and-anthropic",
+        "question": "Do You Build With Custom AI Models or Use Existing APIs Like OpenAI and Anthropic?",
+        "answer": "Both, depending on the use case. Most AI products are best served by integrating leading foundation models from OpenAI, Anthropic, or Google through APIs, then layering RAG, prompt design, and orchestration on top. Custom or fine-tuned models are reserved for cases where accuracy, latency, cost, or data sovereignty genuinely require it."
+      },
+      {
+        "id": "how-do-you-handle-ai-model-accuracy-and-ongoing-optimization",
+        "question": "How Do You Handle AI Model Accuracy and Ongoing Optimization?",
+        "answer": "We treat accuracy as a system property, not a model property. Goji Labs designs evaluation frameworks, validation layers, structured data connections, and user feedback loops that improve outputs over time. AI Optimization & Continuous Improvement is a dedicated service for monitoring production performance, refining prompts, and expanding capability."
+      },
+      {
+        "id": "how-do-you-make-ai-features-feel-trustworthy-to-users",
+        "question": "How Do You Make AI Features Feel Trustworthy to Users?",
+        "answer": "Trust in AI is a UX problem more often than a model problem. Goji Labs designs interaction patterns that set clear expectations, communicate uncertainty, surface explainable outputs, and incorporate human-in-the-loop checkpoints where appropriate. Users should always understand what the system will do next and how to correct it when it is wrong."
+      },
+      {
+        "id": "can-goji-labs-help-us-decide-if-our-product-even-needs-ai",
+        "question": "Can Goji Labs Help Us Decide if Our Product Even Needs AI?",
+        "answer": "Yes. AI Strategy & Opportunity Mapping is a 2-to-4 week engagement designed for this question. The deliverable is a prioritized roadmap of what to build, in what order, and what not to build at all."
+      }
+    ]
+  },
+  {
+    "slug": "ui-ux-design-process",
+    "label": "UI/UX Design Process",
+    "headingId": "UIUX_Design_Process",
+    "questions": [
+      {
+        "id": "do-you-create-design-systems-or-component-libraries",
+        "question": "Do You Create Design Systems or Component Libraries?",
+        "answer": "Yes. For larger products or teams, we build scalable component libraries to maintain consistency across screens, features, and future iterations."
+      },
+      {
+        "id": "how-do-i-navigate-figma-during-the-project",
+        "question": "How Do I Navigate Figma During the Project?",
+        "answer": "You can explore pages through the sidebar, leave comments by pressing “C,” and review prototypes with interactive flows. If you ever need help navigating or reviewing the work, your design team will walk you through everything."
+      },
+      {
+        "id": "how-much-control-do-i-have-over-the-design",
+        "question": "How Much Control Do I Have Over the Design?",
+        "answer": "You have full decision-making power. We bring recommendations based on best practices, research, and user behavior—but the final direction is always yours."
+      },
+      {
+        "id": "what-deliverables-can-i-expect-during-the-design-phase",
+        "question": "What Deliverables Can I Expect During the Design Phase?",
+        "answer": "Deliverables may include wireframes, user flows, prototypes, high-fidelity screens, design systems, and documented interaction patterns. These assets ensure the development team can implement the product with clarity and precision."
+      },
+      {
+        "id": "what-if-my-site-looks-different-from-the-figma-design",
+        "question": "What If My Site Looks Different From the Figma Design?",
+        "answer": "Designs are built to match real content, so differences often come from updated text, images, or layout variations. If you’re ever unsure, talk to your project team—we’ll help ensure the design accommodates how your content will evolve."
+      },
+      {
+        "id": "what-is-figma-and-how-do-you-use-it",
+        "question": "What Is Figma and How Do You Use It?",
+        "answer": "Figma is our primary collaborative design platform. It’s where we build your product’s visual system, flows, and prototypes. You’ll have full access as designs evolve, giving you real-time visibility into every screen and interaction."
+      },
+      {
+        "id": "what-is-usability-testing",
+        "question": "What Is Usability Testing?",
+        "answer": "Usability testing evaluates prototypes with real users to validate whether the design is intuitive and functional. It helps identify friction early—before development—saving time, effort, and cost down the line."
+      },
+      {
+        "id": "what-is-user-research-and-why-is-it-important",
+        "question": "What Is User Research and Why Is It Important?",
+        "answer": "User research helps us understand your users’ needs, motivations, and behaviors before designing solutions. This data drives more intuitive experiences, reduces redesign costs, and improves product performance after launch."
+      },
+      {
+        "id": "why-is-the-design-phase-important",
+        "question": "Why Is the Design Phase Important?",
+        "answer": "Design establishes the visual and experiential foundation for your product. It eliminates ambiguity, aligns teams, and ensures the end experience is cohesive and user-friendly. Once the design is approved, development executes it exactly as shown."
+      },
+      {
+        "id": "do-you-do-brand-identity-or-visual-design-work-too",
+        "question": "Do You Do Brand Identity or Visual Design Work Too?",
+        "answer": "Yes. Goji Labs handles brand identity and visual design as part of product engagements where needed, including design systems, logo and brand mark development, typography, and visual language. The work is integrated with product UX so brand and experience stay coherent."
+      },
+      {
+        "id": "how-does-goji-labs-balance-ux-research-with-timeline-pressure",
+        "question": "How Does Goji Labs Balance UX Research With Timeline Pressure?",
+        "answer": "We scope research to fit the decision it needs to inform. For early-stage products, that means rapid discovery sprints and lightweight user interviews; for mature products, structured research, competitive analysis, and analytics review. We invest in research where it materially reduces risk, not as a default checkbox."
+      }
+    ]
+  },
+  {
+    "slug": "software-development-process",
+    "label": "Software Development Process",
+    "headingId": "Software_Development_Process",
+    "questions": [
+      {
+        "id": "can-you-collaborate-with-my-internal-engineering-team",
+        "question": "Can You Collaborate With My Internal Engineering Team?",
+        "answer": "Absolutely. We regularly work alongside internal developers, CTOs, and product managers. Our development approach is flexible and designed to complement existing technical teams."
+      },
+      {
+        "id": "do-you-build-custom-apis-or-integrate-third-party-apis",
+        "question": "Do You Build Custom APIs or Integrate Third-Party APIs?",
+        "answer": "Yes. We can build custom APIs tailored to your product, or integrate third-party solutions such as payment gateways, authentication systems, data services, analytics, or external tools."
+      },
+      {
+        "id": "do-you-follow-an-agile-development-process",
+        "question": "Do You Follow an Agile Development Process?",
+        "answer": "Yes. We work in iterative sprints, prioritize transparency, and deliver ongoing updates. This allows us to adapt quickly, reduce risk, and keep development aligned with your goals and timeline."
+      },
+      {
+        "id": "do-you-support-devops-ci-cd-or-automated-testing",
+        "question": "Do You Support DevOps, CI/CD, or Automated Testing?",
+        "answer": "Yes. For products that require continuous delivery or complex environments, we support automated testing, CI/CD pipelines, and scalable infrastructure to ensure stability and reliability."
+      },
+      {
+        "id": "how-does-quality-assurance-qa-work",
+        "question": "How Does Quality Assurance (QA) Work?",
+        "answer": "QA happens continuously throughout development. Our team tests functionality, performance, accessibility, and responsiveness across devices. Before launch, we run a full test cycle and invite you to evaluate the product as well."
+      },
+      {
+        "id": "what-is-the-process-for-building-and-updating-pages-and-functionalities",
+        "question": "What Are the Steps for Building and Updating Features?",
+        "answer": "We scope the update, build it on staging, run QA, review it with you, then deploy it to production. This process ensures changes are tested, stable, and aligned with the product roadmap."
+      },
+      {
+        "id": "what-are-the-steps-in-the-development-phase",
+        "question": "What Happens During the Development Phase?",
+        "answer": "Development translates design into a working product. We build features, implement functionality, integrate APIs, test components, and share progress weekly. You’ll be able to review each step as the product comes together."
+      },
+      {
+        "id": "do-you-offer-dedicated-development-teams",
+        "question": "Do You Offer Dedicated Development Teams?",
+        "answer": "Yes. For clients who need ongoing capacity rather than a defined project, Goji Labs provides dedicated development teams that operate as an extension of the client’s internal team, with team composition tailored to the work."
+      },
+      {
+        "id": "how-is-a-goji-labs-project-team-structured",
+        "question": "How Is a Goji Labs Project Team Structured?",
+        "answer": "A typical Goji Labs team includes a product strategist, UX designer, project manager, and one to several engineers. Larger engagements add specialized roles such as AI engineers, mobile developers, or QA specialists, and every project is led by a senior team member as the client’s single point of accountability."
+      }
+    ]
+  },
+  {
+    "slug": "pe-enterprise",
+    "label": "PE & Enterprise",
+    "headingId": "PE_Enterprise",
+    "questions": [
+      {
+        "id": "how-does-goji-labs-work-with-private-equity-backed-companies",
+        "question": "How Does Goji Labs Work With Private Equity-Backed Companies?",
+        "answer": "Goji Labs works with PE-backed companies in four engagement models: single portfolio builds, multi-portfolio preferred partner arrangements, pre-acquisition due diligence, and post-acquisition or exit-readiness work. The right model depends on portfolio strategy and company maturity."
+      },
+      {
+        "id": "can-goji-labs-run-pre-acquisition-product-or-technical-due-diligence",
+        "question": "Can Goji Labs Run Pre-Acquisition Product or Technical Due Diligence?",
+        "answer": "Yes. Goji Labs runs focused product and technical due diligence for PE firms evaluating acquisition targets, including a product audit, architecture review, UX risk assessment, and the post-acquisition investment estimate needed to bring the product to portfolio standards."
+      },
+      {
+        "id": "do-you-support-post-acquisition-product-integration",
+        "question": "Do You Support Post-Acquisition Product Integration?",
+        "answer": "Yes. We work with the operating partner and the acquired company’s leadership to align the product to the broader portfolio thesis, stabilize technical debt, and accelerate roadmap delivery to hit value-creation targets."
+      },
+      {
+        "id": "can-goji-labs-be-a-preferred-partner-across-multiple-portfolio-companies",
+        "question": "Can Goji Labs Be a Preferred Partner Across Multiple Portfolio Companies?",
+        "answer": "Yes. Goji Labs operates as a preferred product partner for several PE firms, supporting multiple portfolio companies under a single relationship while letting each company engage on the specific scope it needs."
+      },
+      {
+        "id": "how-does-goji-labs-help-pe-backed-companies-prepare-for-exit",
+        "question": "How Does Goji Labs Help PE-Backed Companies Prepare for Exit?",
+        "answer": "We reduce technical debt, harden the product against scrutiny in technical due diligence, document product strengths, and address UX or architecture issues sophisticated buyers will flag. The goal is to remove product-side friction from the exit process."
+      },
+      {
+        "id": "whats-different-about-working-with-enterprise-versus-startup-teams",
+        "question": "What’s Different About Working With Enterprise Versus Startup Teams?",
+        "answer": "Enterprise engagements involve more stakeholders, longer decision cycles, and higher documentation, security, and compliance requirements. Startups prioritize speed and validation. Goji Labs adapts process to organizational maturity: more strategic framing and alignment for enterprises, faster iteration for early-stage teams."
+      },
+      {
+        "id": "do-you-support-enterprise-governance-change-management-and-stakeholder-reporting",
+        "question": "Do You Support Enterprise Governance, Change Management, and Stakeholder Reporting?",
+        "answer": "Yes. For enterprise engagements, Goji Labs attends steering committees, provides weekly status reporting, and supports change-management workflows that bring internal stakeholders along with the project."
+      }
+    ]
+  },
+  {
+    "slug": "engagement-models",
+    "label": "Engagement Models",
+    "headingId": "Engagement_Models",
+    "questions": [
+      {
+        "id": "what-engagement-models-does-goji-labs-offer",
+        "question": "What Engagement Models Does Goji Labs Offer?",
+        "answer": "Goji Labs offers four engagement models: project-based engagements with defined scope, ongoing retainers, discovery or strategy sprints, and dedicated development teams that operate as an extension of the client’s internal team. The right model depends on scope, timeline, and existing in-house product capability."
+      },
+      {
+        "id": "can-we-hire-goji-labs-for-just-a-discovery-or-strategy-phase",
+        "question": "Can We Hire Goji Labs for Just a Discovery or Strategy Phase?",
+        "answer": "Yes. Many engagements start with a focused 2-to-4 week sprint such as AI Strategy & Opportunity Mapping, a Product Strategy Sprint, or a Digital Product Audit, with no commitment to follow-on design and development work."
+      },
+      {
+        "id": "do-you-offer-fractional-cpo-or-product-leadership",
+        "question": "Do You Offer Fractional CPO or Product Leadership?",
+        "answer": "Yes. Goji Labs provides fractional product leadership for companies that need senior product judgment without a full-time hire, paired with the design and engineering capability to translate strategy into shipped work."
+      },
+      {
+        "id": "can-we-engage-goji-labs-on-a-retainer",
+        "question": "Can We Engage Goji Labs on a Retainer?",
+        "answer": "Yes. Retainer engagements typically begin after launch and cover ongoing development, optimization, and maintenance. Most clients start at 10 to 30 hours per month and scale down to 3 to 10 hours once the product stabilizes."
+      },
+      {
+        "id": "whats-the-typical-project-size-and-timeline",
+        "question": "What’s the Typical Project Size and Timeline?",
+        "answer": "Most Goji Labs engagements start at $25,000 and typically take 3-6 months of delivery. Smaller engagements like AI Strategy & Opportunity Mapping or a Product Strategy Sprint are completed in 2 to 4 weeks."
+      },
+      {
+        "id": "whats-the-smallest-engagement-goji-labs-takes-on",
+        "question": "What’s the Smallest Engagement Goji Labs Takes On?",
+        "answer": "The smallest Goji Labs engagement is typically a 2-to-4 week discovery, audit, or strategy sprint scoped to deliver one specific outcome. These often serve as the first phase of a longer relationship."
+      }
+    ]
+  },
+  {
+    "slug": "billing-pricing-maintenance",
+    "label": "Billing, Pricing & Maintenance",
+    "headingId": "Billing_Pricing_Maintenance",
+    "questions": [
+      {
+        "id": "how-can-i-see-what-im-paying-for",
+        "question": "How Can I See What I’m Paying for?",
+        "answer": "After launch, you receive a maintenance document detailing each task, who completed it, time spent, and status. This ensures complete visibility into how your hours are used."
+      },
+      {
+        "id": "how-do-you-bill",
+        "question": "How Do You Bill for Projects?",
+        "answer": "We use a blended rate that covers strategy, design, development, QA, and project management. You’re only billed for the time spent building your product and achieving project outcomes."
+      },
+      {
+        "id": "goji-lab-calculate-hours-needed-update-fix",
+        "question": "How Do You Calculate Hours for an Update or Fix?",
+        "answer": "We assess the update, build it on staging, test it, verify mobile compatibility, then deploy it to production. Each step is logged with clear hour tracking to maintain full transparency."
+      },
+      {
+        "id": "how-many-maintenance-hours-should-i-get",
+        "question": "How Many Maintenance Hours Should I Purchase?",
+        "answer": "Most clients begin with 10–30 hours per month following launch and scale down to 3–10 hours once the product stabilizes. You can adjust hours monthly based on your needs."
+      },
+      {
+        "id": "what-if-i-want-to-make-changes-to-the-design",
+        "question": "What If I Want a Design Update After Launch?",
+        "answer": "Your designer will create the updated asset, you’ll approve it, and then our development team will implement it. Updates can be covered under maintenance hours or billed separately."
+      },
+      {
+        "id": "type-monthly-maintenance-packages-purchase-what-i-get",
+        "question": "What Types of Maintenance Packages Do You Offer?",
+        "answer": "Goji Labs offers many hosting and maintenance solutions that are customized to fit your needs. Setting up a recurrent maintenance package guarantees that we have resources set aside for you at a reduced rate."
+      },
+      {
+        "id": "whats-the-typical-project-cost-range-at-goji-labs",
+        "question": "What’s the Typical Project Cost Range at Goji Labs?",
+        "answer": "Goji Labs engagements typically start at $25,000, and budgets vary by on scope, complexity, and the level of strategy required. Smaller focused engagements such as audits, strategy sprints, or AI Strategy & Opportunity Mapping start at lower price points. We provide a clear estimate after a discovery call."
+      },
+      {
+        "id": "do-you-offer-fixed-bid-pricing-or-only-time-and-materials",
+        "question": "Do You Offer Fixed-Bid Pricing or Only Time-and-Materials?",
+        "answer": "Goji Labs uses a blended-rate, time-and-materials model for most engagements because product work involves discovery and iteration that fixed bids tend to penalize. For tightly scoped deliverables like audits or strategy sprints, we can structure fixed-fee pricing."
+      }
+    ]
+  },
+  {
+    "slug": "compliance-security",
+    "label": "Compliance & Security",
+    "headingId": "Compliance_Security",
+    "questions": [
+      {
+        "id": "does-goji-labs-sign-ndas",
+        "question": "Does Goji Labs Sign NDAs?",
+        "answer": "Yes. Goji Labs signs mutual non-disclosure agreements as standard practice before any substantive discussion of confidential product, business, or technical information."
+      },
+      {
+        "id": "who-owns-the-ip-of-the-product-you-build-for-us",
+        "question": "Who Owns the IP of the Product You Build for Us?",
+        "answer": "You do. Under Goji Labs’s standard engagement terms, the client owns all code, designs, and intellectual property delivered as part of the work. We retain rights only to general methodologies and reusable internal tools."
+      },
+      {
+        "id": "do-you-have-experience-building-hipaa-compliant-products",
+        "question": "Do You Have Experience Building HIPAA-Compliant Products?",
+        "answer": "Yes. Goji Labs has built healthcare products requiring HIPAA-compliant architecture and PHI handling, and we can execute Business Associate Agreements (BAAs) where engagement scope requires it."
+      },
+      {
+        "id": "how-do-you-handle-confidential-business-information-during-projects",
+        "question": "How Do You Handle Confidential Business Information During Projects?",
+        "answer": "Goji Labs treats client business information as confidential by default. Access is limited to the engagement team, communication runs through controlled channels, and we operate under signed NDAs throughout. Additional controls can be added for elevated security requirements."
+      }
+    ]
+  },
+  {
+    "slug": "launch-post-launch-support",
+    "label": "Launch & Post-Launch Support",
+    "headingId": "Launch_Post-Launch_Support",
+    "questions": [
+      {
+        "id": "do-you-offer-ongoing-product-optimization",
+        "question": "Do You Offer Ongoing Product Optimization?",
+        "answer": "Yes. We can analyze product usage, identify improvement opportunities, refine UX patterns, and enhance performance. This ensures your product continues to evolve with user needs and business goals."
+      },
+      {
+        "id": "do-you-provide-analytics-or-performance-monitoring",
+        "question": "Do You Provide Analytics or Performance Monitoring?",
+        "answer": "Yes. We can set up analytics, monitoring tools, and dashboards to help track performance, user behavior, uptime, and system health."
+      },
+      {
+        "id": "does-goji-labs-provide-hosting-services",
+        "question": "Does Goji Labs Provide Hosting Services?",
+        "answer": "Yes. We offer hosting for many partners, including production and staging environments, routine updates, and maintenance support. Packages are tailored based on traffic, performance needs, and security requirements."
+      },
+      {
+        "id": "my-site-is-down-what-do-i-do",
+        "question": "My Site or App Is Down. What Should I Do?",
+        "answer": "Contact us immediately. We prioritize uptime and will resolve the issue as quickly as possible. Outages can stem from hosting, third-party services, or code changes, and we help address all scenarios."
+      },
+      {
+        "id": "my-site-launched-but-something-broke-who-should-fix-it",
+        "question": "Something Broke After Launch—Who Fixes it?",
+        "answer": "We cover any post-launch bugs related to our work for the first week. After that period—or for issues caused by new plugins, integrations, or external changes—we provide fixes using your maintenance hours or at an agreed-upon rate."
+      },
+      {
+        "id": "when-is-my-site-app-done",
+        "question": "When Is My Site or App Considered “Done”?",
+        "answer": "The product is considered complete at launch, but digital products are never truly finished. We support improvements, updates, and feature expansions as your business evolves."
+      }
+    ]
+  },
+  {
+    "slug": "core-technologies-tools",
+    "label": "Core Technologies & Tools",
+    "headingId": "Core_Technologies_Tools",
+    "questions": [
+      {
+        "id": "do-you-build-native-ios-and-android-apps",
+        "question": "Do You Build Native iOS and Android Apps?",
+        "answer": "Yes. We support native development for iOS (Swift/SwiftUI) and Android (Kotlin), as well as cross-platform frameworks when appropriate. The choice depends on your users, roadmap, and long-term technical needs."
+      },
+      {
+        "id": "do-you-follow-accessibility-standards",
+        "question": "Do You Follow Accessibility Standards?",
+        "answer": "Yes. We design and develop to meet modern accessibility best practices and WCAG guidelines, ensuring your product is usable by a wider audience and compliant with industry standards."
+      },
+      {
+        "id": "do-you-support-ai-or-machine-learning-features",
+        "question": "Do You Support AI or Machine Learning Features?",
+        "answer": "Yes. We can integrate AI-powered features such as recommendations, natural language processing, automations, and custom ML logic—based on what aligns with your product and users."
+      },
+      {
+        "id": "how-do-you-choose-the-right-tech-stack-for-my-product",
+        "question": "How Do You Choose the Right Tech Stack for My Product?",
+        "answer": "We evaluate your product goals, performance requirements, scalability needs, team constraints, and long-term roadmap. Then we select a stack that balances flexibility, reliability, and cost efficiency."
+      },
+      {
+        "id": "what-technologies-do-you-use-for-front-end-development",
+        "question": "What Technologies Do You Use for Front-End Development?",
+        "answer": "We work with modern frameworks like React, Next.js, Vue, and other ecosystem tools. These technologies allow us to build fast, reliable, and scalable user interfaces across web and mobile platforms."
+      },
+      {
+        "id": "why-do-you-use-open-source-libraries-why-not-build-everything-from-scratch",
+        "question": "Why Do You Use Open-Source Libraries Instead of Building Everything From Scratch?",
+        "answer": "Open-source libraries have been tested at scale by thousands of developers, reducing risk and development time. They allow us to focus on building the unique parts of your product—where innovation and differentiation matter most."
+      },
+      {
+        "id": "why-do-you-use-go-for-backend-development",
+        "question": "Why Do You Use Go for Backend Development?",
+        "answer": "We use Go for backend development because it helps us build fast, dependable products that can grow with our clients’ needs. It delivers strong performance without adding unnecessary complexity, which means the systems we build are easier to maintain, improve, and scale over time."
+      }
+    ]
+  }
+]

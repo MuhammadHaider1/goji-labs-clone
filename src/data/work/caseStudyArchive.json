@@ -1,0 +1,3244 @@
+{
+  "services": {
+    "ai-product-development": "AI Product Development",
+    "software-development": "App & Software Development",
+    "ux-ui-design": "UI/UX Design",
+    "product-management": "Product Strategy"
+  },
+  "studies": [
+    {
+      "label": "Intterra Group",
+      "href": "/case-studies/intterra-emergency-awareness-platform",
+      "description": "Powering Emergency Response in a Real-Time Mobile Portal.",
+      "primaryIndustry": "Government & Public Sector",
+      "image": "/case-studies/media/intterra-emergency-awareness-platform.webp",
+      "listImage": "/home/work/intterra.webp",
+      "video": "/home/work/intterra.mp4",
+      "tags": [
+        {
+          "label": "UX Research",
+          "href": "/services/ux-research-services"
+        },
+        {
+          "label": "MVP Development",
+          "href": "/services/mvp-development"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "70%",
+          "copy": "Reduced Technical Debt",
+          "direction": "up"
+        },
+        {
+          "value": "350",
+          "copy": "Agencies Supported Nationwide",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "70%",
+          "copy": "Reduced Technical Debt"
+        }
+      ],
+      "industries": [
+        "government-product-development",
+        "private-equity-product-development",
+        "saas-platform-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 19
+    },
+    {
+      "label": "k-ID",
+      "href": "/case-studies/kid-child-safety-verification-platform",
+      "description": "The World’s First Cross-Platform Solution for Safely Onboarding Children.",
+      "primaryIndustry": "Legal & Regulation Tech",
+      "image": "/case-studies/media/kid-child-safety-verification-platform.webp",
+      "listImage": "/home/work/k-id.webp",
+      "video": "/home/work/k-id.mp4",
+      "tags": [
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "$51M",
+          "copy": "Raised in Series A in 9 Months",
+          "direction": "up"
+        },
+        {
+          "value": "1,400%",
+          "copy": "Increase in Team Growth",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "$51M",
+          "copy": "Raised in Series A in 9 Months"
+        }
+      ],
+      "industries": [
+        "enterprise-product-development",
+        "legal-regulation-tech-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design"
+      ],
+      "filterOrder": 28
+    },
+    {
+      "label": "Valara",
+      "href": "/case-studies/valara-rental-management-software",
+      "description": "An All-in-One Rental Management SaaS Platform for Fleet Businesses.",
+      "primaryIndustry": "Logistics & Transportation",
+      "image": "/home/work/valara.webp",
+      "listImage": "/case-studies/media/valara-rental-management-software-list.png",
+      "video": null,
+      "tags": [
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        },
+        {
+          "label": "Dedicated Development Team",
+          "href": "/services/dedicated-development-team"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "$5M",
+          "copy": "New Revenue in First 9 Months",
+          "direction": "up"
+        },
+        {
+          "value": "32%",
+          "copy": "Increase in Host Revenue",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "$5M",
+          "copy": "New Revenue in First 9 Months"
+        }
+      ],
+      "industries": [
+        "logistics-transportation-product-development",
+        "saas-platform-development"
+      ],
+      "services": [
+        "software-development",
+        "product-management"
+      ],
+      "filterOrder": 15
+    },
+    {
+      "label": "Enterprise Insurance Carrier",
+      "href": "/case-studies/enterprise-auto-insurance-mobile-app",
+      "description": "Making Insurance Engagement Exciting Through Gamification.",
+      "primaryIndustry": "Insurance",
+      "image": "/case-studies/media/enterprise-auto-insurance-mobile-app.webp",
+      "listImage": "/case-studies/media/enterprise-auto-insurance-mobile-app-list.webp",
+      "video": "/home/work/insurance.mp4",
+      "tags": [
+        {
+          "label": "Dedicated Development Team",
+          "href": "/services/dedicated-development-team"
+        },
+        {
+          "label": "Mobile App Development",
+          "href": "/services/mobile-app-development-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "15%",
+          "copy": "Average Discount Received for Drivers Earned",
+          "direction": "up"
+        },
+        {
+          "value": "38%",
+          "copy": "Increase in Quote-to-Policy Conversion",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "15%",
+          "copy": "Average Discount Received for Drivers Earned"
+        }
+      ],
+      "industries": [
+        "enterprise-product-development",
+        "insurance-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 41
+    },
+    {
+      "label": "Castability",
+      "href": "/case-studies/castability-actor-performance-app",
+      "description": "Revolutionizing the Actor Training Experience Through an Intuitive Mobile App.",
+      "primaryIndustry": "Media & Entertainment",
+      "image": "/home/work/castability.webp",
+      "listImage": "/case-studies/media/castability-actor-performance-app-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Product Strategy Sprint",
+          "href": "/services/product-strategy-sprint"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "29%",
+          "copy": "Increase in Daily Active Users",
+          "direction": "up"
+        },
+        {
+          "value": "34%",
+          "copy": "Lift in Casting Engagement Rate",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "29%",
+          "copy": "Increase in Daily Active Users"
+        }
+      ],
+      "industries": [
+        "community-social-media-product-development",
+        "education-product-development",
+        "entertainment-media-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 16
+    },
+    {
+      "label": "Katzkin Automotive Leather",
+      "href": "/case-studies/katzkin-custom-automotive-ecommerce-redesign",
+      "description": "Reinventing an Automotive Interior Retailers eCommerce Experience.",
+      "primaryIndustry": "eCommerce & Retail",
+      "image": "/case-studies/media/katzkin-custom-automotive-ecommerce-redesign.webp",
+      "listImage": "/home/work/katzkin.webp",
+      "video": "/home/work/katzkin.mp4",
+      "tags": [
+        {
+          "label": "Product Strategy Consulting",
+          "href": "/services/product-strategy-consulting"
+        },
+        {
+          "label": "UX Research",
+          "href": "/services/ux-research-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "29%",
+          "copy": "Increase in Online Configuration Usage",
+          "direction": "up"
+        },
+        {
+          "value": "20%",
+          "copy": "Increase in Lead Conversions",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "29%",
+          "copy": "Increase in Online Configuration Usage"
+        }
+      ],
+      "industries": [
+        "ecommerce-retail-product-development",
+        "logistics-transportation-product-development",
+        "private-equity-product-development"
+      ],
+      "services": [
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 23
+    },
+    {
+      "label": "AnyMile by Mitsubishi",
+      "href": "/case-studies/anymile-mitsubishi-drone-logistics-platform",
+      "description": "Building the Future of Cargo Delivery With Drone Logistics.",
+      "primaryIndustry": "Logistics & Transportation",
+      "image": "/case-studies/media/anymile-mitsubishi-drone-logistics-platform.webp",
+      "listImage": "/case-studies/media/anymile-mitsubishi-drone-logistics-platform-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        },
+        {
+          "label": "UX Research",
+          "href": "/services/ux-research-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "35%",
+          "copy": "Reduction in Route Planning Time",
+          "direction": "down"
+        },
+        {
+          "value": "2023",
+          "copy": "Won Best of CES",
+          "direction": null
+        }
+      ],
+      "overlay": [],
+      "industries": [
+        "enterprise-product-development",
+        "logistics-transportation-product-development"
+      ],
+      "services": [
+        "ux-ui-design"
+      ],
+      "filterOrder": 17
+    },
+    {
+      "label": "KCRW",
+      "href": "/case-studies/kcrw-member-experience-platform",
+      "description": "Reimagining a Legacy Radio Station's Mobile App for the Next Generation.",
+      "primaryIndustry": "Media & Entertainment",
+      "image": "/home/work/kcrw.webp",
+      "listImage": "/case-studies/media/kcrw-member-experience-platform-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Mobile App Development",
+          "href": "/services/mobile-app-development-services"
+        },
+        {
+          "label": "Product Strategy Consulting",
+          "href": "/services/product-strategy-consulting"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "5,000",
+          "copy": "Listeners to Monthly Subscribers",
+          "direction": "up"
+        },
+        {
+          "value": "60%",
+          "copy": "Increase in App Member Donations",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "5,000",
+          "copy": "Listeners to Monthly Subscribers"
+        }
+      ],
+      "industries": [
+        "ai-software-development",
+        "entertainment-media-product-development",
+        "nonprofit-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 22
+    },
+    {
+      "label": "The Word",
+      "href": "/case-studies/the-word-bible-reading-platform",
+      "description": "Modernizing Bible Reading for a Digital Audience.",
+      "primaryIndustry": "Education",
+      "image": "/case-studies/media/the-word-bible-reading-platform.webp",
+      "listImage": "/case-studies/media/the-word-bible-reading-platform-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Mobile App Development",
+          "href": "/services/mobile-app-development-services"
+        },
+        {
+          "label": "MVP Development",
+          "href": "/services/mvp-development"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "809",
+          "copy": "5-star App Store Reviews",
+          "direction": "up"
+        },
+        {
+          "value": "100K",
+          "copy": "New Member Signups",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "809",
+          "copy": "5-star App Store Reviews"
+        }
+      ],
+      "industries": [
+        "education-product-development",
+        "entertainment-media-product-development",
+        "nonprofit-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 35
+    },
+    {
+      "label": "TGS",
+      "href": "/case-studies/tgs-energy-intelligence-dashboard",
+      "description": "Redesigned a Global Energy Intelligence Platform to Drive Clarity.",
+      "primaryIndustry": "Energy & Sustainability",
+      "image": "/case-studies/media/tgs-energy-intelligence-dashboard.webp",
+      "listImage": "/case-studies/media/tgs-energy-intelligence-dashboard-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Digital Product Audit",
+          "href": "/services/digital-product-audit-services"
+        },
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "405%",
+          "copy": "Increase in Revenue Generating Traffic",
+          "direction": "up"
+        },
+        {
+          "value": "6%",
+          "copy": "Overall Increase in Site-Wide Engagement",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "405%",
+          "copy": "Increase in Revenue Generating Traffic"
+        }
+      ],
+      "industries": [
+        "energy-sustainability-product-development",
+        "enterprise-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 56
+    },
+    {
+      "label": "Fitness Pact",
+      "href": "/case-studies/fitness-pact-goal-commitment-app",
+      "description": "Promoting Fitness Goal Accountability Within a Playful Community.",
+      "primaryIndustry": "Community & Social Media",
+      "image": "/home/work/fitness-pact.webp",
+      "listImage": "/case-studies/media/fitness-pact-goal-commitment-app-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Mobile App Development",
+          "href": "/services/mobile-app-development-services"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "4.6",
+          "copy": "App Store Rating",
+          "direction": "up"
+        },
+        {
+          "value": "52%",
+          "copy": "Improvement in Goal Completion Rates",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "4.6",
+          "copy": "App Store Rating"
+        }
+      ],
+      "industries": [
+        "community-social-media-product-development",
+        "healthcare-fitness-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design"
+      ],
+      "filterOrder": 33
+    },
+    {
+      "label": "Schoolhouse Moolah",
+      "href": "/case-studies/schoolhouse-moolah-classroom-economy-platform",
+      "description": "A Gamified Classroom Economy That Teaches Financial Literacy.",
+      "primaryIndustry": "Education",
+      "image": "/case-studies/media/schoolhouse-moolah-classroom-economy-platform.webp",
+      "listImage": "/case-studies/media/schoolhouse-moolah-classroom-economy-platform-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Software Development",
+          "href": "/services/software-development-services"
+        },
+        {
+          "label": "Custom Mobile App Development",
+          "href": "/services/custom-mobile-app-development"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "25%",
+          "copy": "Increase in Onboarding Success",
+          "direction": "up"
+        },
+        {
+          "value": "60%",
+          "copy": "Increase in Classroom Participation Rates",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "25%",
+          "copy": "Increase in Onboarding Success"
+        }
+      ],
+      "industries": [
+        "education-product-development",
+        "finance-blockchain-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design"
+      ],
+      "filterOrder": 13
+    },
+    {
+      "label": "Gaido",
+      "href": "/case-studies/gaido-authentic-travel-discovery-app",
+      "description": "Helping Travelers Discover the World through a Local Lens.",
+      "primaryIndustry": "Travel & Hospitality",
+      "image": "/case-studies/media/gaido-authentic-travel-discovery-app.webp",
+      "listImage": "/case-studies/media/gaido-authentic-travel-discovery-app-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Dedicated Development Team",
+          "href": "/services/dedicated-development-team"
+        },
+        {
+          "label": "Mobile App Development",
+          "href": "/services/mobile-app-development-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "4.4",
+          "copy": "App Store Rating",
+          "direction": null
+        },
+        {
+          "value": "10K+",
+          "copy": "Curated Travel Experiences Created",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "10K+",
+          "copy": "Curated Travel Experiences Created"
+        }
+      ],
+      "industries": [
+        "community-social-media-product-development",
+        "travel-hospitality-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 27
+    },
+    {
+      "label": "Precision Approach",
+      "href": "/case-studies/precision-approach-ski-snowboard-safety-software",
+      "description": "Building Hardware for a Safer Future for Ski Resorts.",
+      "primaryIndustry": "Legal & Regulation Tech",
+      "image": "/case-studies/media/precision-approach-ski-snowboard-safety-software.webp",
+      "listImage": "/case-studies/media/precision-approach-ski-snowboard-safety-software-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "33%",
+          "copy": "Reduction in Incident Reporting Time",
+          "direction": "down"
+        },
+        {
+          "value": "24%",
+          "copy": "Increase in Athlete Compliance Tracking",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "24%",
+          "copy": "Increase in Athlete Compliance Tracking"
+        }
+      ],
+      "industries": [
+        "legal-regulation-tech-product-development",
+        "travel-hospitality-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 30
+    },
+    {
+      "label": "LumiStella",
+      "href": "/case-studies/lumistella-digital-ecosystem-redesign",
+      "description": "Reimagining a Global Holiday Franchise in a Connected Digital Ecosystem.",
+      "primaryIndustry": "Media & Entertainment",
+      "image": "/case-studies/media/lumistella-digital-ecosystem-redesign.webp",
+      "listImage": "/case-studies/media/lumistella-digital-ecosystem-redesign-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Product Strategy Consulting",
+          "href": "/services/product-strategy-consulting"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "34%",
+          "copy": "Increase in Seasonal Campaign Conversions",
+          "direction": "up"
+        },
+        {
+          "value": "27%",
+          "copy": "Lift in Returning User Sessions",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "34%",
+          "copy": "Increase in Seasonal Campaign Conversions"
+        }
+      ],
+      "industries": [
+        "ecommerce-retail-product-development",
+        "enterprise-product-development",
+        "entertainment-media-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 18
+    },
+    {
+      "label": "Kabata",
+      "href": "/case-studies/kabata-ai-fitness-equipment",
+      "description": "Redefining Strength Training With AI-Powered Equipment.",
+      "primaryIndustry": "Artificial Intelligence",
+      "image": "/case-studies/media/kabata-ai-fitness-equipment.webp",
+      "listImage": "/case-studies/media/kabata-ai-fitness-equipment-list.webp",
+      "video": "/case-studies/media/kabata-ai-fitness-equipment.mp4",
+      "tags": [
+        {
+          "label": "Native App Development",
+          "href": "/services/native-app-development"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "$5M",
+          "copy": "Raised in Funding Series",
+          "direction": "up"
+        },
+        {
+          "value": "4.8",
+          "copy": "Average Product Rating at Launch",
+          "direction": null
+        }
+      ],
+      "overlay": [
+        {
+          "value": "$5M",
+          "copy": "Raised in Funding Series"
+        }
+      ],
+      "industries": [
+        "ai-software-development",
+        "healthcare-fitness-product-development"
+      ],
+      "services": [
+        "ai-product-development",
+        "software-development",
+        "ux-ui-design"
+      ],
+      "filterOrder": 54
+    },
+    {
+      "label": "Mindr",
+      "href": "/case-studies/mindr-workplace-community-app",
+      "description": "Building Inclusive Workplace Communities for Fortune 500s.",
+      "primaryIndustry": "Human Resources & Recruiting",
+      "image": "/case-studies/media/mindr-workplace-community-app.webp",
+      "listImage": "/case-studies/media/mindr-workplace-community-app-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "40+",
+          "copy": "Enterprise Contracts Won",
+          "direction": null
+        },
+        {
+          "value": "2.4x",
+          "copy": "Increase in Workplace Community Participation",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "2.4x",
+          "copy": "Increase in Workplace Community Participation"
+        }
+      ],
+      "industries": [
+        "community-social-media-product-development",
+        "enterprise-product-development",
+        "human-resources-recruiting-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 36
+    },
+    {
+      "label": "Huupe",
+      "href": "/case-studies/huupe-smart-basketball-system",
+      "description": "Bringing an Innovative Smart Basketball Hoop into a Digital Age.",
+      "primaryIndustry": "eCommerce & Retail",
+      "image": "/case-studies/media/huupe-smart-basketball-system.webp",
+      "listImage": "/case-studies/media/huupe-smart-basketball-system-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Agile Software Development",
+          "href": "/services/agile-software-development"
+        },
+        {
+          "label": "Native App Development",
+          "href": "/services/native-app-development"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "$27.4M",
+          "copy": "Raised in Funding Series",
+          "direction": "up"
+        },
+        {
+          "value": "4.8",
+          "copy": "Average Product Rating at Launch",
+          "direction": null
+        }
+      ],
+      "overlay": [
+        {
+          "value": "$27.4M",
+          "copy": "Raised in Funding Series"
+        }
+      ],
+      "industries": [
+        "ecommerce-retail-product-development",
+        "healthcare-fitness-product-development",
+        "entertainment-media-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design"
+      ],
+      "filterOrder": 42
+    },
+    {
+      "label": "NGynS",
+      "href": "/case-studies/ngyns-gynecologic-search-platform",
+      "description": "Replacing Confusion With Clarity in Women’s Specialist Care.",
+      "primaryIndustry": "Artificial Intelligence",
+      "image": "/case-studies/media/ngyns-gynecologic-search-platform.webp",
+      "listImage": "/case-studies/media/ngyns-gynecologic-search-platform-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "AI Assistants & Chatbots",
+          "href": "/services/ai-assistants-conversational-interfaces"
+        },
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "40K",
+          "copy": "Physician Profiles Enriched",
+          "direction": null
+        },
+        {
+          "value": "4",
+          "copy": "AI Decisions per Profile",
+          "direction": null
+        }
+      ],
+      "overlay": [],
+      "industries": [
+        "ai-software-development",
+        "healthcare-fitness-product-development"
+      ],
+      "services": [
+        "ai-product-development",
+        "software-development"
+      ],
+      "filterOrder": 0
+    },
+    {
+      "label": "Mothership",
+      "href": "/case-studies/mothership-parent-calendar-mobile-app",
+      "description": "Taking the Mental Load Off Parents With AI Calendar Capture.",
+      "primaryIndustry": "Artificial Intelligence",
+      "image": "/case-studies/media/mothership-parent-calendar-mobile-app.png",
+      "listImage": "/case-studies/media/mothership-parent-calendar-mobile-app-list.png",
+      "video": null,
+      "tags": [
+        {
+          "label": "AI Data Layer & Infrastructure",
+          "href": "/services/ai-data-layer-infrastructure"
+        },
+        {
+          "label": "Custom Mobile App Development",
+          "href": "/services/custom-mobile-app-development"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "0",
+          "copy": "Events Added Without Approval",
+          "direction": null
+        },
+        {
+          "value": "2",
+          "copy": "Models, One Toggle",
+          "direction": null
+        }
+      ],
+      "overlay": [],
+      "industries": [
+        "ai-software-development",
+        "community-social-media-product-development",
+        "saas-platform-development"
+      ],
+      "services": [
+        "ai-product-development",
+        "ux-ui-design"
+      ],
+      "filterOrder": 1
+    },
+    {
+      "label": "Brightsteps",
+      "href": "/case-studies/brightsteps-clinical-reports-web-platform",
+      "description": "Turning Assessment Notes Into Clinical Reports, in the Clinician’s Own Voice.",
+      "primaryIndustry": "Artificial Intelligence",
+      "image": "/case-studies/media/brightsteps-clinical-reports-web-platform.webp",
+      "listImage": "/case-studies/media/brightsteps-clinical-reports-web-platform-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "AI Workflow Automation",
+          "href": "/services/ai-workflow-automation"
+        },
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "3-5",
+          "copy": "Hours Saved per Report",
+          "direction": null
+        },
+        {
+          "value": "2",
+          "copy": "Privacy Frameworks Covered",
+          "direction": null
+        }
+      ],
+      "overlay": [],
+      "industries": [
+        "ai-software-development",
+        "healthcare-fitness-product-development"
+      ],
+      "services": [
+        "ai-product-development",
+        "software-development",
+        "product-management"
+      ],
+      "filterOrder": 2
+    },
+    {
+      "label": "Major East Coast Energy Provider",
+      "href": "/case-studies/nyc-utility-provider-mobile-app-rebuild",
+      "description": "A Modern Mobile Platform for Millions of Energy Customers.",
+      "primaryIndustry": "Enterprise",
+      "image": "/case-studies/media/nyc-utility-provider-mobile-app-rebuild.webp",
+      "listImage": "/case-studies/media/nyc-utility-provider-mobile-app-rebuild-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Product Strategy Sprint",
+          "href": "/services/product-strategy-sprint"
+        },
+        {
+          "label": "Mobile App Development",
+          "href": "/services/mobile-app-development-services"
+        }
+      ],
+      "metrics": [],
+      "overlay": [],
+      "industries": [
+        "energy-sustainability-product-development",
+        "enterprise-product-development"
+      ],
+      "services": [
+        "software-development",
+        "product-management"
+      ],
+      "filterOrder": 3
+    },
+    {
+      "label": "IDEX Corporation",
+      "href": "/case-studies/idex-corporation-risk-management-utilities-platform",
+      "description": "A Unified Risk Management Platform for Sewer Utilities.",
+      "primaryIndustry": "Enterprise",
+      "image": "/case-studies/media/idex-corporation-risk-management-utilities-platform.webp",
+      "listImage": "/case-studies/media/idex-corporation-risk-management-utilities-platform-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Digital Product Audit",
+          "href": "/services/digital-product-audit-services"
+        },
+        {
+          "label": "Product Strategy Consulting",
+          "href": "/services/product-strategy-consulting"
+        }
+      ],
+      "metrics": [],
+      "overlay": [],
+      "industries": [
+        "energy-sustainability-product-development",
+        "enterprise-product-development",
+        "government-product-development"
+      ],
+      "services": [
+        "product-management"
+      ],
+      "filterOrder": 4
+    },
+    {
+      "label": "US Energy Infrastructure Company",
+      "href": "/case-studies/pipeline-field-operations-platform",
+      "description": "A Unified Energy Platform for Pipeline Field Operations.",
+      "primaryIndustry": "Energy & Sustainability",
+      "image": "/case-studies/media/pipeline-field-operations-platform.webp",
+      "listImage": "/case-studies/media/pipeline-field-operations-platform-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Product Strategy Sprint",
+          "href": "/services/product-strategy-sprint"
+        },
+        {
+          "label": "Digital Product Audit",
+          "href": "/services/digital-product-audit-services"
+        }
+      ],
+      "metrics": [],
+      "overlay": [],
+      "industries": [
+        "energy-sustainability-product-development",
+        "enterprise-product-development"
+      ],
+      "services": [
+        "product-management"
+      ],
+      "filterOrder": 5
+    },
+    {
+      "label": "Drop",
+      "href": "/case-studies/drop-digital-wellbeing-social-screen-time-app",
+      "description": "Designing a Social, Ethical Approach to Digital Wellbeing.",
+      "primaryIndustry": "Healthcare & Fitness",
+      "image": "/case-studies/media/drop-digital-wellbeing-social-screen-time-app.webp",
+      "listImage": "/case-studies/media/drop-digital-wellbeing-social-screen-time-app-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Mobile App Development",
+          "href": "/services/mobile-app-development-services"
+        },
+        {
+          "label": "Product Market Fit",
+          "href": "/services/product-market-fit"
+        }
+      ],
+      "metrics": [],
+      "overlay": [],
+      "industries": [
+        "community-social-media-product-development",
+        "healthcare-fitness-product-development"
+      ],
+      "services": [
+        "software-development",
+        "product-management"
+      ],
+      "filterOrder": 6
+    },
+    {
+      "label": "Wingtap",
+      "href": "/case-studies/wingtap-digital-giving-platform",
+      "description": "Turning Everyday Giving Into Sustained Social Impact.",
+      "primaryIndustry": "Community & Social Media",
+      "image": "/case-studies/media/wingtap-digital-giving-platform.webp",
+      "listImage": "/case-studies/media/wingtap-digital-giving-platform-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Custom Mobile App Development",
+          "href": "/services/custom-mobile-app-development"
+        },
+        {
+          "label": "Product Strategy Consulting",
+          "href": "/services/product-strategy-consulting"
+        }
+      ],
+      "metrics": [],
+      "overlay": [],
+      "industries": [
+        "community-social-media-product-development",
+        "nonprofit-product-development"
+      ],
+      "services": [
+        "product-management"
+      ],
+      "filterOrder": 7
+    },
+    {
+      "label": "Ten Tenths Motor Club",
+      "href": "/case-studies/ten-tenths-motor-club",
+      "description": "A Luxury Automotive Club Membership Platform.",
+      "primaryIndustry": "Travel & Hospitality",
+      "image": "/case-studies/media/ten-tenths-motor-club.webp",
+      "listImage": "/case-studies/media/ten-tenths-motor-club-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Web Development",
+          "href": "/services/web-development"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "3x",
+          "copy": "Increase in Membership Applications",
+          "direction": "up"
+        },
+        {
+          "value": "37%",
+          "copy": "Increase in Event Attendance",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "3x",
+          "copy": "Increase in Membership Applications"
+        }
+      ],
+      "industries": [
+        "logistics-transportation-product-development",
+        "entertainment-media-product-development",
+        "travel-hospitality-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design"
+      ],
+      "filterOrder": 8
+    },
+    {
+      "label": "Trofi",
+      "href": "/case-studies/trofi-collectibles-community-marketplace",
+      "description": "Building a Collector-First Marketplace for the Modern Collectibles Economy.",
+      "primaryIndustry": "eCommerce & Retail",
+      "image": "/case-studies/media/trofi-collectibles-community-marketplace.webp",
+      "listImage": "/case-studies/media/trofi-collectibles-community-marketplace-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Web Development",
+          "href": "/services/web-development"
+        },
+        {
+          "label": "Product Market Fit",
+          "href": "/services/product-market-fit"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "2.7x",
+          "copy": "Increase in Marketplace Transactions",
+          "direction": "up"
+        },
+        {
+          "value": "39%",
+          "copy": "Growth in Community Engagement Within First 6 Months",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "2.7x",
+          "copy": "Increase in Marketplace Transactions"
+        }
+      ],
+      "industries": [
+        "ecommerce-retail-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 9
+    },
+    {
+      "label": "Superfeel",
+      "href": "/case-studies/superfeel-ux-audit-ui-design",
+      "description": "Beyond the Highlight Reel: Designing for Authentic Social Connection.",
+      "primaryIndustry": "Community & Social Media",
+      "image": "/case-studies/media/superfeel-ux-audit-ui-design.webp",
+      "listImage": "/case-studies/media/superfeel-ux-audit-ui-design-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "UX Auditing",
+          "href": "/services/ux-auditing"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "35%",
+          "copy": "Improvement in Task Completion Rates Post-Audit",
+          "direction": "up"
+        },
+        {
+          "value": "26%",
+          "copy": "Increase in User Satisfaction Scores",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "35%",
+          "copy": "Improvement in Task Completion Rates Post-Audit"
+        }
+      ],
+      "industries": [
+        "community-social-media-product-development",
+        "entertainment-media-product-development"
+      ],
+      "services": [
+        "ux-ui-design"
+      ],
+      "filterOrder": 10
+    },
+    {
+      "label": "Plaza",
+      "href": "/case-studies/plaza-social-food-discovery-app",
+      "description": "Bringing Community and Personalization to Local Food Discovery.",
+      "primaryIndustry": "Community & Social Media",
+      "image": "/case-studies/media/plaza-social-food-discovery-app.webp",
+      "listImage": "/case-studies/media/plaza-social-food-discovery-app-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Mobile App Development",
+          "href": "/services/mobile-app-development-services"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "46%",
+          "copy": "Increase in Restaurant Discovery Engagement",
+          "direction": "up"
+        },
+        {
+          "value": "29%",
+          "copy": "Lift in Social Shares per User",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "46%",
+          "copy": "Increase in Restaurant Discovery Engagement"
+        }
+      ],
+      "industries": [
+        "community-social-media-product-development",
+        "travel-hospitality-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design"
+      ],
+      "filterOrder": 11
+    },
+    {
+      "label": "SpecSwap",
+      "href": "/case-studies/specswap-automotive-research-marketplace",
+      "description": "Bringing Trust and Transparency to the Automotive Buying Experience.",
+      "primaryIndustry": "Logistics & Transportation",
+      "image": "/case-studies/media/specswap-automotive-research-marketplace.webp",
+      "listImage": "/case-studies/media/specswap-automotive-research-marketplace-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        },
+        {
+          "label": "Mobile App Development",
+          "href": "/services/mobile-app-development-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "3.1x",
+          "copy": "Increase in Verified Buyer-Seller Matches",
+          "direction": "up"
+        },
+        {
+          "value": "28%",
+          "copy": "Increase in Average Transaction Size",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "3.1x",
+          "copy": "Increase in Verified Buyer-Seller Matches"
+        }
+      ],
+      "industries": [
+        "ecommerce-retail-product-development",
+        "logistics-transportation-product-development"
+      ],
+      "services": [
+        "software-development"
+      ],
+      "filterOrder": 12
+    },
+    {
+      "label": "Pitcheroo",
+      "href": "/case-studies/pitcheroo-screenwriting-marketplace",
+      "description": "Built the First Marketplace for Screenwriters and Producers to Pitch.",
+      "primaryIndustry": "Community & Social Media",
+      "image": "/case-studies/media/pitcheroo-screenwriting-marketplace.webp",
+      "listImage": "/case-studies/media/pitcheroo-screenwriting-marketplace-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Product Strategy Consulting",
+          "href": "/services/product-strategy-consulting"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "3x",
+          "copy": "Increase in Script Submissions",
+          "direction": "up"
+        },
+        {
+          "value": "41%",
+          "copy": "Growth in Producer-to-Writer Match Rate",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "3x",
+          "copy": "Increase in Script Submissions"
+        }
+      ],
+      "industries": [
+        "community-social-media-product-development",
+        "entertainment-media-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 14
+    },
+    {
+      "label": "Cleantech Group",
+      "href": "/case-studies/cleantech-group-website-redesign",
+      "description": "Reintroducing a Sustainability Leader Through Strategic Web Redesign.",
+      "primaryIndustry": "Energy & Sustainability",
+      "image": "/case-studies/media/cleantech-group-website-redesign.webp",
+      "listImage": "/case-studies/media/cleantech-group-website-redesign-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Product Strategy Sprint",
+          "href": "/services/product-strategy-sprint"
+        },
+        {
+          "label": "Website Redesign",
+          "href": "/services/website-redesign"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "31%",
+          "copy": "Increase in Qualified Lead Conversions",
+          "direction": "up"
+        },
+        {
+          "value": "24%",
+          "copy": "Reduction in Bounce Rate",
+          "direction": "down"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "31%",
+          "copy": "Increase in Qualified Lead Conversions"
+        }
+      ],
+      "industries": [
+        "energy-sustainability-product-development",
+        "enterprise-product-development",
+        "saas-platform-development"
+      ],
+      "services": [
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 20
+    },
+    {
+      "label": "EyesOn",
+      "href": "/case-studies/eyeson-pet-emergency-care-app",
+      "description": "A Pet Care Emergency App That Works Around The Clock.",
+      "primaryIndustry": "eCommerce & Retail",
+      "image": "/case-studies/media/eyeson-pet-emergency-care-app.webp",
+      "listImage": "/case-studies/media/eyeson-pet-emergency-care-app-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Android App Development",
+          "href": "/services/android-app-development-services"
+        },
+        {
+          "label": "Dedicated Development Team",
+          "href": "/services/dedicated-development-team"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "41%",
+          "copy": "Faster Vet Response Times",
+          "direction": "up"
+        },
+        {
+          "value": "4.7",
+          "copy": "Average App Store Rating",
+          "direction": null
+        }
+      ],
+      "overlay": [
+        {
+          "value": "41%",
+          "copy": "Faster Vet Response Times"
+        }
+      ],
+      "industries": [
+        "ecommerce-retail-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 21
+    },
+    {
+      "label": "Synergy Live",
+      "href": "/case-studies/synergylive",
+      "description": "Untangling Complexity in Event Management.",
+      "primaryIndustry": "Human Resources & Recruiting",
+      "image": "/case-studies/media/synergylive.webp",
+      "listImage": "/case-studies/media/synergylive-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "42%",
+          "copy": "Increase in Live Event Attendance",
+          "direction": "up"
+        },
+        {
+          "value": "31%",
+          "copy": "Growth in Monthly Recurring Revenue",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "42%",
+          "copy": "Increase in Live Event Attendance"
+        }
+      ],
+      "industries": [
+        "human-resources-recruiting-product-development",
+        "saas-platform-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 24
+    },
+    {
+      "label": "VibeUp",
+      "href": "/case-studies/vibeup-personal-wellness-app",
+      "description": "Creating a Personalized Path to Everyday Wellness.",
+      "primaryIndustry": "Healthcare & Fitness",
+      "image": "/case-studies/media/vibeup-personal-wellness-app.webp",
+      "listImage": "/case-studies/media/vibeup-personal-wellness-app-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Android App Development",
+          "href": "/services/android-app-development-services"
+        },
+        {
+          "label": "Dedicated Development Team",
+          "href": "/services/dedicated-development-team"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "52%",
+          "copy": "Increase in Daily Wellness Check-Ins",
+          "direction": "up"
+        },
+        {
+          "value": "4.7",
+          "copy": "Average App Store Rating",
+          "direction": null
+        }
+      ],
+      "overlay": [
+        {
+          "value": "52%",
+          "copy": "Increase in Daily Wellness Check-Ins"
+        }
+      ],
+      "industries": [
+        "community-social-media-product-development",
+        "healthcare-fitness-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 25
+    },
+    {
+      "label": "Athlete Ventures",
+      "href": "/case-studies/athlete-ventures-nil-platform",
+      "description": "Giving Student-Athletes Control of Their NIL Future.",
+      "primaryIndustry": "Healthcare & Fitness",
+      "image": "/case-studies/media/athlete-ventures-nil-platform.webp",
+      "listImage": "/case-studies/media/athlete-ventures-nil-platform-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Product Strategy Consulting",
+          "href": "/services/product-strategy-consulting"
+        },
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "65%",
+          "copy": "Increase in Athlete Deal Flow",
+          "direction": "up"
+        },
+        {
+          "value": "3x",
+          "copy": "Growth in Brand Partnerships",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "65%",
+          "copy": "Increase in Athlete Deal Flow"
+        }
+      ],
+      "industries": [
+        "healthcare-fitness-product-development",
+        "legal-regulation-tech-product-development",
+        "entertainment-media-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 26
+    },
+    {
+      "label": "PredictionStrike",
+      "href": "/case-studies/predictionstrike-sports-investment-platform",
+      "description": "We Designed the World’s First Sports Stock Exchange.",
+      "primaryIndustry": "Finance & Blockchain",
+      "image": "/case-studies/media/predictionstrike-sports-investment-platform.webp",
+      "listImage": "/case-studies/media/predictionstrike-sports-investment-platform-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        },
+        {
+          "label": "Mobile App Development",
+          "href": "/services/mobile-app-development-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "3,637%",
+          "copy": "Increase in Avg. Number of Sessions",
+          "direction": "up"
+        },
+        {
+          "value": "1,305%",
+          "copy": "Number of Deposits Over $100",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "3,637%",
+          "copy": "Increase in Avg. Number of Sessions"
+        }
+      ],
+      "industries": [
+        "finance-blockchain-product-development",
+        "entertainment-media-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design"
+      ],
+      "filterOrder": 29
+    },
+    {
+      "label": "MindShift Recovery",
+      "href": "/case-studies/mindshift-cognitive-training-app",
+      "description": "Supporting Cognitive Health through Digital Training.",
+      "primaryIndustry": "Healthcare & Fitness",
+      "image": "/case-studies/media/mindshift-cognitive-training-app.webp",
+      "listImage": "/case-studies/media/mindshift-cognitive-training-app-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Mobile App Development",
+          "href": "/services/mobile-app-development-services"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "5,000",
+          "copy": "Patients Helped Worldwide",
+          "direction": "up"
+        },
+        {
+          "value": "47%",
+          "copy": "Increase in Weekly Active Users",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "5,000",
+          "copy": "Patients Helped Worldwide"
+        }
+      ],
+      "industries": [
+        "healthcare-fitness-product-development",
+        "nonprofit-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design"
+      ],
+      "filterOrder": 31
+    },
+    {
+      "label": "WWF",
+      "href": "/case-studies/wwf-nonprofit-donation-platform",
+      "description": "A Nonprofit Working to Save Our Planet’s Species and Habitats.",
+      "primaryIndustry": "Nonprofit",
+      "image": "/case-studies/media/wwf-nonprofit-donation-platform.webp",
+      "listImage": "/case-studies/media/wwf-nonprofit-donation-platform-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "30%",
+          "copy": "Increase in Donations",
+          "direction": "up"
+        },
+        {
+          "value": "26%",
+          "copy": "New Mobile Users",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "30%",
+          "copy": "Increase in Donations"
+        }
+      ],
+      "industries": [
+        "nonprofit-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design"
+      ],
+      "filterOrder": 32
+    },
+    {
+      "label": "DSDN",
+      "href": "/case-studies/dsdn-down-syndrome-social-media-community-app",
+      "description": "Building a Safe Down Syndrome Community for Parents.",
+      "primaryIndustry": "Nonprofit",
+      "image": "/case-studies/media/dsdn-down-syndrome-social-media-community-app.webp",
+      "listImage": "/case-studies/media/dsdn-down-syndrome-social-media-community-app-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "45K",
+          "copy": "Community Managed Members",
+          "direction": null
+        },
+        {
+          "value": "2.4x",
+          "copy": "Growth in Active Monthly Community Participation",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "2.4x",
+          "copy": "Growth in Active Monthly Community Participation"
+        }
+      ],
+      "industries": [
+        "community-social-media-product-development",
+        "nonprofit-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design"
+      ],
+      "filterOrder": 34
+    },
+    {
+      "label": "YOTO",
+      "href": "/case-studies/yoto-homeless-youth-support-platform",
+      "description": "Empowering Homeless Youth With Digital Resources.",
+      "primaryIndustry": "Nonprofit",
+      "image": "/case-studies/media/yoto-homeless-youth-support-platform.webp",
+      "listImage": "/case-studies/media/yoto-homeless-youth-support-platform-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "55%",
+          "copy": "Increase in User Engagement",
+          "direction": "up"
+        },
+        {
+          "value": "38%",
+          "copy": "Increase in Volunteer Sign-Ups",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "55%",
+          "copy": "Increase in User Engagement"
+        }
+      ],
+      "industries": [
+        "nonprofit-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design"
+      ],
+      "filterOrder": 37
+    },
+    {
+      "label": "Iowa League Hub",
+      "href": "/case-studies/iowa-league-hub-municipal-portal",
+      "description": "Connecting Iowa’s Cities Through a Centralized Digital Hub.",
+      "primaryIndustry": "Government & Public Sector",
+      "image": "/case-studies/media/iowa-league-hub-municipal-portal.webp",
+      "listImage": "/case-studies/media/iowa-league-hub-municipal-portal-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "30%",
+          "copy": "Faster Access to Policy Documentation",
+          "direction": null
+        },
+        {
+          "value": "42%",
+          "copy": "Increase in Portal Engagement",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "42%",
+          "copy": "Increase in Portal Engagement"
+        }
+      ],
+      "industries": [
+        "government-product-development",
+        "human-resources-recruiting-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design"
+      ],
+      "filterOrder": 38
+    },
+    {
+      "label": "AngelFire",
+      "href": "/case-studies/angelfire-sports-gaming-app",
+      "description": "A Sports Gaming Experience Built for True Fans.",
+      "primaryIndustry": "Media & Entertainment",
+      "image": "/case-studies/media/angelfire-sports-gaming-app.webp",
+      "listImage": "/case-studies/media/angelfire-sports-gaming-app-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Android App Development",
+          "href": "/services/android-app-development-services"
+        },
+        {
+          "label": "Dedicated Development Team",
+          "href": "/services/dedicated-development-team"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "3,000",
+          "copy": "New Sport Gaming Users in Two Weeks",
+          "direction": null
+        },
+        {
+          "value": "4.8 Avg.",
+          "copy": "App Store Rating with Thousands of Downloads",
+          "direction": null
+        }
+      ],
+      "overlay": [],
+      "industries": [
+        "community-social-media-product-development",
+        "gaming-product-development",
+        "entertainment-media-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 39
+    },
+    {
+      "label": "Reasons to Believe",
+      "href": "/case-studies/reasons-to-believe-gamified-learning-website",
+      "description": "Making Science and Faith Exploration Engaging for a Younger Audience.",
+      "primaryIndustry": "Nonprofit",
+      "image": "/case-studies/media/reasons-to-believe-gamified-learning-website.webp",
+      "listImage": "/case-studies/media/reasons-to-believe-gamified-learning-website-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Web App Design",
+          "href": "/services/web-app-design"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "100,000",
+          "copy": "Pieces of Content Transformed",
+          "direction": null
+        },
+        {
+          "value": "25%",
+          "copy": "Uplift in Online Donations",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "25%",
+          "copy": "Uplift in Online Donations"
+        }
+      ],
+      "industries": [
+        "education-product-development",
+        "entertainment-media-product-development",
+        "nonprofit-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design"
+      ],
+      "filterOrder": 40
+    },
+    {
+      "label": "Haystack",
+      "href": "/case-studies/haystack-dating-game-show-app",
+      "description": "Turning Dating into a Social Game Show Experience.",
+      "primaryIndustry": "Community & Social Media",
+      "image": "/case-studies/media/haystack-dating-game-show-app.webp",
+      "listImage": "/case-studies/media/haystack-dating-game-show-app-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Mobile App Development",
+          "href": "/services/mobile-app-development-services"
+        },
+        {
+          "label": "Product Market Fit",
+          "href": "/services/product-market-fit"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "3.5x",
+          "copy": "Increase in User Engagement",
+          "direction": "up"
+        },
+        {
+          "value": "29%",
+          "copy": "Increase in Match-to-Conversations",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "3.5x",
+          "copy": "Increase in User Engagement"
+        }
+      ],
+      "industries": [
+        "community-social-media-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 43
+    },
+    {
+      "label": "Playmaker",
+      "href": "/case-studies/playmaker-nft-basketball-platform",
+      "description": "Bringing Basketball Fandom to an NFT-Powered Blockchain.",
+      "primaryIndustry": "Finance & Blockchain",
+      "image": "/case-studies/media/playmaker-nft-basketball-platform.webp",
+      "listImage": "/case-studies/media/playmaker-nft-basketball-platform-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        },
+        {
+          "label": "Product Strategy Consulting",
+          "href": "/services/product-strategy-consulting"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "2x",
+          "copy": "Growth in NFT Transaction Volume",
+          "direction": "up"
+        },
+        {
+          "value": "35%",
+          "copy": "Increase in Average Session Duration",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "2x",
+          "copy": "Growth in NFT Transaction Volume"
+        }
+      ],
+      "industries": [
+        "finance-blockchain-product-development",
+        "gaming-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 44
+    },
+    {
+      "label": "Mammoth Rock",
+      "href": "/case-studies/mammoth-rock-investment-capitol-website",
+      "description": "Building a Digital Presence for an Investment Firm.",
+      "primaryIndustry": "Finance & Blockchain",
+      "image": "/case-studies/media/mammoth-rock-investment-capitol-website.webp",
+      "listImage": "/case-studies/media/mammoth-rock-investment-capitol-website-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Product Strategy Sprint",
+          "href": "/services/product-strategy-sprint"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "33%",
+          "copy": "Increase in CTA Conversions",
+          "direction": "up"
+        },
+        {
+          "value": "19%",
+          "copy": "Lift in Average Time on Site",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "33%",
+          "copy": "Increase in CTA Conversions"
+        }
+      ],
+      "industries": [
+        "finance-blockchain-product-development",
+        "insurance-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 45
+    },
+    {
+      "label": "Educated Choices Program",
+      "href": "/case-studies/ecp-digital-classroom-tools",
+      "description": "Bringing Learning Tools for Healthy & Sustainable Eating to Classrooms.",
+      "primaryIndustry": "Education",
+      "image": "/case-studies/media/ecp-digital-classroom-tools.webp",
+      "listImage": "/case-studies/media/ecp-digital-classroom-tools-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "1M",
+          "copy": "Views Across Content Library",
+          "direction": "up"
+        },
+        {
+          "value": "29%",
+          "copy": "Increase in School District Adoption",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "1M",
+          "copy": "Views Across Content Library"
+        }
+      ],
+      "industries": [
+        "education-product-development",
+        "energy-sustainability-product-development",
+        "nonprofit-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design"
+      ],
+      "filterOrder": 46
+    },
+    {
+      "label": "Career Capture",
+      "href": "/case-studies/career-capture-career-guidance-platform",
+      "description": "Innovating Job Search in a More Personalized Way to Connect.",
+      "primaryIndustry": "Human Resources & Recruiting",
+      "image": "/case-studies/media/career-capture-career-guidance-platform.webp",
+      "listImage": "/case-studies/media/career-capture-career-guidance-platform-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Android App Development",
+          "href": "/services/android-app-development-services"
+        },
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "2.5x",
+          "copy": "Increase in Student Profile Completions",
+          "direction": "up"
+        },
+        {
+          "value": "40%",
+          "copy": "Growth in School Partnerships",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "2.5x",
+          "copy": "Increase in Student Profile Completions"
+        }
+      ],
+      "industries": [
+        "community-social-media-product-development",
+        "human-resources-recruiting-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 47
+    },
+    {
+      "label": "Jugo",
+      "href": "/case-studies/jugo-virtual-collaboration-platform",
+      "description": "Redefining Virtual Collaboration Beyond Video Calls.",
+      "primaryIndustry": "Human Resources & Recruiting",
+      "image": "/case-studies/media/jugo-virtual-collaboration-platform.webp",
+      "listImage": "/case-studies/media/jugo-virtual-collaboration-platform-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        },
+        {
+          "label": "Product Strategy Consulting",
+          "href": "/services/product-strategy-consulting"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "55%",
+          "copy": "Increase in Cross-Team Collaboration Sessions",
+          "direction": "up"
+        },
+        {
+          "value": "2x",
+          "copy": "Growth in Enterprise Client Adoption",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "55%",
+          "copy": "Increase in Cross-Team Collaboration Sessions"
+        }
+      ],
+      "industries": [
+        "ai-software-development",
+        "human-resources-recruiting-product-development",
+        "saas-platform-development"
+      ],
+      "services": [
+        "ai-product-development",
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 48
+    },
+    {
+      "label": "nb44",
+      "href": "/case-studies/nb44-luxury-clothing-app",
+      "description": "Elevating Luxury Shopping With a Mobile-First Experience.",
+      "primaryIndustry": "eCommerce & Retail",
+      "image": "/case-studies/media/nb44-luxury-clothing-app.webp",
+      "listImage": "/case-studies/media/nb44-luxury-clothing-app-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Digital Transformation",
+          "href": "/services/digital-transformation-services"
+        },
+        {
+          "label": "Native App Development",
+          "href": "/services/native-app-development"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "7,000",
+          "copy": "Members Waitlisted Worldwide",
+          "direction": "up"
+        },
+        {
+          "value": "2.1x",
+          "copy": "Increase in Average Order Value",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "7,000",
+          "copy": "Members Waitlisted Worldwide"
+        }
+      ],
+      "industries": [
+        "ecommerce-retail-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 49
+    },
+    {
+      "label": "BYOU",
+      "href": "/case-studies/byou-dating-app-ux-overhaul",
+      "description": "Redefining the Dating Experience With UX-First Design.",
+      "primaryIndustry": "Media & Entertainment",
+      "image": "/case-studies/media/byou-dating-app-ux-overhaul.webp",
+      "listImage": "/case-studies/media/byou-dating-app-ux-overhaul-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Custom Mobile App Development",
+          "href": "/services/custom-mobile-app-development"
+        },
+        {
+          "label": "MVP Development",
+          "href": "/services/mvp-development"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "33%",
+          "copy": "Increase in User Retention",
+          "direction": "up"
+        },
+        {
+          "value": "25%",
+          "copy": "Lift in Match-to-Message Rates",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "33%",
+          "copy": "Increase in User Retention"
+        }
+      ],
+      "industries": [
+        "entertainment-media-product-development"
+      ],
+      "services": [
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 50
+    },
+    {
+      "label": "ADAK",
+      "href": "/case-studies/adak-athlete-community-platform-app",
+      "description": "Sparking a Digital Community for Former Athletes Everywhere.",
+      "primaryIndustry": "Healthcare & Fitness",
+      "image": "/case-studies/media/adak-athlete-community-platform-app.webp",
+      "listImage": "/case-studies/media/adak-athlete-community-platform-app-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Dedicated Development Team",
+          "href": "/services/dedicated-development-team"
+        },
+        {
+          "label": "Digital Product Audit",
+          "href": "/services/digital-product-audit-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "42%",
+          "copy": "Increase in Athlete Profile Completion Rate",
+          "direction": "up"
+        },
+        {
+          "value": "3.2x",
+          "copy": "Growth in Monthly Community Engagement",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "42%",
+          "copy": "Increase in Athlete Profile Completion Rate"
+        }
+      ],
+      "industries": [
+        "community-social-media-product-development",
+        "healthcare-fitness-product-development",
+        "entertainment-media-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 51
+    },
+    {
+      "label": "Gitcha",
+      "href": "/case-studies/gitcha-real-estate-marketplace-platform",
+      "description": "Connecting Buyers and Sellers in a Smarter Real Estate Marketplace.",
+      "primaryIndustry": "Real Estate",
+      "image": "/case-studies/media/gitcha-real-estate-marketplace-platform.webp",
+      "listImage": "/case-studies/media/gitcha-real-estate-marketplace-platform-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "44%",
+          "copy": "Increase in Property Match Success Rate",
+          "direction": "up"
+        },
+        {
+          "value": "2x",
+          "copy": "Growth in Agent Adoption",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "44%",
+          "copy": "Increase in Property Match Success Rate"
+        }
+      ],
+      "industries": [
+        "finance-blockchain-product-development",
+        "real-estate-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design"
+      ],
+      "filterOrder": 52
+    },
+    {
+      "label": "GBix",
+      "href": "/case-studies/gbix-alternative-investment-platform",
+      "description": "Streamlining and Simplifying Alternative Assets for the Masses.",
+      "primaryIndustry": "Finance & Blockchain",
+      "image": "/case-studies/media/gbix-alternative-investment-platform.webp",
+      "listImage": "/case-studies/media/gbix-alternative-investment-platform-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        },
+        {
+          "label": "Software Development",
+          "href": "/services/software-development-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "2.8x",
+          "copy": "Increase in Investor Signups",
+          "direction": "up"
+        },
+        {
+          "value": "34%",
+          "copy": "Increase in Transaction Volume",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "2.8x",
+          "copy": "Increase in Investor Signups"
+        }
+      ],
+      "industries": [
+        "enterprise-product-development",
+        "finance-blockchain-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design"
+      ],
+      "filterOrder": 53
+    },
+    {
+      "label": "MedsPal",
+      "href": "/case-studies/medspal-global-health-data-platform",
+      "description": "Unlocking Access to Global Medicine Patent Data Worldwide.",
+      "primaryIndustry": "Healthcare & Fitness",
+      "image": "/case-studies/media/medspal-global-health-data-platform.webp",
+      "listImage": "/case-studies/media/medspal-global-health-data-platform-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "50K",
+          "copy": "National Patent Applications Tracked",
+          "direction": "up"
+        },
+        {
+          "value": "130",
+          "copy": "Low-Income Countries Supported",
+          "direction": null
+        }
+      ],
+      "overlay": [
+        {
+          "value": "50K",
+          "copy": "National Patent Applications Tracked"
+        }
+      ],
+      "industries": [
+        "healthcare-fitness-product-development",
+        "nonprofit-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 55
+    },
+    {
+      "label": "Wayfarer",
+      "href": "/case-studies/wayfarer-digital-car-tour-app",
+      "description": "Transforming Road Trips into Guided Adventures.",
+      "primaryIndustry": "Travel & Hospitality",
+      "image": "/case-studies/media/wayfarer-digital-car-tour-app.webp",
+      "listImage": "/case-studies/media/wayfarer-digital-car-tour-app-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Mobile App Development",
+          "href": "/services/mobile-app-development-services"
+        },
+        {
+          "label": "Native App Development",
+          "href": "/services/native-app-development"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "10K",
+          "copy": "Tours Given in California",
+          "direction": "up"
+        },
+        {
+          "value": "33%",
+          "copy": "Increase in Repeat Tour Bookings",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "10K",
+          "copy": "Tours Given in California"
+        }
+      ],
+      "industries": [
+        "travel-hospitality-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 57
+    },
+    {
+      "label": "Culdesac",
+      "href": "/case-studies/culdesac-sports-debate-app",
+      "description": "Turning Sports Debates into a Fun & Interactive Online Community.",
+      "primaryIndustry": "Media & Entertainment",
+      "image": "/case-studies/media/culdesac-sports-debate-app.webp",
+      "listImage": "/case-studies/media/culdesac-sports-debate-app-list.webp",
+      "video": "/case-studies/media/culdesac-sports-debate-app.mp4",
+      "tags": [
+        {
+          "label": "Mobile App Development",
+          "href": "/services/mobile-app-development-services"
+        },
+        {
+          "label": "MVP Development",
+          "href": "/services/mvp-development"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "3x",
+          "copy": "Increase in Debate Participation",
+          "direction": "up"
+        },
+        {
+          "value": "45%",
+          "copy": "Increase in Weekly Active Users Post-Launch",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "3x",
+          "copy": "Increase in Debate Participation"
+        }
+      ],
+      "industries": [
+        "community-social-media-product-development",
+        "entertainment-media-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 58
+    },
+    {
+      "label": "TruConnect",
+      "href": "/case-studies/truconnect-government-phone-enrollment-platform",
+      "description": "Expanding Phone & Internet Access through Digital Enrollment.",
+      "primaryIndustry": "Government & Public Sector",
+      "image": "/case-studies/media/truconnect-government-phone-enrollment-platform.webp",
+      "listImage": "/case-studies/media/truconnect-government-phone-enrollment-platform-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Agile Software Development",
+          "href": "/services/agile-software-development"
+        },
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "40%",
+          "copy": "Reduction in Applicant Drop-Off",
+          "direction": "down"
+        },
+        {
+          "value": "50%",
+          "copy": "Avg. Faster Client Enrollment",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "50%",
+          "copy": "Avg. Faster Client Enrollment"
+        }
+      ],
+      "industries": [
+        "government-product-development",
+        "legal-regulation-tech-product-development",
+        "private-equity-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 59
+    },
+    {
+      "label": "pocket",
+      "href": "/case-studies/pocket-real-estate-platform",
+      "description": "Making Real Estate Transactions Simpler & More Transparent.",
+      "primaryIndustry": "Real Estate",
+      "image": "/case-studies/media/pocket-real-estate-platform.webp",
+      "listImage": "/case-studies/media/pocket-real-estate-platform-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "$11M",
+          "copy": "Raised in Funding Series",
+          "direction": "up"
+        },
+        {
+          "value": "2.7x",
+          "copy": "Increase in User Acquisition",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "$11M",
+          "copy": "Raised in Funding Series"
+        }
+      ],
+      "industries": [
+        "real-estate-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design"
+      ],
+      "filterOrder": 60
+    },
+    {
+      "label": "ChangeFi",
+      "href": "/case-studies/changefi-banking-app-social-equity",
+      "description": "Mobile Banking App for Underserved Communities.",
+      "primaryIndustry": "Finance & Blockchain",
+      "image": "/case-studies/media/changefi-banking-app-social-equity.webp",
+      "listImage": "/case-studies/media/changefi-banking-app-social-equity-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Android App Development",
+          "href": "/services/android-app-development-services"
+        },
+        {
+          "label": "iOS App Development",
+          "href": "/services/ios-app-development"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "$1B",
+          "copy": "in Assets Under Management",
+          "direction": null
+        },
+        {
+          "value": "20K",
+          "copy": "App Downloads in First Quarter",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "20K",
+          "copy": "App Downloads in First Quarter"
+        }
+      ],
+      "industries": [
+        "enterprise-product-development",
+        "finance-blockchain-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 61
+    },
+    {
+      "label": "HealthPod",
+      "href": "/case-studies/healthpod-fqhc-communication-tool",
+      "description": "Improving Communication for Federally Qualified Health Centers.",
+      "primaryIndustry": "Healthcare & Fitness",
+      "image": "/case-studies/media/healthpod-fqhc-communication-tool.webp",
+      "listImage": "/case-studies/media/healthpod-fqhc-communication-tool-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        },
+        {
+          "label": "Software Development",
+          "href": "/services/software-development-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "32%",
+          "copy": "Increase in Patient Follow-Up Compliance",
+          "direction": "up"
+        },
+        {
+          "value": "21%",
+          "copy": "Reduction in Missed Appointment Rates",
+          "direction": "down"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "32%",
+          "copy": "Increase in Patient Follow-Up Compliance"
+        }
+      ],
+      "industries": [
+        "community-social-media-product-development",
+        "healthcare-fitness-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design"
+      ],
+      "filterOrder": 62
+    },
+    {
+      "label": "IMWCA",
+      "href": "/case-studies/imwca-workers-compensation-portal",
+      "description": "Modernizing Workers’ Compensation Management.",
+      "primaryIndustry": "Government & Public Sector",
+      "image": "/case-studies/media/imwca-workers-compensation-portal.webp",
+      "listImage": "/case-studies/media/imwca-workers-compensation-portal-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "240+",
+          "copy": "Member Cities",
+          "direction": null
+        },
+        {
+          "value": "25%",
+          "copy": "Reduction in Manual Administrative Processing",
+          "direction": "down"
+        }
+      ],
+      "overlay": [],
+      "industries": [
+        "government-product-development",
+        "human-resources-recruiting-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design"
+      ],
+      "filterOrder": 63
+    },
+    {
+      "label": "Hard Assets Alliance",
+      "href": "/case-studies/hard-asset-alliance-precious-metals-platform",
+      "description": "Making a Precious Metals Investing Accessible & Transparent.",
+      "primaryIndustry": "Finance & Blockchain",
+      "image": "/case-studies/media/hard-asset-alliance-precious-metals-platform.webp",
+      "listImage": "/case-studies/media/hard-asset-alliance-precious-metals-platform-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "40%",
+          "copy": "Lift in Onboarding Completion Rate",
+          "direction": "up"
+        },
+        {
+          "value": "26%",
+          "copy": "Increase in Returning Investor Activity",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "40%",
+          "copy": "Lift in Onboarding Completion Rate"
+        }
+      ],
+      "industries": [
+        "finance-blockchain-product-development",
+        "private-equity-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design"
+      ],
+      "filterOrder": 64
+    },
+    {
+      "label": "Recco",
+      "href": "/case-studies/recco-verified-review-platform",
+      "description": "Restoring Trust in Online Shopping With Verified Reviews.",
+      "primaryIndustry": "eCommerce & Retail",
+      "image": "/case-studies/media/recco-verified-review-platform.webp",
+      "listImage": "/case-studies/media/recco-verified-review-platform-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "325%",
+          "copy": "Increase in Primary Page Views",
+          "direction": "up"
+        },
+        {
+          "value": "48%",
+          "copy": "Increase in Verified Review Submissions",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "325%",
+          "copy": "Increase in Primary Page Views"
+        }
+      ],
+      "industries": [
+        "community-social-media-product-development",
+        "ecommerce-retail-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design"
+      ],
+      "filterOrder": 65
+    },
+    {
+      "label": "Distro Pro",
+      "href": "/case-studies/distropro-royalty-metadata-platform",
+      "description": "Simplifying Royalty Management for Music Professionals.",
+      "primaryIndustry": "Logistics & Transportation",
+      "image": "/case-studies/media/distropro-royalty-metadata-platform.webp",
+      "listImage": "/case-studies/media/distropro-royalty-metadata-platform-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "2x",
+          "copy": "Increase in Label Onboarding",
+          "direction": "up"
+        },
+        {
+          "value": "38%",
+          "copy": "Reduction in Processing Errors",
+          "direction": "down"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "2x",
+          "copy": "Increase in Label Onboarding"
+        }
+      ],
+      "industries": [
+        "logistics-transportation-product-development",
+        "entertainment-media-product-development",
+        "saas-platform-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design"
+      ],
+      "filterOrder": 66
+    },
+    {
+      "label": "Kitchen Table App",
+      "href": "/case-studies/kitchen-table-community-app",
+      "description": "Building Community Through the Power of Food.",
+      "primaryIndustry": "Travel & Hospitality",
+      "image": "/case-studies/media/kitchen-table-community-app.webp",
+      "listImage": "/case-studies/media/kitchen-table-community-app-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        },
+        {
+          "label": "UX Research",
+          "href": "/services/ux-research-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "48%",
+          "copy": "Increase in Community Post Engagement",
+          "direction": "up"
+        },
+        {
+          "value": "3x",
+          "copy": "Growth in Active Member Participation",
+          "direction": "up"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "48%",
+          "copy": "Increase in Community Post Engagement"
+        }
+      ],
+      "industries": [
+        "community-social-media-product-development",
+        "travel-hospitality-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design"
+      ],
+      "filterOrder": 67
+    },
+    {
+      "label": "Boon",
+      "href": "/case-studies/boon-employee-referral-platform",
+      "description": "Transforming Employee Referrals into a Growth Engine.",
+      "primaryIndustry": "Human Resources & Recruiting",
+      "image": "/case-studies/media/boon-employee-referral-platform.webp",
+      "listImage": "/case-studies/media/boon-employee-referral-platform-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        },
+        {
+          "label": "Product Launch Strategy",
+          "href": "/services/product-launch"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "48%",
+          "copy": "Increase in Employee Referrals",
+          "direction": "up"
+        },
+        {
+          "value": "27%",
+          "copy": "Reduction in Time-to-Hire",
+          "direction": "down"
+        }
+      ],
+      "overlay": [
+        {
+          "value": "48%",
+          "copy": "Increase in Employee Referrals"
+        }
+      ],
+      "industries": [
+        "enterprise-product-development",
+        "human-resources-recruiting-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design",
+        "product-management"
+      ],
+      "filterOrder": 68
+    },
+    {
+      "label": "DayPoint",
+      "href": "/case-studies/daypoint-time-tracking-app",
+      "description": "Making Time Tracking Seamless and Intuitive.",
+      "primaryIndustry": "Human Resources & Recruiting",
+      "image": "/case-studies/media/daypoint-time-tracking-app.webp",
+      "listImage": "/case-studies/media/daypoint-time-tracking-app-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Web App Development",
+          "href": "/services/custom-web-app-development-services"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "50K",
+          "copy": "Employee Hours Tracked",
+          "direction": "up"
+        },
+        {
+          "value": "99.2%",
+          "copy": "Reporting Accuracy Across Tracked Hours",
+          "direction": null
+        }
+      ],
+      "overlay": [
+        {
+          "value": "50K",
+          "copy": "Employee Hours Tracked"
+        }
+      ],
+      "industries": [
+        "human-resources-recruiting-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design"
+      ],
+      "filterOrder": 69
+    },
+    {
+      "label": "XO",
+      "href": "/case-studies/xo-couples-wellness-app",
+      "description": "Helping Couples Build Stronger Connections Digitally.",
+      "primaryIndustry": "Gaming",
+      "image": "/case-studies/media/xo-couples-wellness-app.webp",
+      "listImage": "/case-studies/media/xo-couples-wellness-app-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Mobile App Development",
+          "href": "/services/mobile-app-development-services"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "45%",
+          "copy": "Increase in Weekly Couple Check-Ins",
+          "direction": "up"
+        },
+        {
+          "value": "4.7",
+          "copy": "App Store Rating",
+          "direction": null
+        }
+      ],
+      "overlay": [
+        {
+          "value": "45%",
+          "copy": "Increase in Weekly Couple Check-Ins"
+        }
+      ],
+      "industries": [
+        "community-social-media-product-development",
+        "gaming-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design"
+      ],
+      "filterOrder": 70
+    },
+    {
+      "label": "Kaption This!",
+      "href": "/case-studies/kaption-this-mobile-game-app",
+      "description": "Bringing Laughter and Competition to Mobile Gaming.",
+      "primaryIndustry": "Media & Entertainment",
+      "image": "/case-studies/media/kaption-this-mobile-game-app.webp",
+      "listImage": "/case-studies/media/kaption-this-mobile-game-app-list.webp",
+      "video": null,
+      "tags": [
+        {
+          "label": "Mobile App Development",
+          "href": "/services/mobile-app-development-services"
+        },
+        {
+          "label": "UI UX Design",
+          "href": "/services/ux-ui-design-services"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "500K+",
+          "copy": "User-Generated Clips Created",
+          "direction": null
+        },
+        {
+          "value": "4.7",
+          "copy": "App Store Rating Within First Year",
+          "direction": null
+        }
+      ],
+      "overlay": [],
+      "industries": [
+        "gaming-product-development",
+        "entertainment-media-product-development"
+      ],
+      "services": [
+        "software-development",
+        "ux-ui-design"
+      ],
+      "filterOrder": 71
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+.reel, .directory { padding-block: var(--section-space); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 590px));
+  justify-content: center;
+  gap: 16px;
+  scroll-margin-top: calc(var(--nav-height) + 16px);
+}
+

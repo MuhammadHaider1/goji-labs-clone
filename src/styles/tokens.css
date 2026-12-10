@@ -1,0 +1,155 @@
+@font-face {
+  font-family: Switzer;
+  src: url("/fonts/Switzer-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Clash Display Variable";
+  src: url("/fonts/ClashDisplay-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  --bg-primary: #FFFFFF;
+  --bg-subtle: #F8FAFC;
+  --bg-dark: #0B0F19;
+  --text-primary: #111827;
+  --text-secondary: #475569;
+  --text-inverse: #FFFFFF;
+  --border-subtle: #E2E8F0;
+  --accent-primary: #2563EB;
+  --accent-hover: #1D4ED8;
+
+  --font-body: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --size-body: 1rem;
+  --size-nav: 0.9375rem;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --leading-body: 1.5;
+  --leading-control: 1.25;
+  --tracking-control: -0.015em;
+
+  --border-width: 1px;
+  --indicator-width: 2px;
+  --radius-control: 0.5rem;
+  --radius-panel: 0.875rem;
+  --radius-pill: 999rem;
+  --focus-ring: var(--indicator-width) solid var(--accent-primary);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  /* Solid Goji Labs header. These roles are independent of the Hero palette. */
+  --nav-bg: #FFFFFF;
+  --nav-text: #000000;
+  --nav-accent: #DA3750;
+  --nav-muted: #696767;
+  --nav-border: var(--border-width) solid #EDECEC;
+  --nav-tile-border: var(--border-width) solid #E3E1E1;
+  --nav-arrow-border: var(--border-width) solid #C7C4C4;
+  --nav-radius: 0;
+  --nav-shadow: 0 56px 80px rgb(0 0 0 / 7%), 0 32px 32px rgb(0 0 0 / 5%),
+    0 20px 20px rgb(0 0 0 / 4%), 0 12px 10px rgb(0 0 0 / 4%);
+  --nav-font: Switzer, sans-serif;
+  --nav-label-font: "Clash Display Variable", var(--nav-font);
+  --nav-base-size: 1.125rem;
+  --nav-label-size: 1rem;
+  --nav-submenu-size: 0.875rem;
+  --nav-leading: 1.4;
+  --nav-label-leading: 1.375;
+  --nav-submenu-leading: 1.33;
+  --nav-cta-leading: 1.3;
+  --nav-height: 61px;
+  --nav-wide-width: 1920px;
+  --nav-gutter: 40px;
+  --nav-mobile-gutter: var(--space-4);
+  --nav-logo-width: 140px;
+  --nav-link-padding: 19px var(--space-4);
+  --nav-cta-padding: 6px var(--space-3);
+  --nav-icon-size: 24px;
+  --nav-cta-icon-size: 20px;
+  --nav-tile-icon-size: 32px;
+  --nav-menu-width: 1280px;
+  --nav-tile-gap: 40px;
+  --nav-toggle-padding: 5px 10px;
+  --nav-drawer-header-height: 80px;
+  --nav-transition: 300ms ease-in-out;
+
+  /* Hero: the reference at 1298px resolves to 71.39px top padding and a 49.4473px H1. */
+  --hero-surface: #FFFFFF;
+  --hero-text: #1F1E1E;
+  --hero-font: Switzer, sans-serif;
+  --hero-display-font: "Clash Display Variable", var(--hero-font);
+  --hero-title-size: clamp(32px, 3.8095vw, 80px);
+  --hero-title-weight: var(--weight-medium);
+  --hero-title-leading: 1.2;
+  --hero-title-tracking: 1.28px;
+  --hero-padding-top: 5.5vw;
+  --hero-gutter: 40px;
+  --hero-grid-line: rgb(0 5 5 / 8%);
+  --hero-grid-step: clamp(41.6px, 4vw, 67.2px);
+  --hero-cta-bg: #DA3750;
+  --hero-cta-color: #FFFFFF;
+  --hero-cta-border: 0px solid #000000;
+  --hero-cta-radius: 0px;
+  --hero-cta-size: 1.125rem;
+  --hero-cta-padding: var(--space-2) var(--space-3);
+  --hero-cta-gap: var(--space-4);
+  --hero-cta-offset: var(--space-8);
+  --hero-reel-gap: 8vw;
+  --hero-reel-inset: 11vw;
+  --hero-reel-height: 40vw;
+  --hero-reel-sticky-top: 87px;
+}
+
+@media (max-width: 781px) {
+  :root {
+    --hero-gutter: var(--space-4);
+    --hero-cta-size: 1rem;
+    --hero-cta-padding: var(--space-1) 6px;
+    --hero-cta-gap: var(--space-2);
+    --hero-cta-offset: var(--space-6);
+  }
+}
+
+@media (max-width: 767.95px) {
+  :root {
+    --hero-cta-padding: var(--space-1) 6px var(--space-1) var(--space-3);
+    --hero-cta-gap: var(--space-4);
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --hero-padding-top: 8vw;
+    --hero-reel-gap: 10vw;
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --color-canvas: var(--bg-primary);
+  --color-subtle: var(--bg-subtle);
+  --color-contrast: var(--bg-dark);
+  --color-ink: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-inverse: var(--text-inverse);
+  --color-line: var(--border-subtle);
+  --color-accent: var(--accent-primary);
+  --color-accent-hover: var(--accent-hover);
+}

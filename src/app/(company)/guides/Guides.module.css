@@ -1,0 +1,50 @@
+.hero { padding-block: calc(var(--section-space) + 16px) var(--section-space); background: #fff; }
+.intro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 16px; }
+.intro h1 { color: var(--hero-text); font: 500 48px/1.2 var(--display); letter-spacing: var(--hero-title-tracking); }
+.intro h1 span { color: var(--nav-accent); }
+.intro p { margin-top: var(--section-gap); color: var(--nav-muted); }
+.intro video { display: block; width: 100%; height: auto; }
+.archive { padding-block: var(--section-space); }
+
+.grid { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; scroll-margin-top: 100px; }
+.preview:not(:focus-within)::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: min(300px, 100%);
+  background: linear-gradient(transparent, #fff);
+  pointer-events: none;
+  content: "";
+}
+.card { min-width: 0; background: var(--paper); }
+.card a { display: block; height: 100%; }
+.card img { width: 100%; height: 220px; object-fit: cover; }
+.cardCopy { display: grid; gap: 16px; padding: 32px 16px; }
+.badge { display: inline-flex; padding: 2px 8px; border: 1px solid #edecec; color: var(--dark-line); font: 500 14px/1.29 var(--display); letter-spacing: .14px; }
+.cardCopy h3 { font: 500 20px/1.2 var(--display); overflow-wrap: anywhere; }
+.card a:is(:hover, :focus-visible) h3 { text-decoration: underline; }
+.more { display: flex; width: fit-content; align-items: center; gap: 16px; margin: 40px auto 0; padding: 8px 12px; border: 1px solid var(--hero-text); color: var(--hero-text); font: 500 16px/1.4 var(--display); }
+.more:is(:hover, :focus-visible) { border-color: var(--nav-accent); color: var(--nav-accent); }
+.more svg { transition: transform .3s; }
+.more:hover svg { transform: rotate(180deg); }
+
+@media (max-width: 781px) {
+  .hero { padding-block: calc(var(--section-space) + 8px); }
+  .intro { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .intro > div { display: contents; }
+  .intro h1 { font-size: 28px; }
+  .intro video { grid-row: 2; }
+  .intro p { grid-row: 3; margin-top: calc(var(--section-gap) - 8px); }
+  .grid { gap: 24px 16px; }
+  .cardCopy { gap: 8px; padding: 24px 8px; }
+  .badge { padding-inline: 4px; }
+  .cardCopy h3 { font-size: 16px; }
+}
+@media (max-width: 767px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 549px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .more svg { transition: none; }
+}

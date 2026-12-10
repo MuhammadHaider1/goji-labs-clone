@@ -1,0 +1,137 @@
+.hero { overflow: clip; padding-block: 72px 104px; background: #fff; color: var(--hero-text); }
+.heroGrid { display: grid; grid-template-columns: 68% minmax(0, 1fr); align-items: center; }
+.heroGrid > div { max-width: none; }
+.heroGrid p { max-width: 650px; }
+.skyline { position: relative; }
+.skyline video { display: block; width: 100%; height: auto; }
+
+.where, .insights, .work {
+  --panel-padding: 32px;
+  --copy-gap: 16px;
+  padding-block: var(--section-space);
+}
+.where { background: #000; color: var(--paper); }
+.whereIntro {
+  border: 1px solid var(--dark-line);
+  padding: var(--panel-padding) var(--panel-padding) 47px;
+  background: url("/locations/goji-mark.webp") no-repeat right calc(var(--panel-padding) - 42px) bottom -33px / 167px auto;
+}
+.whereIntro h2, .whereIntro p { max-width: 536px; }
+.whereIntro p, .strengths p, .card :is(h3, p) { margin-top: var(--copy-gap); }
+
+.cityRow { --tile-gap: 0px; --travel-time: 67s; margin: -1px auto 0; }
+.cityRow + .cityRow { --travel-time: 56s; max-width: 1000px; }
+.cityRow > div > div { min-width: 0; }
+.badges {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 1px;
+  width: 100%;
+  border: 1px solid var(--dark-line);
+  background: var(--dark-line);
+}
+.badges li {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--copy-gap);
+  padding: 16px 8px;
+  background: #000;
+  font: 500 20px/1.3 var(--display);
+  text-align: center;
+}
+.badges img { width: 86px; height: 48px; object-fit: contain; }
+
+.insights, .work { color: var(--hero-text); }
+.insights p, .card p { color: var(--dark-line); }
+.insightIntro {
+  display: grid;
+  grid-template-columns: 48% minmax(0, 1fr);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  background: var(--paper);
+}
+.insightIntro > *, .strengths li { padding: var(--panel-padding); }
+.insightCopy { display: flex; flex-direction: column; justify-content: space-between; align-items: start; gap: 16px; }
+.book {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hero-cta-gap);
+  max-width: 100%;
+  padding: var(--hero-cta-padding);
+  background: #000;
+  color: #fff;
+  font: 500 var(--hero-cta-size)/1.3 var(--display);
+}
+.book svg { flex: none; }
+.book:is(:hover, :focus-visible) { background: var(--nav-accent); }
+.strengths {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+.strengths li { background: #fff; }
+.strengths h3, .card h3 { font-size: 20px; letter-spacing: .4px; }
+.strengths h3 { position: relative; }
+.strengths h3::before {
+  position: absolute;
+  top: -8px;
+  left: calc(-1 * var(--panel-padding) - 1px);
+  width: 1px;
+  height: 40px;
+  background: var(--nav-accent);
+  content: "";
+}
+
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: var(--section-gap); }
+.card { display: block; }
+.cardImage { position: relative; overflow: hidden; }
+.cardImage img { display: block; width: 100%; height: auto; transition: transform .5s ease; }
+.cardImage img + img { position: absolute; inset: 0; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s, transform .5s ease; }
+.card:is(:hover, :focus-visible) h3 { color: var(--nav-accent); }
+.card:is(:hover, :focus-visible) img { transform: scale(1.05); }
+.card:is(:hover, :focus-visible) img + img { opacity: 1; }
+
+@media (min-width: 1350px) {
+  .skyline video { position: absolute; top: 50%; left: 0; width: 520px; max-width: none; transform: translateY(-50%); }
+}
+@media (max-width: 1024px) {
+  .strengths { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1001px), (prefers-reduced-motion: reduce) {
+  .cityRow > div, .cityRow > div > div { width: 100%; animation: none; }
+  .cityRow [aria-hidden="true"] { display: none; }
+}
+@media (max-width: 1000px) and (prefers-reduced-motion: no-preference) {
+  .cityRow { margin-inline: calc(-1 * var(--home-gutter)); }
+  .cityRow > div { position: relative; left: var(--home-gutter); }
+  .cityRow + .cityRow > div { left: calc(100% - var(--home-gutter)); translate: -50% 0; animation-direction: reverse; }
+  .badges { grid-auto-columns: 199px; }
+}
+@media (max-width: 1000px) and (prefers-reduced-motion: reduce) {
+  .badges { grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); }
+}
+@media (max-width: 782px) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .strengths { background: transparent; }
+  .strengths li { outline: 1px solid var(--line); background: transparent; }
+}
+@media (max-width: 781px) {
+  .hero { padding-block: 40px 64px; }
+  .heroGrid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .where, .insights, .work { --panel-padding: 24px; --copy-gap: 8px; }
+  .badges li { padding: 8px 4px; font-size: 16px; }
+  .insightIntro { grid-template-columns: minmax(0, 1fr); }
+  .insightCopy { padding-top: 0; }
+  .strengths h3, .card h3 { font-size: 16px; }
+  .cards { gap: 32px; }
+}
+@media (max-width: 600px) {
+  .strengths { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card .cardImage img { transition: none; transform: none; }
+}

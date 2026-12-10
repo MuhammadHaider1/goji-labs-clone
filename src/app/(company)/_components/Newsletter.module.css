@@ -1,0 +1,21 @@
+.inner { composes: inner from "@/components/sections/DirectoryPage.module.css"; }
+.newsletter { padding-block: var(--section-space); color: #fff; background: var(--nav-accent); }
+.newsletterRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--section-gap);
+  padding-block: 16px;
+  border-block: 1px solid transparent;
+  border-image: linear-gradient(90deg, transparent, rgb(255 255 255 / 50%), transparent) 1;
+}
+.newsletterCopy { max-width: 440px; padding: 40px 0 40px 40px; }
+.newsletterCopy p { margin-top: 16px; }
+.signup { width: 100%; max-width: 551px; justify-self: end; }
+.signup button:hover { background: #fff; color: #000; }
+
+@media (max-width: 781px) {
+  .newsletterRow { grid-template-columns: 1fr; gap: 8px; padding-block: 8px; }
+  .newsletterCopy { padding: 32px 0 32px 32px; }
+  .newsletterCopy p { margin-top: 8px; }
+}

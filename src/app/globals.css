@@ -1,0 +1,38 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@layer base {
+  body {
+    font-size: var(--size-body);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-body);
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :where(a, button, main):focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  html:has(dialog[data-nav-drawer][open]) {
+    overflow: hidden;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  inset: 0.75rem auto auto 0.75rem;
+  z-index: 20;
+  padding: 0.625rem 1rem;
+  transform: translateY(calc(-100% - 1.5rem));
+  border-radius: var(--radius-control);
+  background: var(--bg-dark);
+  color: var(--text-inverse);
+}
+
+.skip-link:focus {
+  transform: none;
+}

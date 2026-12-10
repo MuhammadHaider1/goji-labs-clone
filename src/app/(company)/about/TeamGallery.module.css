@@ -1,0 +1,57 @@
+.gallery {
+  overflow: clip;
+  padding-block: calc(120 * var(--unit)) calc(144 * var(--unit));
+  background: var(--paper);
+  color: var(--hero-text);
+}
+.gallery:focus-visible { outline: var(--focus-ring); outline-offset: -3px; }
+.gallery header { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin: 0 var(--gutter) calc(48 * var(--unit) + 8px); }
+.gallery h2 { font: 500 calc(64 * var(--unit))/1.0625 var(--hero-font); letter-spacing: -.01em; }
+.count { display: none; }
+.controls { display: flex; flex: none; gap: 10px; }
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--hero-text);
+  color: #fff;
+  font-size: 20px;
+}
+.controls button:is(:hover, :focus-visible) { background: var(--nav-accent); }
+.track {
+  display: flex;
+  align-items: start;
+  gap: calc(16 * var(--unit));
+  padding-inline: var(--gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline-start: var(--gutter);
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+}
+.track[data-dragging] { cursor: grabbing; }
+.slide { flex: none; width: calc(var(--width) * var(--unit)); padding-top: calc(var(--offset) * var(--unit)); }
+.slide:nth-child(5n + 1) { --width: 560; --height: 420; --offset: 0; }
+.slide:nth-child(5n + 2) { --width: 340; --height: 420; --offset: 60; }
+.slide:nth-child(5n + 3) { --width: 480; --height: 360; --offset: 20; }
+.slide:nth-child(5n + 4) { --width: 440; --height: 330; --offset: 90; }
+.slide:nth-child(5n + 5) { --width: 500; --height: 380; --offset: 30; }
+.slide img { width: 100%; height: calc(var(--height) * var(--unit)); border-radius: 4px; object-fit: cover; }
+.slide figcaption { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; color: var(--nav-muted); font: 400 14px/18px var(--hero-font); }
+.slide strong { color: var(--hero-text); font-weight: 500; }
+.slide figcaption span { text-align: right; }
+
+@media (hover: none) {
+  .track { scroll-snap-type: x proximity; }
+  .slide { scroll-snap-align: start; }
+}
+@media (max-width: 781px) {
+  .gallery { padding-block: 72px 88px; }
+  .gallery header { margin-bottom: 28px; }
+  .gallery h2 { max-width: 240px; font-size: 32px; line-height: 36px; }
+  .controls { display: none; }
+  .count { display: block; flex: none; color: var(--nav-muted); font-size: 14px; font-weight: 500; }
+}

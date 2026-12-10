@@ -1,0 +1,435 @@
+[
+  {
+    "slug": "legacy-software-modernization-for-decade-old-platforms",
+    "title": "Modernizing a Platform Over a Decade Old Without Disrupting the Business It Runs",
+    "categories": [
+      "software-development",
+      "app-development"
+    ]
+  },
+  {
+    "slug": "how-to-run-an-enterprise-software-audit-before-a-rebuild",
+    "title": "Diagnosing Why an Enterprise Platform Underperforms Before You Touch the Code",
+    "categories": [
+      "product-strategy"
+    ]
+  },
+  {
+    "slug": "extend-rebuild-or-start-fresh-how-to-decide",
+    "title": "Extend, Rebuild, or Start Fresh: How to Decide",
+    "categories": [
+      "product-strategy"
+    ]
+  },
+  {
+    "slug": "mvp-vs-full-build-how-to-decide-what-to-ship-first",
+    "title": "MVP vs Full Build: How to Decide What to Ship First",
+    "categories": [
+      "product-strategy"
+    ]
+  },
+  {
+    "slug": "scaling-a-saas-platform-series-a-and-beyond",
+    "title": "Scaling a SaaS Platform: Infrastructure Decisions for Series A and Beyond",
+    "categories": [
+      "software-development",
+      "app-development"
+    ]
+  },
+  {
+    "slug": "fintech-software-development-a-strategic-buyers-guide",
+    "title": "FinTech Software Development: A Strategic Buyer’s Guide (2026)",
+    "categories": [
+      "software-development",
+      "app-development"
+    ]
+  },
+  {
+    "slug": "offshore-vs-nearshore-vs-onshore-development",
+    "title": "Offshore vs Nearshore vs Onshore Development: A Decision Framework",
+    "categories": [
+      "software-development",
+      "app-development"
+    ]
+  },
+  {
+    "slug": "staff-augmentation-vs-a-managed-team",
+    "title": "Staff Augmentation vs a Managed Team: Which Engagement Model Fits Your Stage",
+    "categories": [
+      "product-strategy"
+    ]
+  },
+  {
+    "slug": "healthcare-software-development-services",
+    "title": "Healthcare Software Development Services: A Compliance-First Guide (2026)",
+    "categories": [
+      "software-development",
+      "app-development"
+    ]
+  },
+  {
+    "slug": "how-much-does-enterprise-software-development-cost-2026",
+    "title": "How Much Does Enterprise Software Development Cost? (2026)",
+    "categories": [
+      "software-development",
+      "app-development"
+    ]
+  },
+  {
+    "slug": "how-to-choose-a-ux-ui-design-agency",
+    "title": "How to Choose a UI/UX Design Agency",
+    "categories": [
+      "ux-design"
+    ]
+  },
+  {
+    "slug": "how-much-does-custom-mobile-app-development-cost",
+    "title": "How Much Does Custom Mobile App Development Cost?",
+    "categories": [
+      "software-development",
+      "app-development"
+    ]
+  },
+  {
+    "slug": "goji-labs-vs-frogslayer",
+    "title": "Goji Labs vs Frogslayer: Choosing a Modernization Partner",
+    "categories": [
+      "software-development",
+      "app-development",
+      "enterprise-solutions"
+    ]
+  },
+  {
+    "slug": "product-strategy-consulting",
+    "title": "Product Strategy Consulting: What It Is & When You Need It",
+    "categories": [
+      "product-strategy"
+    ]
+  },
+  {
+    "slug": "cutsom-software-vs-off-the-shelf",
+    "title": "Custom Software vs Off-the-Shelf: A Decision Guide",
+    "categories": [
+      "software-development"
+    ]
+  },
+  {
+    "slug": "product-development-services",
+    "title": "Product Development Services: A Full-Lifecycle Guide",
+    "categories": [
+      "software-development",
+      "app-development",
+      "product-strategy"
+    ]
+  },
+  {
+    "slug": "application-modernization-services",
+    "title": "Application Modernization Services: A Complete Guide",
+    "categories": [
+      "software-development",
+      "app-development"
+    ]
+  },
+  {
+    "slug": "ai-consulting-services",
+    "title": "AI Consulting Services: An Enterprise Buyer’s Guide",
+    "categories": [
+      "ai-product-development"
+    ]
+  },
+  {
+    "slug": "custom-software-development",
+    "title": "Custom Software Development: When It Actually Makes Sense",
+    "categories": [
+      "software-development",
+      "app-development"
+    ]
+  },
+  {
+    "slug": "digital-transformation-consulting",
+    "title": "Digital Transformation Consulting: An Enterprise Guide",
+    "categories": [
+      "software-development"
+    ]
+  },
+  {
+    "slug": "how-much-does-custom-software-development-cost",
+    "title": "How Much Does Custom Software Development Cost? (2026 Guide)",
+    "categories": [
+      "software-development"
+    ]
+  },
+  {
+    "slug": "enterprise-mobile-app-development-2",
+    "title": "Enterprise Mobile App Development: The Complete Guide",
+    "categories": [
+      "app-development"
+    ]
+  },
+  {
+    "slug": "what-a-pre-investment-ai-audit-actually-uncovered",
+    "title": "What a Pre-Investment AI Audit Actually Uncovered (And How It Changed the Build Plan)",
+    "categories": [
+      "ai-product-development"
+    ]
+  },
+  {
+    "slug": "ai-data-layer-checklist-for-production-ready-systems",
+    "title": "AI Data Layer Checklist for Production-Ready Systems",
+    "categories": [
+      "ai-product-development"
+    ]
+  },
+  {
+    "slug": "how-pe-backed-saas-companies-build-intelligent-systems",
+    "title": "From Acquisition to AI: How PE-Backed SaaS Companies Build Intelligent Systems",
+    "categories": [
+      "ai-product-development"
+    ]
+  },
+  {
+    "slug": "scaling-products-safely-in-pe-backed-companies",
+    "title": "Scaling Products Safely in PE-Backed Companies",
+    "categories": [
+      "product-strategy"
+    ]
+  },
+  {
+    "slug": "designing-audit-ready-software-systems",
+    "title": "Designing Audit-Ready Software Systems: A Five-Step Framework for Health and Finance",
+    "categories": [
+      "software-development"
+    ]
+  },
+  {
+    "slug": "how-to-reduce-friction-in-fintech-workflow-ux",
+    "title": "How to Reduce Friction in FinTech Workflow UX",
+    "categories": [
+      "ux-design"
+    ]
+  },
+  {
+    "slug": "when-to-refactor-vs-rebuild-a-saas-product",
+    "title": "Refactor vs. Rebuild vs. Replatform: A Modernization Decision Guide",
+    "categories": [
+      "software-development"
+    ]
+  },
+  {
+    "slug": "saas-scale-readiness-assessment",
+    "title": "SaaS Scale Readiness Assessment",
+    "categories": [
+      "product-strategy"
+    ]
+  },
+  {
+    "slug": "decision-frameworks-for-enterprise-product-teams",
+    "title": "Decision Frameworks for Enterprise Product Teams",
+    "categories": [
+      "product-strategy"
+    ]
+  },
+  {
+    "slug": "designing-confidence-signals-for-ai-ux",
+    "title": "Designing Confidence Signals for AI UX",
+    "categories": [
+      "ux-design"
+    ]
+  },
+  {
+    "slug": "guide-to-ios-app-development",
+    "title": "The Complete Guide to iOS App Development",
+    "categories": [
+      "app-development"
+    ]
+  },
+  {
+    "slug": "guide-to-android-app-development",
+    "title": "The Complete Guide to Android App Development",
+    "categories": [
+      "app-development"
+    ]
+  },
+  {
+    "slug": "ux-design-for-startups",
+    "title": "UX Design for Startups: Elevating Digital Experiences from Inception",
+    "categories": [
+      "ux-design"
+    ]
+  },
+  {
+    "slug": "guide-for-web-app-development",
+    "title": "What is Web App Development?",
+    "categories": [
+      "web-development"
+    ]
+  },
+  {
+    "slug": "guide-to-mobile-app-development",
+    "title": "The Ultra Comprehensive Guide to Mobile App Development",
+    "categories": [
+      "app-development"
+    ]
+  },
+  {
+    "slug": "guide-to-finding-a-los-angeles-app-developer",
+    "title": "How to Hire a Los Angeles App Developer: Choosing the Best From the Rest",
+    "categories": [
+      "product-strategy"
+    ]
+  },
+  {
+    "slug": "saas-platform-development",
+    "title": "Demystifying SaaS Platform Development: Scalability, Monetization, Security",
+    "categories": [
+      "software-development"
+    ]
+  },
+  {
+    "slug": "guide-for-ai-app-development",
+    "title": "AI App Development: Unlocking Innovation with Artificial Intelligence",
+    "categories": [
+      "emerging-technology"
+    ]
+  },
+  {
+    "slug": "website-redesign-cost",
+    "title": "Website Redesign Cost: How to Calculate and Plan Your Budget",
+    "categories": [
+      "web-development"
+    ]
+  },
+  {
+    "slug": "enterprise-web-design-services",
+    "title": "Enterprise Web Design Services",
+    "categories": [
+      "enterprise-solutions"
+    ]
+  },
+  {
+    "slug": "web-design-for-startups",
+    "title": "Web Design for Startups: Building a Strong Digital Presence",
+    "categories": [
+      "web-development"
+    ]
+  },
+  {
+    "slug": "product-market-fit-analysis",
+    "title": "Product Market Fit Analysis: Uncovering the Key to Business Success",
+    "categories": [
+      "product-strategy"
+    ]
+  },
+  {
+    "slug": "software-development-for-startups",
+    "title": "Software Development for Startups: Unleashing Innovation and Growth",
+    "categories": [
+      "software-development"
+    ]
+  },
+  {
+    "slug": "e-commerce-software-development-services",
+    "title": "E-commerce Software Development Services: Unlock Your Online Store’s Potential",
+    "categories": [
+      "ecommerce-development"
+    ]
+  },
+  {
+    "slug": "enterprise-software-development",
+    "title": "Enterprise Software Development Services: Fueling Business Growth",
+    "categories": [
+      "enterprise-solutions"
+    ]
+  },
+  {
+    "slug": "saas-ux-design-best-practices",
+    "title": "SaaS UX Design Best Practices",
+    "categories": [
+      "ux-design"
+    ]
+  },
+  {
+    "slug": "android-app-development-cost",
+    "title": "Android App Development Cost: Navigating Your Budget Effectively",
+    "categories": [
+      "app-development"
+    ]
+  },
+  {
+    "slug": "software-development-cost",
+    "title": "Software Development Cost",
+    "categories": [
+      "software-development"
+    ]
+  },
+  {
+    "slug": "ios-app-development-cost",
+    "title": "iOS App Development Cost: Navigating Your Budget Effectively",
+    "categories": [
+      "app-development"
+    ]
+  },
+  {
+    "slug": "ai-software-developer",
+    "title": "How to Find a Great AI Software Developer",
+    "categories": [
+      "software-development"
+    ]
+  },
+  {
+    "slug": "how-to-patent-an-app",
+    "title": "How to Patent an App: A Comprehensive Guide for App Developers",
+    "categories": [
+      "app-development"
+    ]
+  },
+  {
+    "slug": "mobile-app-development-team",
+    "title": "Mobile App Development Team",
+    "categories": [
+      "app-development"
+    ]
+  },
+  {
+    "slug": "ecommerce-mobile-app-development",
+    "title": "Ecommerce Mobile App Development: Revolutionizing Online Shopping",
+    "categories": [
+      "ecommerce-development"
+    ]
+  },
+  {
+    "slug": "enterprise-mobile-app-development",
+    "title": "Enterprise Mobile App Development: Empowering Business Mobility",
+    "categories": [
+      "enterprise-solutions"
+    ]
+  },
+  {
+    "slug": "mobile-app-retention-strategy",
+    "title": "Mobile App Retention Strategies: Keeping Users Engaged and Satisfied",
+    "categories": [
+      "product-strategy"
+    ]
+  },
+  {
+    "slug": "mobile-app-ux-design",
+    "title": "Mobile App Design Services: Crafting Stunning Apps for Success",
+    "categories": [
+      "ux-design"
+    ]
+  },
+  {
+    "slug": "mobile-app-development-cost",
+    "title": "Mobile App Development Cost: Factors, Estimates, and Tips",
+    "categories": [
+      "app-development"
+    ]
+  },
+  {
+    "slug": "web-development-team",
+    "title": "Who Makes Up a Web Development Team?",
+    "categories": [
+      "web-development"
+    ]
+  }
+]

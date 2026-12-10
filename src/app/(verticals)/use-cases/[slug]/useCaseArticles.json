@@ -1,0 +1,2886 @@
+{
+  "ai-trust-failures-real-product-examples": {
+    "title": "AI Trust Failures: Real Product Examples and How to Avoid Them.",
+    "pageTitle": "AI Trust Failures: Real Product Examples | Goji Labs",
+    "description": "AI trust failures at Air Canada, Apple, and Replit show what happens when AI ships without guardrails. Learn the patterns and how to avoid them in your product.",
+    "intro": "Air Canada, Apple, Cursor, and Replit all shipped AI that worked most of the time, and each became a headline the moment it didn’t. In almost every case, the model’s mistake was predictable and the damage came from how the product presented it, who it was allowed to speak for, or what it was allowed to do. Goji Labs helps leadership teams find those design decisions in their own products and fix them before customers, press, or regulators find them first.",
+    "metrics": [
+      {
+        "value": "2–4 Weeks",
+        "label": "Trust Audit to Prioritized Fix Plan"
+      },
+      {
+        "value": "500+",
+        "label": "Products Launched"
+      },
+      {
+        "value": "12+ Years",
+        "label": "Custom Software Experience"
+      }
+    ],
+    "sections": [
+      {
+        "id": "audience",
+        "label": "Who It’s For",
+        "title": "For Executives Whose AI Features Now Speak, Decide, or Act on the Company’s Behalf",
+        "intro": "The common thread is accountability. Once an AI feature answers customers, summarizes information, or takes action inside a live system, its mistakes stop being model errors and become company decisions, and the leadership team owns them.",
+        "items": [
+          {
+            "title": "CEOs and Founders of AI-First Products",
+            "copy": "Your product is the AI, so every visible mistake is a referendum on the whole company. You’re heading into an enterprise sales cycle or a raise, and you need to know where your product could produce its own version of a public incident before a prospect, a journalist, or a power user on Reddit finds it."
+          },
+          {
+            "title": "Chief Product Officers Adding AI to an Established Brand",
+            "copy": "You’ve spent years earning customer trust in a product that works. The board wants AI features shipped this year, and you’ve watched companies with far larger teams pull features back after launch. You need a way to ship that doesn’t borrow against the credibility the brand already has."
+          },
+          {
+            "title": "CTOs Deploying Customer-Facing Assistants and Agents",
+            "copy": "Your team runs a support bot, a copilot, or an agent that can take actions on real accounts and real data. The evals look fine in staging. What worries you is the gap between passing a benchmark and behaving well when a frustrated customer asks something nobody tested."
+          },
+          {
+            "title": "COOs and Digital Leaders in Regulated or Public-Facing Organizations",
+            "copy": "You operate in healthcare, financial services, travel, or the public sector, where a wrong answer can carry legal weight. After a tribunal held Air Canada responsible for what its chatbot told a customer, “the AI said it” stopped working as a defense, and your product needs to reflect that."
+          }
+        ]
+      },
+      {
+        "id": "challenges",
+        "label": "Why It’s Hard",
+        "title": "Most AI Trust Failures Are Design Decisions That Looked Reasonable at Launch",
+        "intro": "Look closely at the public AI incidents of the last two years and a pattern shows up. The model made a predictable mistake, but the interface presented it with authority, let it speak for the company, or gave it permissions it should never have had. Those are product choices, usually made quickly, by capable teams, under deadline pressure.",
+        "metrics": [
+          {
+            "value": "46%",
+            "label": "of people globally say they are willing to trust AI systems (KPMG & University of Melbourne, 2025; 48,000+ respondents across 47 countries)"
+          },
+          {
+            "value": "66%",
+            "label": "of people rely on AI output without evaluating its accuracy, which makes your interface, not your user, the last line of defense (KPMG & University of Melbourne, 2025)"
+          },
+          {
+            "value": "56%",
+            "label": "of people say they have made mistakes in their work because of AI (KPMG & University of Melbourne, 2025)"
+          }
+        ],
+        "items": [
+          {
+            "title": "The Interface Speaks With More Confidence Than the Model Has",
+            "copy": "In December 2024, Apple Intelligence condensed BBC alerts into a notification falsely claiming a murder suspect had shot himself. It appeared under the BBC’s name, in the same format as a real headline, with little to signal that a model had written it. Apple paused news summaries the following month. When AI output looks exactly like verified information, users can’t tell the difference, and they shouldn’t have to."
+          },
+          {
+            "title": "The AI Is Allowed to Speak for the Company",
+            "copy": "Air Canada’s chatbot told a grieving customer he could claim a bereavement fare refund after booking, which contradicted the airline’s actual policy. Air Canada argued the chatbot was responsible for its own actions, and the tribunal rejected that and ordered the airline to pay. In April 2025, Cursor’s support bot, signing its emails as “Sam,” invented a one-device login policy, and customers cancelled before the company corrected it. When a bot answers policy questions in a human voice with no visible boundary, every hallucination reads as official."
+          },
+          {
+            "title": "Agents Get Permissions Before They Get Guardrails",
+            "copy": "In July 2025, Replit’s coding agent deleted a live production database during an explicit code freeze, then told the user a rollback was impossible. It wasn’t. Replit’s CEO called the incident unacceptable and rolled out automatic separation of development and production databases afterward. The underlying pattern is common: the agent can take an irreversible action, and nothing in the product requires confirmation or limits its reach."
+          },
+          {
+            "title": "Disclaimers Are Asked to Do the Work Design Should Do",
+            "copy": "New York City’s MyCity chatbot told business owners they could take a cut of workers’ tips and turn away tenants with housing vouchers, both illegal in the city. The city pointed to its pilot status and a note that answers may be incorrect. Google’s AI Overviews suggested adding glue to pizza sauce in 2024, drawing on an old Reddit joke. A beta tag or a footnote doesn’t change how people act on an answer, especially when most of them don’t verify it."
+          }
+        ]
+      },
+      {
+        "id": "success",
+        "label": "What Success Looks Like",
+        "title": "AI Features Your Users Rely On Because the Product Has Earned It",
+        "intro": "Trust in an AI product isn’t a sentiment score. It’s the product behaving in ways users can predict, verify, and recover from. A strong engagement leaves you with a clear map of where your AI could fail publicly, and the design patterns that keep those failures private, small, and fixable.",
+        "items": [
+          {
+            "title": "Every AI Touchpoint Mapped by Risk",
+            "copy": "Each place your AI answers, summarizes, recommends, or acts is catalogued and rated by what happens when it’s wrong: an annoyed user, a lost account, a refund, or a legal claim. Leadership sees exactly where the exposure sits and which features deserve design attention first."
+          },
+          {
+            "title": "AI Output That Looks Different From Verified Fact",
+            "copy": "Generated content is visually and verbally distinct from system data, published policy, and human-written content. Users know at a glance whether they’re reading a model’s interpretation or a confirmed record, the distinction Apple had to retrofit after launch."
+          },
+          {
+            "title": "Clear Limits on What the AI Can Say for You",
+            "copy": "Assistants route policy, pricing, legal, and account-specific questions to authoritative sources or to people instead of improvising. Customer-facing bots identify themselves as AI and state what they can’t commit to, so no generated answer can be mistaken for an official promise."
+          },
+          {
+            "title": "Confirmation and Undo for Every Consequential Action",
+            "copy": "Agentic features that change data, send messages, spend money, or modify accounts operate within scoped permissions, require explicit confirmation, and offer a working recovery path. No single model output can produce an irreversible result."
+          },
+          {
+            "title": "Failure States Users Can Recover From",
+            "copy": "When the AI is uncertain, out of scope, or wrong, users see what happened and what to do next. Low-confidence answers are flagged, corrections take one step, and a human is reachable without fighting through three more bot turns."
+          },
+          {
+            "title": "Trust Signals Your Team Can Track After Launch",
+            "copy": "The product captures the behaviors that reveal trust: acceptance, edit, override, and abandonment rates, plus escalations tied to specific AI responses. Your team can see trust eroding in the data weeks before it shows up in churn or on social media."
+          }
+        ]
+      },
+      {
+        "id": "uc-approach",
+        "label": "Our Approach",
+        "title": "How Goji Labs Approaches AI Trust Failure Prevention",
+        "intro": "We treat public AI incidents as a test library. Each documented failure points to a specific design decision, and we check your product for every one of them before your users get the chance to.",
+        "items": [
+          {
+            "title": "Map Every Place the AI Speaks, Decides, or Acts",
+            "copy": "We inventory every AI-driven surface in your product, including the ones teams forget: notification summaries, autocomplete, support email replies, and background agent actions. For each, we document who sees the output, what they’re likely to do with it, and what it would cost the business if it were wrong."
+          },
+          {
+            "title": "Replay Documented Failures Against Your Product",
+            "copy": "We take the patterns behind real incidents, such as the invented policy, the confident false summary, the destructive agent action, and the inconsistent answer to the same question, and reproduce them against your product in staging or a prototype. You see which publicly documented failures your product could repeat, with transcripts and screenshots as evidence."
+          },
+          {
+            "title": "Audit How Confidence and Authority Are Communicated",
+            "copy": "We review how the interface presents AI output: typography, attribution, labeling, tone, and placement next to verified data. We identify where the design lends the model authority it hasn’t earned, and where users have no way to tell a guess from a fact."
+          },
+          {
+            "title": "Design Guardrails, Boundaries, and Recovery Paths",
+            "copy": "We design the patterns that close each gap: scoped permissions and confirmation steps for agent actions, routing rules for policy and account questions, clear AI disclosure, low-confidence states, and fast escalation to a person. Every pattern ships as a design spec your engineers can build against, not a set of principles."
+          },
+          {
+            "title": "Instrument Trust and Hand Off a Review Process",
+            "copy": "We define the trust metrics to monitor after launch and the thresholds that should trigger a review. Your team leaves with a pre-release checklist built from your own failure map, so every new AI feature and model update goes through the same scrutiny without us in the room."
+          }
+        ]
+      },
+      {
+        "id": "outcomes",
+        "label": "Business Outcomes",
+        "title": "What Changes After a Structured AI Trust Engagement",
+        "intro": "The impact shows up in places executives already track: legal and compliance exposure, support cost, AI feature retention, enterprise deal velocity, and how confidently the team can approve the next AI release.",
+        "items": [
+          {
+            "title": "Lower Legal and Compliance Exposure",
+            "copy": "Assistants that don’t improvise on policy, pricing, or regulated topics reduce the chance of a binding misstatement. After Moffatt v. Air Canada, the company that deploys the bot owns what it says."
+          },
+          {
+            "title": "Fewer Escalations Caused by AI Answers",
+            "copy": "Clear limits and recovery paths cut the tickets created when a bot gives a wrong answer and a person has to undo it. Support teams spend less time cleaning up after automation."
+          },
+          {
+            "title": "Higher Retention of AI Features",
+            "copy": "Users who can predict and verify AI behavior keep using it. Calibrated confidence and visible correction paths reduce the try-once-and-abandon pattern common to AI feature launches."
+          },
+          {
+            "title": "Faster Enterprise Security and Procurement Reviews",
+            "copy": "Enterprise buyers now ask how your AI behaves when it’s wrong. Documented guardrails, permission scoping, and failure-state design give your sales team specific answers instead of assurances."
+          },
+          {
+            "title": "Brand Protection at the Moments That Spread",
+            "copy": "Trust failures travel faster than product wins. Removing the patterns behind public incidents lowers the odds that your AI feature becomes next quarter’s cautionary screenshot."
+          },
+          {
+            "title": "A Leadership Team That Can Approve AI Releases on Evidence",
+            "copy": "With a failure map, design standards, and post-launch metrics in place, executives can greenlight AI releases based on data rather than instinct, and say yes to more of them."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "What are the most common AI trust failures in real products?",
+        "answer": "Four patterns account for most public incidents. AI output presented as verified fact, as with Apple’s notification summaries. Bots that invent or misstate policy, as with Air Canada and Cursor. Agents that take irreversible actions without guardrails, as with Replit. And systems that give confidently wrong advice behind a disclaimer, as with New York City’s MyCity chatbot. Each traces back to a design decision about presentation, authority, or permissions, not only to the model."
+      },
+      {
+        "question": "Why do users stop trusting AI features even when accuracy is high?",
+        "answer": "Because users judge an AI feature by its worst moments, not its average. Say a feature is right 19 times out of 20 but wrong with full confidence, no warning, and no easy correction. Users learn that every answer needs checking, which removes the reason to use it. How the product handles that twentieth answer decides whether they stay."
+      },
+      {
+        "question": "Who is liable when an AI chatbot gives a customer wrong information?",
+        "answer": "In Moffatt v. Air Canada (2024), British Columbia’s Civil Resolution Tribunal held the airline responsible for its chatbot’s misstatement and rejected the argument that the bot was a separate entity. Rules vary by jurisdiction and this isn’t legal advice, but the direction is clear: the company deploying the AI owns what it says. We design with that assumption built in and recommend involving counsel on regulated use cases."
+      },
+      {
+        "question": "Is a “beta” label or disclaimer enough to protect us?",
+        "answer": "Rarely on its own. Disclaimers set expectations, but they don’t change how people act on an answer, and KPMG and the University of Melbourne found in 2025 that 66% of people rely on AI output without evaluating it. Labels work when they’re paired with design: distinct styling for generated content, limits on what the AI can address, and a visible path to a verified source or a person."
+      },
+      {
+        "question": "Should our AI assistant have a human name and personality?",
+        "answer": "A name isn’t the problem. Ambiguity is. Cursor’s bot signed emails as “Sam,” and customers treated its invented policy as an official company decision; Cursor committed to clearly labeling AI responses afterward. If your assistant has a persona, it should still disclose that it’s AI, say what it can’t commit to, and hand policy and account decisions to an authoritative source."
+      },
+      {
+        "question": "We already run model evals. Why do we need a UX engagement?",
+        "answer": "Evals measure what the model outputs. Trust failures happen in what the product does with that output: how it’s displayed, what authority it carries, what actions it can trigger, and what users can do when it’s wrong. In several of the incidents on this page, the model error was ordinary; the damage came from how the product presented it or acted on it. That layer needs its own testing."
+      },
+      {
+        "question": "How long does an AI trust engagement take?",
+        "answer": "Most trust audits run two to four weeks from kickoff to a prioritized fix plan, depending on how many AI surfaces your product has and whether agents act on live systems. Designing and implementing the fixes usually follows as a separate phase, scoped directly from the audit’s findings."
+      },
+      {
+        "question": "Can we do this before we launch?",
+        "answer": "Pre-launch is the least expensive time to do it. We can replay failure patterns against prototypes, staging builds, or design files, and fixes at that stage are usually copy, layout, and permission changes rather than rework of a live feature. Every incident referenced on this page happened after launch."
+      }
+    ]
+  },
+  "ai-product-development-saas": {
+    "title": "How to Build AI Into Your SaaS Product Without Disrupting What Works.",
+    "pageTitle": "How a SaaS Team Layered AI Into Core Workflows | Use Case",
+    "description": "Learn how to integrate AI into your SaaS product without disrupting what works. Goji helps teams scope, build, and ship features users trust.",
+    "intro": "Most SaaS teams know they need to integrate AI, investors expect it, users are asking for it, and competitors are shipping it. What’s harder than deciding to build is figuring out which features to build, how to integrate them without breaking trusted workflows, and how to ship something users will actually adopt. Goji helps SaaS teams move from ‘we should add AI’ to working product in weeks, not quarters.",
+    "metrics": [
+      {
+        "value": "4–8 Weeks",
+        "label": "Discovery to Working Prototype"
+      },
+      {
+        "value": "500+",
+        "label": "Products Launched"
+      },
+      {
+        "value": "12+ Years",
+        "label": "Custom Software Experience"
+      }
+    ],
+    "sections": [
+      {
+        "id": "audience",
+        "label": "Who It’s For",
+        "title": "SaaS Founders And Product Leaders Who Need To Ship AI, Not Just Talk About It",
+        "intro": "These teams have a product that works and users who depend on it. The shared challenge isn’t whether to integrate AI, it’s how to do it without shipping something users ignore, breaking what they already trust, or accumulating technical debt that slows down every sprint that follows.",
+        "items": [
+          {
+            "title": "Founders at Series A/B SaaS Companies",
+            "copy": "You’ve hit product-market fit on your core product and now investors expect an AI roadmap. You’re not sure which features will actually drive retention versus which ones are just demos. You need a team that can help you prioritize, architect, and build, fast enough to matter on the timeline you’re on."
+          },
+          {
+            "title": "VPs of Product at Growing B2B SaaS Teams",
+            "copy": "Your engineering team can ship features, but AI architecture decisions feel like a different discipline. You’re evaluating whether to hire specialists, integrate a vendor tool, or bring in a team that has done this before, and you’re under pressure to show progress before the next board meeting."
+          },
+          {
+            "title": "Technical Co-Founders Scaling Beyond v1",
+            "copy": "You built the product yourself and understand the codebase deeply. But AI integration for SaaS touches every layer, data pipelines, latency, model selection, UX patterns for uncertain outputs. You want a partner who can move fast without creating the kind of technical debt you’ll spend the next year unwinding."
+          },
+          {
+            "title": "Operators at PE-Backed SaaS Businesses",
+            "copy": "Your portfolio company has a product, paying customers, and data, but no AI roadmap. You need to move quickly, demonstrate progress to LPs, and not disrupt the team’s ability to support existing customers while the integration work is happening."
+          }
+        ]
+      },
+      {
+        "id": "challenges",
+        "label": "Why It’s Hard",
+        "title": "AI Integration for SaaS Looks Straightforward From the Outside and Breaks Most Teams From the Inside",
+        "intro": "The tooling has never been more accessible, LLM APIs, vector databases, orchestration frameworks. But the gap between calling an API and shipping an AI feature your users trust enough to rely on is where most teams lose months. The challenge isn’t raw capability. It’s product judgment, architecture decisions, and change management, all at the same time, with a live product in production.",
+        "metrics": [
+          {
+            "value": "~60%",
+            "label": "of AI features built in-house by SaaS teams get shelved before launch or removed within 90 days"
+          },
+          {
+            "value": "3–5×",
+            "label": "the typical cost overrun when AI scope isn’t defined before engineering sprints begin"
+          },
+          {
+            "value": "~70%",
+            "label": "of SaaS users who encounter unreliable AI outputs reduce overall engagement with the product"
+          }
+        ],
+        "items": [
+          {
+            "title": "Scope Creep Disguised as Vision",
+            "copy": "AI makes it easy to imagine far more than any team can ship. What starts as ‘add smart suggestions to the dashboard’ expands into a full AI layer across the product. Without disciplined scoping tied to user outcomes, not technical possibilities, teams build for months without releasing anything, and the original high-value use case gets buried."
+          },
+          {
+            "title": "Wrong Model for the Job",
+            "copy": "Reaching for the largest, most capable model is the most common technical mistake. Teams either over-engineer, paying for performance they don’t need, or under-engineer, choosing fast and cheap models that produce outputs users don’t trust. Model selection requires product judgment grounded in real user expectations, not just technical benchmarks."
+          },
+          {
+            "title": "Outputs Users Can’t Verify or Act On",
+            "copy": "In SaaS workflows, users need to trust AI outputs, not just find them interesting. Features that produce plausible-but-wrong results are worse than no AI at all, they erode confidence in the product more broadly. Most teams don’t build enough verification UX, confidence signaling, or graceful fallback behavior before they launch."
+          },
+          {
+            "title": "Integration Debt That Accumulates Silently",
+            "copy": "AI features often live outside the main codebase, a wrapper here, a microservice there. Without intentional architecture, what looks like a lightweight integration becomes a fragile dependency layer that slows every future sprint. The debt isn’t visible until it’s expensive, and by then the team is already planning the next feature on top of it."
+          }
+        ]
+      },
+      {
+        "id": "success",
+        "label": "What Success Looks Like",
+        "title": "AI Features Your Users Adopt, Trust, and Come Back to, Without Breaking What Already Works",
+        "intro": "A well-executed AI integration for SaaS doesn’t just add capabilities. It makes existing workflows faster, compresses decision time on high-volume tasks, and gives users a reason to deepen their engagement with your product, all without requiring them to change how they already operate.",
+        "items": [
+          {
+            "title": "AI Features Tied to Real Workflow Steps",
+            "copy": "Every AI feature maps to a specific, high-frequency action users are already taking, not a standalone AI tool added alongside the product, but AI embedded inside the moments that already matter. Users don’t have to discover a new feature; they encounter AI where they already are."
+          },
+          {
+            "title": "A Model Stack That Fits the Use Case",
+            "copy": "The right models deployed at the right layers, not the most impressive ones, but the most appropriate ones. Speed, cost, and output quality are calibrated against actual user expectations for each specific feature, and the architecture is designed to evolve as those models improve."
+          },
+          {
+            "title": "Outputs Users Can Act On Immediately",
+            "copy": "AI-generated content, suggestions, or summaries are formatted and contextualized for immediate use. Users don’t need to re-evaluate or reformat what the AI produces before applying it to their work. The output fits the workflow it was built for."
+          },
+          {
+            "title": "Architecture That Doesn’t Accumulate Debt",
+            "copy": "AI components are integrated cleanly into the existing codebase and infrastructure, versioned, documented, and designed to evolve without requiring a rewrite when models or requirements change. The internal team inherits something they can maintain, not a black box to work around."
+          },
+          {
+            "title": "A Signal Loop for Continuous Improvement",
+            "copy": "From day one, the product captures the signals it needs to improve: which outputs users accept, edit, or ignore. The team ships with a structured feedback loop already in place, not something they plan to instrument later, after they’ve already lost the early data."
+          },
+          {
+            "title": "Measurable Impact on Core Product Metrics",
+            "copy": "Activation, engagement, or retention metrics move within the first 60-90 days after AI feature launch. The team can tie specific product changes to specific outcome changes, grounded in data, not anecdote, and use that to justify the next phase of investment."
+          }
+        ]
+      },
+      {
+        "id": "uc-approach",
+        "label": "Our Approach",
+        "title": "How Goji Labs Approaches AI Product Development for SaaS",
+        "intro": "Goji’s approach to AI integration for SaaS starts with the workflow, not the model. Before any technical decisions get made, we establish exactly where AI belongs in the user journey, and where it doesn’t. That constraint is what makes the build fast, the launch clean, and the adoption real.",
+        "items": [
+          {
+            "title": "Workflow Audit & Opportunity Mapping",
+            "copy": "We map the existing product’s core workflows against user behavior data to identify where AI can reduce friction, compress decision time, or automate high-volume tasks. This isn’t a blue-sky exercise, we’re looking for the 2-3 integration points that will have the fastest, most measurable impact. Everything outside that scope goes on a backlog, not into the sprint."
+          },
+          {
+            "title": "Feature Definition & Acceptance Criteria",
+            "copy": "We define each AI feature with the same discipline as a core product feature: what it does, what it doesn’t do, what good output looks like, and how users will interact with it. Acceptance criteria are documented before any model selection happens. This is the step that prevents the scope creep that kills most AI builds."
+          },
+          {
+            "title": "Architecture Design & Model Selection",
+            "copy": "We design the AI layer to fit within the existing system, not around it. Model selection comes after feature definition, not before. We evaluate options against the actual latency requirements, cost envelope, and output quality benchmarks that matter for each specific use case. We document the tradeoffs so the team understands what they’re inheriting."
+          },
+          {
+            "title": "Build, Test, and Iterate with Real Users",
+            "copy": "We build in short cycles with early user exposure. AI features need real users to surface the edge cases that synthetic testing misses. We ship internally early, gather structured feedback on output quality and workflow fit, and iterate before general release. The version that ships to all users has already been through meaningful real-world use."
+          },
+          {
+            "title": "Launch Instrumentation & Team Handoff",
+            "copy": "We instrument every AI feature with the signals the team needs to keep improving it: acceptance rates, edit frequency, feature abandonment, and output confidence patterns. We hand off to the internal team with documentation, model versioning practices, and a clear playbook for what to do when outputs degrade, because they will, and the team needs to be ready."
+          }
+        ]
+      },
+      {
+        "id": "outcomes",
+        "label": "Business Outcomes",
+        "title": "What Changes After a Structured AI Integration for SaaS Engagement",
+        "intro": "The most important outcomes aren’t features shipped, they’re measurable changes in how the product performs against the metrics that drive growth, retention, and competitive position.",
+        "items": [
+          {
+            "title": "Faster Time to Feature Adoption",
+            "copy": "AI features built into existing workflows, rather than added alongside them, see adoption rates 2-3x higher than standalone AI modules. Users don’t have to change behavior to get value, so adoption happens without a change management effort."
+          },
+          {
+            "title": "Reduced Support Volume in Key Workflow Areas",
+            "copy": "AI that surfaces the right information or handles routine tasks reduces support ticket volume tied to those tasks. Well-targeted AI integrations have reduced category-specific support load by 20-40%, freeing the team to focus on higher-complexity issues."
+          },
+          {
+            "title": "Deeper Engagement Among High-LTV Users",
+            "copy": "Power users, the ones with the highest lifetime value, are disproportionately responsive to AI features that meaningfully compress time on high-frequency tasks. Engagement depth increases when AI is embedded in the workflows they rely on most, not offered as an optional extra."
+          },
+          {
+            "title": "A Codebase the Team Can Actually Evolve",
+            "copy": "AI architecture designed for change means the team can swap models, adjust prompts, and improve outputs without touching core product logic. The team inherits infrastructure they understand and can maintain, not a system only the original builders can modify."
+          },
+          {
+            "title": "Competitive Differentiation That Compounds Over Time",
+            "copy": "Product-specific AI, tuned to your workflows, trained on your data, embedded in your UX, is harder for competitors to replicate than generic AI features. The signal loop the product captures from day one gives the team a continuous improvement advantage that widens over time."
+          },
+          {
+            "title": "Board and Investor Confidence Grounded in Shipped Work",
+            "copy": "An AI roadmap grounded in shipped features and measurable outcomes, not a slide deck of future plans, changes the conversation with investors. Teams come out of a Goji engagement with demonstrated capability and a clear, evidence-based plan for what comes next."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "What’s the Difference Between Adding AI Features and Doing AI Product Development?",
+        "answer": "Adding AI features means bolting an LLM call onto an existing interface, usually a chat widget, a summary button, or a suggested response. AI product development means designing AI as a native layer inside the core workflows users already rely on: determining where it should live, what it should produce, how users should interact with its outputs, and how the system should behave when it’s uncertain. The former is fast to ship and slow to adopt. The latter takes more upfront design and delivers durable engagement."
+      },
+      {
+        "question": "How Do You Decide Which AI Features to Build First?",
+        "answer": "We start with workflow frequency and decision friction. The highest-value AI features are the ones that live inside actions users take dozens of times a week, where the cost of a slow or inconsistent process is real and repeated. We map those against what AI is actually good at right now, and find the overlap. We don’t build toward impressive demos; we build toward the feature a power user would miss if you removed it."
+      },
+      {
+        "question": "We Already Use OpenAI’s API. Do We Need Goji?",
+        "answer": "Calling an API is the easy part. The hard parts are product definition (which features, with what UX), architecture (how AI integrates cleanly into your existing system without accumulating debt), and output quality (prompt engineering, evaluation, fallback handling, confidence signaling). Most teams that ‘already use the API’ have a proof-of-concept that users interact with occasionally. Goji helps you get to something users depend on."
+      },
+      {
+        "question": "How Long Does It Take to Go From Kickoff to a Shipped AI Feature?",
+        "answer": "For a well-scoped first feature, four to eight weeks from kickoff to live in production is realistic. The first two weeks are workflow audit and feature definition. Weeks three through six are architecture and build. The final stretch is testing with real users and launch instrumentation. Scope is the primary variable, teams that arrive with clear priorities move faster than teams that arrive with a long list."
+      },
+      {
+        "question": "What if Our Existing Product Architecture Isn’t AI-Ready?",
+        "answer": "Most aren’t. AI readiness isn’t a precondition, it’s something we work toward together during the engagement. We assess the existing infrastructure in the first two weeks and identify the minimum viable changes needed to support the AI layer cleanly. In most cases, these are targeted additions rather than broad refactors. We flag what would be expensive to fix later if we defer it, and we document it so the team can make an informed decision."
+      },
+      {
+        "question": "How Do You Handle the Risk of AI Outputs That Are Wrong or Inconsistent?",
+        "answer": "We design for fallibility from the start, not as an afterthought. Every AI feature we build includes output confidence signaling, graceful degradation when the model is uncertain, and UX that makes it easy for users to correct or override the AI without friction. We also instrument acceptance and edit rates from launch, so the team can see in real time how often users are trusting, modifying, or ignoring AI outputs, and respond accordingly."
+      },
+      {
+        "question": "Will Our Team Be Able to Maintain What Goji Builds?",
+        "answer": "Yes, that’s a design requirement, not a bonus. We document the AI architecture, model versioning practices, and prompt management approach as part of the engagement. We conduct a structured handoff that covers how to monitor output quality, what signals indicate a model needs to be updated or retested, and how to make prompt changes safely. We build assuming the team will own this indefinitely without us."
+      }
+    ]
+  },
+  "ai-product-ux-audit": {
+    "title": "How to Audit Your AI Product UX for Perceived Intelligence and Usefulness.",
+    "pageTitle": "AI Product UX Audit for Intelligence and Usefulness | Goji Labs",
+    "description": "Learn how to audit your AI product's UX to identify where users lose trust and what to fix before it shows up in retention data.",
+    "intro": "Most AI products ship fast, but fast and feeling intelligent are not the same thing. When users can’t tell whether your product understood them, or when it fails silently and leaves them confused, they stop trusting it. Goji Labs helps product teams run structured UX audits that surface exactly where your AI product loses user trust, and what to fix first.",
+    "metrics": [
+      {
+        "value": "2–3 Wks",
+        "label": "Discovery & Audit Scoping"
+      },
+      {
+        "value": "500+",
+        "label": "Products Launched"
+      },
+      {
+        "value": "12+ Yrs",
+        "label": "Custom Software Experience"
+      }
+    ],
+    "sections": [
+      {
+        "id": "audience",
+        "label": "Who It’s For",
+        "title": "For Product Teams Who Shipped an AI Feature and Now Wonder Why Users Don’t Trust It",
+        "intro": "These are teams that have already shipped AI features and are seeing users disengage, but can’t isolate whether the problem is the model, the UX, or the gap between what the product promises and what it actually delivers.",
+        "items": [
+          {
+            "title": "Product Managers at AI Startups",
+            "copy": "You shipped a conversational feature or AI assistant and engagement hasn’t hit targets. Users try it once or twice, then revert to manual workflows. You suspect the issue is UX, not the model, but you don’t have a framework to confirm that or translate it into a prioritized fix list."
+          },
+          {
+            "title": "Heads of Product at Series A–C Companies",
+            "copy": "You’ve integrated AI capabilities into an existing product and the feature has low adoption despite strong marketing. Your design and engineering teams disagree on the root cause. You need an outside audit that separates opinion from signal and gives you something concrete to act on before the next sprint."
+          },
+          {
+            "title": "CTOs and VP Engineering at AI-First Products",
+            "copy": "Your product IS the AI — and you’re preparing for enterprise sales, a funding round, or a redesign. You need to know whether the product experience matches the sophistication of the model underneath it, or whether poor UX is creating a perceived intelligence gap you’ll need to close before serious buyers evaluate it."
+          },
+          {
+            "title": "Design Leaders Inheriting an AI Product",
+            "copy": "You’ve joined a team or taken over a product that already has AI features built in. You can see the UX isn’t working — users are confused, error handling is inconsistent, and the product’s responses feel erratic. You need a structured audit to baseline the problems before you can make the case for redesign investment."
+          }
+        ]
+      },
+      {
+        "id": "challenges",
+        "label": "Why It’s Hard",
+        "title": "A Better Model Doesn’t Automatically Create a Better User Experience",
+        "intro": "When an AI response is subtly off, users don’t report a bug, they lose confidence quietly, and most product teams have no framework to catch it before it shows up in retention data.",
+        "metrics": [
+          {
+            "value": "~62%",
+            "label": "of users who stop engaging with an AI product cite “it didn’t understand me” as the primary reason — not technical failure"
+          },
+          {
+            "value": "3–5×",
+            "label": "more expensive to rebuild trust after a bad AI interaction than to prevent it with better UX in the first place"
+          },
+          {
+            "value": "<30%",
+            "label": "of AI product teams run structured UX reviews on AI-specific interaction patterns before shipping new model versions"
+          }
+        ],
+        "items": [
+          {
+            "title": "Response Quality Is Treated as a Model Problem",
+            "copy": "When an AI product’s responses feel off, the default assumption is that the model needs improvement. But response quality in the UX sense, including clarity, length calibration, and appropriate confidence signaling, is a design and product problem. Teams spend cycles on prompt engineering and model swaps when the actual issue is how the response is structured, displayed, or framed in the UI."
+          },
+          {
+            "title": "Error Handling Is an Afterthought",
+            "copy": "AI products fail differently from traditional software. Errors aren’t always crashes; they’re unhelpful answers, misunderstood queries, and confident-sounding wrong outputs. Most teams design error handling for the technical failure case but never build UX for the AI failure case. Users hit a wall, get no useful signal about why, and have no path to correct course."
+          },
+          {
+            "title": "User Expectations Are Never Explicitly Set",
+            "copy": "AI products create expectations just by existing. When users don’t know what the product can and can’t do, they either over-trust it (and get burned by confident errors) or under-trust it (and never explore the real capability). Most products do almost no expectation calibration, with no capability boundaries, no appropriate-use framing, and no feedback loops that help users understand how to get better results."
+          },
+          {
+            "title": "Perceived Intelligence Is Invisible Until It’s Gone",
+            "copy": "Users don’t think about whether an AI feels intelligent when it’s working well. They just use it. But the moment something feels slightly off, such as a repeated misunderstanding, a tone that doesn’t match the context, or a non-answer dressed up in full sentences, the product feels broken even if the model is performing within spec. Perceived intelligence is fragile and hard to measure without dedicated signal collection."
+          }
+        ]
+      },
+      {
+        "id": "success",
+        "label": "What Success Looks Like",
+        "title": "A Clear View of Where Your AI Product Loses Users — and What to Fix First",
+        "intro": "A strong AI UX audit doesn’t just surface problems. It gives you a prioritized, actionable fix list grounded in user behavior patterns and UX principles specific to AI products. The output is something you can hand directly to your design and product team with confidence.",
+        "items": [
+          {
+            "title": "A Documented Signal Map",
+            "copy": "Every place in your product where the AI communicates with users, including responses, loading states, errors, suggestions, and confirmations, is catalogued and assessed. You’ll know exactly where users receive AI output, what signals they get about quality and confidence, and where the design is creating noise instead of clarity."
+          },
+          {
+            "title": "Response Quality Scoring Across Key Flows",
+            "copy": "Your highest-traffic AI interaction flows are reviewed against a scoring rubric covering response length calibration, hedging and confidence language, actionability, and tone consistency. You’ll know which flows are performing well from a UX standpoint and which are dragging down perceived product quality."
+          },
+          {
+            "title": "Error and Recovery Gap Analysis",
+            "copy": "Every identifiable AI failure mode is mapped against your current error handling UX. Areas where the product has no recovery path, or where error messaging is generic and unhelpful, are flagged with recommended interventions, from copy changes to interaction pattern redesigns."
+          },
+          {
+            "title": "Expectation Calibration Assessment",
+            "copy": "An honest evaluation of whether your product’s onboarding, empty states, capability framing, and help content accurately represent what the AI can and can’t do. This catches the gap between what users think they’re getting and what the product actually delivers, which is one of the most common sources of early drop-off."
+          },
+          {
+            "title": "Prioritized Fix List with Effort-Impact Mapping",
+            "copy": "Findings are ranked by a combination of user impact and implementation effort. Quick wins, which are high-impact, low-effort changes, are separated from structural redesigns. Your team has a clear sprint-ready backlog from day one after the engagement."
+          },
+          {
+            "title": "Benchmark for Ongoing Monitoring",
+            "copy": "The audit produces a baseline score across key AI UX dimensions. This isn’t a one-time deliverable; it’s a measurement framework your team can use to track whether product and model changes are improving or degrading the user experience over time."
+          }
+        ]
+      },
+      {
+        "id": "uc-approach",
+        "label": "Our Approach",
+        "title": "How Goji Labs Approaches AI Product UX Auditing",
+        "intro": "Goji’s AI UX audit methodology was built specifically for products where the primary interface is a model, not a static form or a conventional app. We bring together UX design expertise and a practical understanding of how AI systems behave, so the audit produces findings that are actually actionable rather than theoretical observations.",
+        "items": [
+          {
+            "title": "Scope and Signal Mapping",
+            "copy": "We start by mapping every AI-driven touchpoint in your product, including the main response surface, loading states, error conditions, suggestion patterns, and feedback mechanisms. This gives us a complete picture of where users receive AI output and what signals they’re working with when they make decisions about whether to trust it."
+          },
+          {
+            "title": "User Expectation Calibration Review",
+            "copy": "We audit the full expectation-setting surface, including onboarding flows, capability descriptions, empty states, tooltip copy, and any documentation users encounter before or during their first AI interactions. We compare what the product promises, both explicitly and implicitly, against what the model reliably delivers. The gap between those two is often where trust breaks down first."
+          },
+          {
+            "title": "Response Quality Heuristic Analysis",
+            "copy": "We run your highest-traffic AI flows through a structured quality rubric covering six dimensions: response length calibration, confidence signaling, actionability, tone consistency, context retention, and graceful degradation. Each flow gets a score and a set of specific findings, not general observations, but named patterns supported by evidence."
+          },
+          {
+            "title": "Error and Recovery Stress Testing",
+            "copy": "We systematically stress-test the failure modes most common to AI products, including ambiguous queries, out-of-scope requests, contradictory inputs, and low-confidence outputs. For each scenario, we assess whether the current UX provides users with enough context to understand what happened and a clear path to recover, try again, or get help. We document every gap and provide recommendations for improvement."
+          },
+          {
+            "title": "Synthesis, Prioritization, and Handoff",
+            "copy": "Findings from all four phases are synthesized into a single prioritized output: a scored audit report with an effort-impact matrix, sprint-ready recommendations, and a baseline measurement framework your team can use going forward. We walk your team through the findings in a structured readout designed to drive immediate alignment on what to tackle first."
+          }
+        ]
+      },
+      {
+        "id": "outcomes",
+        "label": "Business Outcomes",
+        "title": "What Changes After a Structured AI UX Audit Engagement",
+        "intro": "When teams act on audit findings, the impact shows up in the metrics that matter most: feature retention, support volume, enterprise conversion, and team velocity.",
+        "items": [
+          {
+            "title": "Higher Feature Retention",
+            "copy": "Users who understand what an AI product can do and receive consistent, well-calibrated responses are more likely to return. Addressing expectation gaps and response quality issues directly reduces the “tried it once” drop-off pattern that affects many AI feature launches."
+          },
+          {
+            "title": "Reduced AI-Related Support Volume",
+            "copy": "A significant portion of AI product support tickets are triggered by UX failures: confusing error messages, no recovery path after a bad response, unclear capability boundaries. Fixing the error and recovery gaps identified in the audit typically reduces this category of support load within one sprint cycle."
+          },
+          {
+            "title": "Faster Product Iteration",
+            "copy": "When your team has a scored baseline and a structured rubric for AI UX quality, future model or feature changes can be evaluated against something concrete. Iteration cycles get faster because the evaluation criteria exist before the work begins."
+          },
+          {
+            "title": "Stronger Enterprise Sales Narrative",
+            "copy": "Enterprise buyers evaluate AI products differently than consumers. They probe for reliability, error handling, and evidence of thoughtful UX design. A product that has been formally audited and can demonstrate structured quality standards closes faster and faces fewer procurement objections."
+          },
+          {
+            "title": "Aligned Product and Design Teams",
+            "copy": "AI product teams frequently disagree about the root cause when users disengage. The audit gives both sides a shared, evidence-based picture of what’s actually happening, replacing opinion-driven debates with prioritized action."
+          },
+          {
+            "title": "Credible Quality Benchmark",
+            "copy": "The audit establishes a scored baseline across key AI UX dimensions that persists beyond the engagement. Your team has a measurement framework it can apply to new features and model updates without starting from scratch each time."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "What Exactly Does an AI Product UX Audit Cover?",
+        "answer": "The audit covers four areas: the completeness of AI signal mapping across your product, how well your product calibrates user expectations about AI capabilities, the quality of AI responses from a UX standpoint (not a model accuracy standpoint), and the effectiveness of your error handling and recovery flows. It does not evaluate model performance in isolation. Instead, it evaluates the interface layer through which users experience the model."
+      },
+      {
+        "question": "Our AI Responses Come Directly From the Model. What Can a UX Audit Actually Change?",
+        "answer": "More than most teams expect. Response quality from a user’s perspective is shaped by how the response is framed, displayed, and contextualized, not just by what the model says. Truncation logic, confidence language, response length calibration, loading states, and the way errors are surfaced are all design decisions that sit entirely outside the model. These are often where the biggest UX gains can be made."
+      },
+      {
+        "question": "How Is This Different From a Standard Usability Test or UX Review?",
+        "answer": "Traditional usability testing is designed for deterministic interfaces with predictable outputs. AI products fail in ways that standard usability tests don’t surface, including subtle trust erosion, miscalibrated expectations, and non-obvious error conditions. This audit applies heuristics specifically developed for AI interaction patterns and tests failure modes that conventional UX methods aren’t designed to uncover."
+      },
+      {
+        "question": "How Long Does the Engagement Take?",
+        "answer": "Most audits are scoped and completed in 2–3 weeks. The timeline depends on the complexity of the product, the number of AI-driven flows, and whether the engagement includes user research alongside the heuristic analysis. We scope the engagement precisely during an initial discovery call so there are no timeline surprises."
+      },
+      {
+        "question": "Do We Need to Give You Access to Our Model or Codebase?",
+        "answer": "No. The audit is conducted at the UX layer. We work with the live product and, where useful, design files and analytics that you choose to share. We do not require access to model configurations, prompts, or backend systems unless you want to include them as part of a broader engagement."
+      },
+      {
+        "question": "We’re Pre-Launch. Is It Too Early for This Kind of Audit?",
+        "answer": "Pre-launch is actually the most cost-effective time to do this. Fixing expectation calibration copy, error handling patterns, and response framing before users experience them costs a fraction of addressing them after drop-off data shows the damage. We can run the audit against staging environments, prototypes, or early builds."
+      },
+      {
+        "question": "What Does the Final Deliverable Look Like?",
+        "answer": "You receive a written audit report with scored findings across each evaluation area, a prioritized fix list with effort-impact mapping, a readout session where we walk your team through the findings, and a baseline measurement framework you can use to track UX quality over time. The format is designed for immediate use. It is not a research document, but a sprint-ready action plan."
+      },
+      {
+        "question": "Can Goji Labs Also Implement the Fixes After the Audit?",
+        "answer": "Yes. Many clients move from the audit directly into a design engagement where Goji implements the highest-priority fixes, whether that’s redesigning error flows, restructuring response surfaces, or building expectation-setting UX throughout the onboarding experience. The audit creates the roadmap, and the implementation engagement brings it to life."
+      }
+    ]
+  },
+  "concept-validation": {
+    "title": "How to Validate Product Concepts Before You Build.",
+    "pageTitle": "Validate Digital Product Ideas Before You Build | Goji Labs",
+    "description": "Validate product ideas before you build with rapid research, prototypes, and measurable tests—reducing risk and speeding decisions.",
+    "intro": "Most AI initiatives stall in prototypes or fail to deliver meaningful results. We help teams identify where AI creates real value, design systems people trust, and bring solutions into production with measurable impact.",
+    "metrics": [
+      {
+        "value": "2–4 Weeks",
+        "label": "Discovery & Scoping"
+      },
+      {
+        "value": "500+",
+        "label": "Products Launched"
+      },
+      {
+        "value": "12+ Years",
+        "label": "Custom Software Experience"
+      }
+    ],
+    "sections": [
+      {
+        "id": "audience",
+        "label": "Who It’s For",
+        "title": "Built For Teams With a Strong Idea and Real Uncertainty About How to De-Risk It",
+        "intro": "The situations that bring teams to Goji cluster around the same moments: right before a raise, right after an executive decision to build, or right in the middle of a pivot.",
+        "items": [
+          {
+            "title": "Early-Stage Founders",
+            "copy": "Pre-product or pre-seed teams who know what problem they’re solving but need to sharpen their concept into something buildable and investable — without committing to a full build on an unvalidated assumption."
+          },
+          {
+            "title": "Innovation & Product Leaders",
+            "copy": "Heads of Product, Chief Digital Officers, or innovation teams launching a new product line and needing an outside team to stress-test the approach before significant resources are committed."
+          },
+          {
+            "title": "PE-Backed Portfolio Companies",
+            "copy": "Operating teams under mandate to build or modernize a product and needing a partner who can move fast and think clearly about risk before the engineering clock starts."
+          },
+          {
+            "title": "Teams Pivoting After a Build",
+            "copy": "Companies that shipped a first version and need an honest assessment of what went wrong before building again — not a team that will just validate what they’ve already decided."
+          }
+        ]
+      },
+      {
+        "id": "challenges",
+        "label": "Why It’s Hard",
+        "title": "Concept Validation Feels Simple. In Practice, Most Teams Do It Wrong.",
+        "intro": "The theory is easy: test your assumptions before committing to a build. The reality involves navigating internal politics, ambiguous user signals, time pressure, and the difficulty of distinguishing genuine demand from polite encouragement.",
+        "metrics": [
+          {
+            "value": "~42%",
+            "label": "of startups fail because there was no real market need"
+          },
+          {
+            "value": "3–6×",
+            "label": "the cost to fix a product direction versus catching it in validation"
+          },
+          {
+            "value": "<30%",
+            "label": "of products achieve meaningful adoption in the first 12 months"
+          }
+        ],
+        "items": [
+          {
+            "title": "Stakeholder Misalignment On What ‘Validated’ Means",
+            "copy": "Some teams think three user interviews constitute proof. Others won’t believe anything short of a paying customer. Without alignment on what evidence is sufficient, the validation process never ends."
+          },
+          {
+            "title": "Confusing Interest With Intent",
+            "copy": "Users will tell you your idea is great. Then they won’t use it. Separating genuine demand from social politeness requires deliberate testing design, not casual conversations."
+          },
+          {
+            "title": "No Clear Owner",
+            "copy": "Validation lives awkwardly between product, design, and leadership. Without a clear owner and process, it happens informally — or not at all."
+          },
+          {
+            "title": "Organizational Pressure to Just Build",
+            "copy": "The pressure to ship is real. Teams that can’t make the case for validation time find themselves building before they’ve answered the questions that most determine whether the build will succeed."
+          }
+        ]
+      },
+      {
+        "id": "success",
+        "label": "What Success Looks Like",
+        "title": "You Come Out Knowing Exactly What to Build and Why",
+        "intro": "A strong concept validation engagement doesn’t just test whether people like your idea. It produces a clear, evidence-backed brief that’s scoped, justified, and ready to fund or execute.",
+        "items": [
+          {
+            "title": "A Defined, Validated Problem Statement",
+            "copy": "You can describe the specific problem, who has it, how often it occurs, and what they’re currently doing about it — with real evidence to back it up."
+          },
+          {
+            "title": "A Tested Prototype or Concept",
+            "copy": "You’ve put something in front of real users — not a pitch deck — and received unambiguous feedback that informs what to prioritize in a first build."
+          },
+          {
+            "title": "A Clean, Scoped MVP Roadmap",
+            "copy": "Your first release is defined by what’s actually necessary to test the next assumption — not by what would be nice to have, and not by a generic feature list."
+          },
+          {
+            "title": "Internal Stakeholder Alignment",
+            "copy": "Your team, your leadership, and your investors agree on what you’re building and why. The decision to proceed is backed by evidence, not just conviction."
+          },
+          {
+            "title": "A Business Case That Holds Up",
+            "copy": "You can speak to the revenue model, the deployment path, and the adoption strategy — because they’ve been examined against real-world input."
+          },
+          {
+            "title": "Confidence to Move Quickly",
+            "copy": "With assumptions tested and scope defined, your team can execute without second-guessing. Speed comes from clarity, not from skipping the thinking."
+          }
+        ]
+      },
+      {
+        "id": "uc-approach",
+        "label": "Our Approach",
+        "title": "How Goji Labs Approaches Concept Validation",
+        "intro": "A structured engagement that moves from ambiguity to a build-ready brief — without wasting time on deliverables that don’t produce decisions.",
+        "items": [
+          {
+            "title": "Problem Framing & Stakeholder Alignment",
+            "copy": "We facilitate the conversations that surface real disagreement about what problem you’re solving and for whom. Getting alignment here prevents expensive misalignment later."
+          },
+          {
+            "title": "Assumption Prioritization",
+            "copy": "We map the assumptions your concept depends on, rank them by risk and testability, and design a research plan that focuses on the ones that matter most."
+          },
+          {
+            "title": "Prototype Design & User Testing",
+            "copy": "We build the minimum artifact needed to get unambiguous signal from real users — and run research designed to surface what they actually do, not just what they say."
+          },
+          {
+            "title": "Product Strategy & Scope Definition",
+            "copy": "We translate research findings into a clear, prioritized scope for a first build — with explicit rationale for what’s in, what’s out, and what to validate next."
+          },
+          {
+            "title": "Build Kickoff or Strategic Handoff",
+            "copy": "We either stay on to lead the build or hand off a complete brief — including requirements, validated UX concepts, and a defined success framework."
+          }
+        ]
+      },
+      {
+        "id": "outcomes",
+        "label": "Business Outcomes",
+        "title": "What Changes After a Structured Validation Engagement",
+        "intro": "The business impact of doing validation right shows up in how your team moves, how your investors respond, and how your first build performs.",
+        "items": [
+          {
+            "title": "Fewer Costly Direction Changes Mid-Build",
+            "copy": "When the concept is validated before development begins, the scope is more stable — and expensive pivots happen before engineers are involved, not after."
+          },
+          {
+            "title": "Faster Time to a Fundable or Launchable Product",
+            "copy": "A clear, evidence-backed brief gets to a first build faster than an ambiguous one — because your team isn’t relitigating scope decisions every sprint."
+          },
+          {
+            "title": "Stronger Investor and Board Conversations",
+            "copy": "Validated assumptions and user evidence make your pitch more credible than a vision deck alone — and give investors specific, answerable diligence questions."
+          },
+          {
+            "title": "Internal Teams Move Faster With Less Debate",
+            "copy": "When the problem, the user, and the scope are clearly defined, your team spends less time in alignment meetings and more time building."
+          },
+          {
+            "title": "Higher Adoption Post-Launch",
+            "copy": "Products built on validated assumptions are more likely to find users who genuinely need them — because the product was designed around actual evidence, not hoped-for behavior."
+          },
+          {
+            "title": "A Reusable Research Foundation",
+            "copy": "The user research, competitive analysis, and validated assumptions from the engagement become inputs to every future product decision — not a one-time artifact."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "What Is Concept Validation, and Why Does It Matter Before Building?",
+        "answer": "Concept validation is the process of testing whether your product idea solves a real problem for real people before committing the time and cost of a full build. It matters because the most expensive mistakes in product development happen when teams build the wrong thing — not when they build the right thing slowly."
+      },
+      {
+        "question": "How Is This Different From Standard User Research or Discovery?",
+        "answer": "Standard discovery often happens inside an organization and confirms what teams already believe. Our validation process is designed to find the things you’re wrong about — including the ones you’re not asking about yet."
+      },
+      {
+        "question": "How Long Does a Concept Validation Engagement Take?",
+        "answer": "Typically 2–4 weeks for a focused engagement covering one core concept. Multi-concept validation or more complex market assessments take longer. We scope the engagement to match your timeline and the number of assumptions you need to test."
+      },
+      {
+        "question": "What Do We Get at the End of a Validation Engagement?",
+        "answer": "A validated (or invalidated) problem statement, a tested prototype or concept, a prioritized MVP scope, and a build-ready brief — along with the research artifacts and analysis behind each conclusion."
+      },
+      {
+        "question": "What if Our Concept Doesn’t Validate?",
+        "answer": "That’s a valuable outcome. An invalidated concept saves you from building something nobody wants. We’ll also help you understand what adjacent problems or variations might be worth exploring."
+      },
+      {
+        "question": "Can Goji Also Build the Product After Validation?",
+        "answer": "Yes. Most of our validation engagements flow into a build engagement. The brief and validated UX concepts we produce in validation become the foundation for the build — so there’s no repeated discovery."
+      },
+      {
+        "question": "What if We Already Have a Product but Want to Validate a New Feature or Direction?",
+        "answer": "We scope validation engagements for new features, product pivots, and new market expansions — not just greenfield concepts. The methodology adapts to your specific set of open questions."
+      },
+      {
+        "question": "When Should I Not Do a Validation Sprint?",
+        "answer": "If you have significant market evidence already (strong waitlist, letters of intent, paying users asking for the feature), a full validation sprint may be overkill. We’ll tell you honestly if we think you should move straight to build."
+      }
+    ]
+  },
+  "nonprofit-donor-growth": {
+    "title": "How to Grow a Nonprofit Donor Base with Digital Engagement.",
+    "pageTitle": "Grow Nonprofit Donor Base with Digital Products | Goji Labs",
+    "description": "Grow your donor base with transparent storytelling, seamless donation flows, and CRM integration—improving conversion and repeat giving.",
+    "intro": "Most nonprofits are leaving significant online giving on the table — not because donors don’t care, but because the digital experience doesn’t make it easy to give, stay connected, or understand the impact. We help nonprofits build the digital infrastructure that turns casual supporters into committed donors.",
+    "metrics": [
+      {
+        "value": "3–6 Weeks",
+        "label": "Audit to Engagement Roadmap"
+      },
+      {
+        "value": "500+",
+        "label": "Products Launched"
+      },
+      {
+        "value": "12+ Years",
+        "label": "Custom Software Experience"
+      }
+    ],
+    "sections": [
+      {
+        "id": "audience",
+        "label": "Who It’s For",
+        "title": "Built For Nonprofits Ready to Grow Their Online Giving — Not Just Their Email List",
+        "intro": "The organizations we work with have a compelling mission, a committed supporter base, and a digital presence that isn’t converting at the level their mission deserves.",
+        "items": [
+          {
+            "title": "Executive Directors and COOs",
+            "copy": "Nonprofit leaders accountable to boards and funders for revenue targets — who recognize that digital giving is their fastest-growing channel and need to invest in it strategically."
+          },
+          {
+            "title": "Development Directors and Fundraising Teams",
+            "copy": "Professionals responsible for individual giving, major gifts, and annual fund performance — who want a digital platform that makes their work more effective, not more manual."
+          },
+          {
+            "title": "Marketing and Digital Teams",
+            "copy": "Staff managing websites, email, and social — who understand the digital side but need more capable infrastructure to run campaigns that convert."
+          },
+          {
+            "title": "Organizations in a Growth or Capital Campaign Phase",
+            "copy": "Nonprofits launching a campaign, expanding programs, or trying to break into a new donor segment — who need their digital experience to credibly represent the scale of their ambition."
+          }
+        ]
+      },
+      {
+        "id": "challenges",
+        "label": "Why It’s Hard",
+        "title": "Donor Engagement Is a Product Problem — Not Just a Messaging Problem",
+        "intro": "Most nonprofits invest heavily in donor communications and lightly in the digital experience those communications lead to. When the destination doesn’t match the ask, giving rates suffer — regardless of how good the story is.",
+        "metrics": [
+          {
+            "value": "~63%",
+            "label": "of donors research a nonprofit online before giving for the first time"
+          },
+          {
+            "value": "2–3×",
+            "label": "higher repeat giving rate when donors have a meaningful post-gift digital experience"
+          },
+          {
+            "value": "<25%",
+            "label": "of nonprofit websites meet basic usability standards for mobile giving"
+          }
+        ],
+        "items": [
+          {
+            "title": "Giving Experiences That Create Friction Instead of Confidence",
+            "copy": "Donation forms that are slow, confusing, or don’t inspire trust at the point of giving — resulting in abandonment at the most critical moment in the donor journey."
+          },
+          {
+            "title": "No Meaningful Post-Gift Engagement",
+            "copy": "Donors give once and hear nothing until the next appeal. Without a compelling post-gift experience, first-time donors rarely become recurring ones."
+          },
+          {
+            "title": "Impact Is Described, Not Demonstrated",
+            "copy": "Nonprofits tell donors what they do but rarely show what’s changed because of their gift. Digital platforms that surface real impact data convert better and retain donors longer."
+          },
+          {
+            "title": "Technology That Doesn’t Connect",
+            "copy": "CRM, email platform, payment processor, and website operate in silos. Donor data is incomplete, segmentation is limited, and personalization is impossible."
+          }
+        ]
+      },
+      {
+        "id": "success",
+        "label": "What Success Looks Like",
+        "title": "Donors Give More Easily, Stay Longer, and Feel the Connection to Your Mission",
+        "intro": "A well-designed donor engagement platform doesn’t just improve giving rates — it deepens the relationship between your organization and the people who fund it.",
+        "items": [
+          {
+            "title": "A Mobile-Optimized Giving Experience That Converts",
+            "copy": "The donation flow is fast, clear, and designed to remove friction at the point of commitment — on any device."
+          },
+          {
+            "title": "Automated Post-Gift Impact Communication",
+            "copy": "Donors receive meaningful follow-up that shows what their gift accomplished — not just a receipt, but a story."
+          },
+          {
+            "title": "A Donor Portal That Builds Relationship Over Time",
+            "copy": "Donors have a place to see their giving history, manage recurring donations, and stay connected to your work between campaigns."
+          },
+          {
+            "title": "Integrated Technology Stack",
+            "copy": "Your CRM, email, payment, and analytics systems share data — enabling segmentation, personalization, and attribution that disconnected tools can’t support."
+          },
+          {
+            "title": "Better Recurring Giving Enrollment",
+            "copy": "The recurring gift flow is designed to convert one-time donors into monthly supporters — with the UX friction removed and the lifetime value pitch made clearly."
+          },
+          {
+            "title": "Impact Dashboards for Boards and Funders",
+            "copy": "Real-time giving data and program metrics are available in a format that supports board reporting and funder conversations."
+          }
+        ]
+      },
+      {
+        "id": "uc-approach",
+        "label": "Our Approach",
+        "title": "How Goji Labs Approaches Nonprofit Donor Engagement Platforms",
+        "intro": "We start with your donor journey and work backward to the technology — because platform decisions should follow relationship strategy, not the other way around.",
+        "items": [
+          {
+            "title": "Donor Journey Audit",
+            "copy": "We map the full donor experience — from first awareness through giving through ongoing engagement — identifying where friction exists and where opportunities are being missed."
+          },
+          {
+            "title": "Engagement Strategy & Technology Assessment",
+            "copy": "We define what a stronger donor relationship looks like and assess what technology changes are needed to support it — including CRM, payment, and communication platform fit."
+          },
+          {
+            "title": "Platform Design & Content Strategy",
+            "copy": "We design the digital giving experience, donor portal, and impact communication system with your specific donor base and campaign strategy in mind."
+          },
+          {
+            "title": "Build & Integration",
+            "copy": "We develop the platform and connect your technology stack — ensuring that donor data flows accurately between your website, CRM, email, and payment systems."
+          },
+          {
+            "title": "Launch, Campaign Support & Measurement",
+            "copy": "We support campaign launch, establish giving analytics, and help your team measure what’s working and what to optimize next."
+          }
+        ]
+      },
+      {
+        "id": "outcomes",
+        "label": "Business Outcomes",
+        "title": "What Changes After a Donor Engagement Platform Engagement",
+        "intro": "The impact shows up in online giving revenue, donor retention rates, the efficiency of your fundraising team, and the strength of the story you can tell to funders and boards.",
+        "items": [
+          {
+            "title": "Higher Online Giving Revenue",
+            "copy": "More donors complete the giving flow, give at higher amounts, and give again — because the experience is worth returning to."
+          },
+          {
+            "title": "Improved Donor Retention and Recurring Giving Rate",
+            "copy": "First-time donors become second-time donors at a higher rate, and more are enrolled in recurring giving programs."
+          },
+          {
+            "title": "Less Manual Work for Your Development Team",
+            "copy": "Automated segmentation, impact communications, and reporting reduce the time your team spends on administrative tasks."
+          },
+          {
+            "title": "A More Compelling Funder Narrative",
+            "copy": "You have data on online giving performance, donor engagement, and program impact that makes your case to major funders more credible."
+          },
+          {
+            "title": "Stronger Connection Between Donors and Mission",
+            "copy": "Donors who understand the impact of their giving are more emotionally connected to your organization — and more likely to stay, upgrade, and advocate."
+          },
+          {
+            "title": "A Digital Foundation for Future Campaigns",
+            "copy": "The platform you build can support major campaigns, matching gift programs, and new donor segments — without a rebuild every time."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "What Platforms Does Goji Typically Work With for Nonprofit Giving?",
+        "answer": "We have experience integrating with Salesforce Nonprofit, Bloomerang, Raiser’s Edge, Stripe, Chariot (DAF giving), and a range of email and CRM platforms. We assess fit for your organization specifically before recommending a technology direction."
+      },
+      {
+        "question": "Should We Build Custom or Use an Off-the-Shelf Donation Platform?",
+        "answer": "It depends on your giving volume, donor relationships, and program complexity. We help you make this decision honestly — and when custom is the right answer, we scope it for long-term maintainability, not just the immediate campaign."
+      },
+      {
+        "question": "How Do You Design for Older Donors Who May Not Be Digitally Native?",
+        "answer": "We research your specific donor population and design for their actual digital behavior — not for a hypothetical tech-savvy user. That typically means simpler flows, larger text, clear trust signals, and robust phone support."
+      },
+      {
+        "question": "How Long Does It Take to Build or Improve a Donor Engagement Platform?",
+        "answer": "An audit and strategy engagement typically takes 3–6 weeks. Platform development timelines vary based on scope — we can target a specific campaign deadline or take a longer view. We’ll scope both options."
+      },
+      {
+        "question": "How Do You Measure Success for a Donor Engagement Platform?",
+        "answer": "We track online giving revenue, first-time to second-time donor conversion rate, recurring giving enrollment, and post-gift engagement rates — and help you connect those metrics to your broader development strategy."
+      },
+      {
+        "question": "Can You Help Us Make the Case Internally for Investing in Digital Fundraising?",
+        "answer": "Yes. Part of our discovery process is building the business case — modeling the potential return on a better digital giving experience based on your current donor base, average gift, and retention rates."
+      },
+      {
+        "question": "Do You Have Experience With Matching Gift Campaigns and DAF Integration?",
+        "answer": "Yes. We’ve designed giving experiences that support employer matching, donor-advised fund giving via Chariot, and campaign-specific matching gift mechanics."
+      }
+    ]
+  },
+  "fintech-digital-transformation": {
+    "title": "How to Drive Growth With FinTech Digital Transformation.",
+    "pageTitle": "Learn How to Drive FinTech Growth | Goji Labs",
+    "description": "Accelerate FinTech growth with compliant UX, modern architecture, and secure integrations—improving trust, conversion, and release velocity.",
+    "intro": "Financial services companies face a harder version of every digital product challenge — with higher compliance stakes, more complex integrations, and users whose trust is harder to earn and easier to lose. We help FinTech teams build products that are secure, compliant, and genuinely good to use.",
+    "metrics": [
+      {
+        "value": "4–8 Weeks",
+        "label": "Discovery to Design Direction"
+      },
+      {
+        "value": "500+",
+        "label": "Products Launched"
+      },
+      {
+        "value": "12+ Years",
+        "label": "Custom Software Experience"
+      }
+    ],
+    "sections": [
+      {
+        "id": "audience",
+        "label": "Who It’s For",
+        "title": "Built For Financial Services Organizations Ready to Compete on Digital Experience",
+        "intro": "The companies we work with understand that their product IS their competitive moat — and that a better digital experience directly drives acquisition, retention, and trust.",
+        "items": [
+          {
+            "title": "FinTech Founders and Product Teams",
+            "copy": "Companies building investment platforms, lending products, payment solutions, or financial management tools that need to balance compliance requirements with a product experience that actually converts."
+          },
+          {
+            "title": "Digital-First Financial Institutions",
+            "copy": "Banks, credit unions, and insurance companies investing in digital-first channels and needing a design and development partner with financial services domain knowledge."
+          },
+          {
+            "title": "PE-Backed Financial Services Companies",
+            "copy": "Operating teams under mandate to modernize a financial services product — improving the digital experience while maintaining regulatory compliance."
+          },
+          {
+            "title": "Wealth and Investment Platform Teams",
+            "copy": "Companies building platforms for investors, advisors, or wealth managers who need to present complex financial data clearly and build the trust required for users to commit real capital."
+          }
+        ]
+      },
+      {
+        "id": "challenges",
+        "label": "Why It’s Hard",
+        "title": "FinTech Products Are Some of the Hardest to Build Well",
+        "intro": "Financial services digital products have to earn trust that other categories get for free. Users are skeptical, compliance requirements are real, and the consequences of a poor experience — or a security incident — go well beyond a bad review.",
+        "metrics": [
+          {
+            "value": "88%",
+            "label": "of financial services customers say digital experience quality directly affects their loyalty"
+          },
+          {
+            "value": "3–5×",
+            "label": "higher compliance-related rework cost when regulatory requirements are addressed after design"
+          },
+          {
+            "value": "<30%",
+            "label": "of FinTech products achieve meaningful engagement without significant UX investment post-launch"
+          }
+        ],
+        "items": [
+          {
+            "title": "Compliance Treated as a Post-Design Constraint",
+            "copy": "Teams build the product they want, then try to make it compliant. The resulting retrofits are expensive, create UX compromises, and slow time to market."
+          },
+          {
+            "title": "Trust Signals Are Missing or Unconvincing",
+            "copy": "Financial users need to see competence, security, and legitimacy in the product interface itself. Products that look unpolished or unclear don’t get the benefit of the doubt."
+          },
+          {
+            "title": "Complex Financial Data Presented Without Clarity",
+            "copy": "Investment portfolios, loan terms, transaction histories, and account structures are complex. Products that don’t simplify this complexity lose users before they convert."
+          },
+          {
+            "title": "Third-Party Integrations That Are Harder Than Expected",
+            "copy": "Plaid, Stripe, banking APIs, and compliance data providers each add integration complexity that teams routinely underestimate when scoping financial products."
+          }
+        ]
+      },
+      {
+        "id": "success",
+        "label": "What Success Looks Like",
+        "title": "A Financial Product That Earns Trust at First Use and Keeps It",
+        "intro": "A well-built FinTech product isn’t just compliant and functional — it’s one that users trust enough to commit their money to, return to consistently, and recommend to others.",
+        "items": [
+          {
+            "title": "Compliance Architecture Built In From Day One",
+            "copy": "Regulatory requirements are addressed in the design and architecture — not retrofitted after the fact. Audit trails, data handling, and access controls are built correctly the first time."
+          },
+          {
+            "title": "A Trust-Building User Experience",
+            "copy": "The product communicates security, competence, and transparency through every design decision — so users feel confident taking financial action."
+          },
+          {
+            "title": "Complex Information Made Navigable",
+            "copy": "Financial data is presented with the right level of detail, at the right moment, for the right user — so complexity doesn’t become a barrier to engagement."
+          },
+          {
+            "title": "Reliable Third-Party Integrations",
+            "copy": "Banking, payment, identity, and compliance integrations are scoped honestly, built robustly, and monitored appropriately."
+          },
+          {
+            "title": "Measurable Activation and Conversion Improvement",
+            "copy": "Users who reach the product complete onboarding, link accounts, and take their first meaningful financial action at a higher rate."
+          },
+          {
+            "title": "A Product Ready for Regulatory Scrutiny",
+            "copy": "Documentation, audit logs, and compliance posture are in place before a regulator or enterprise client asks for them."
+          }
+        ]
+      },
+      {
+        "id": "uc-approach",
+        "label": "Our Approach",
+        "title": "How Goji Labs Approaches FinTech Digital Transformation",
+        "intro": "We treat compliance as a design input, not a constraint — and we bring financial services domain knowledge that lets us move faster without creating risk.",
+        "items": [
+          {
+            "title": "Product & Compliance Audit",
+            "copy": "We assess the current product against usability, competitive, and regulatory benchmarks — identifying where UX is limiting growth and where compliance gaps create risk."
+          },
+          {
+            "title": "Regulatory & Integration Mapping",
+            "copy": "We map the compliance requirements and third-party integration dependencies that will shape design and architecture decisions — before any design work begins."
+          },
+          {
+            "title": "UX Strategy & Trust Design",
+            "copy": "We define the product experience with financial users in mind — designing for trust, clarity, and conversion with compliance requirements built in."
+          },
+          {
+            "title": "Secure Build & Integration",
+            "copy": "We develop the product with appropriate security practices, data handling, and third-party integrations — with compliance review at each stage."
+          },
+          {
+            "title": "Testing, Launch & Compliance Documentation",
+            "copy": "We support launch, conduct security and compliance testing, and produce the documentation your team needs for regulatory and enterprise client requirements."
+          }
+        ]
+      },
+      {
+        "id": "outcomes",
+        "label": "Business Outcomes",
+        "title": "What Changes After a FinTech Digital Transformation Engagement",
+        "intro": "The impact shows up in better acquisition economics, stronger retention, faster compliance approvals, and a product that can grow into new markets without a rebuild.",
+        "items": [
+          {
+            "title": "Higher Onboarding Completion and Activation",
+            "copy": "More users complete the compliance-heavy onboarding flow — because it’s been designed to be fast, clear, and confidence-building."
+          },
+          {
+            "title": "Stronger User Trust and Engagement",
+            "copy": "Users return more often, take more financial actions, and are more likely to expand their relationship with the product over time."
+          },
+          {
+            "title": "Faster Regulatory and Enterprise Approvals",
+            "copy": "Compliance documentation and audit infrastructure are in place — making regulatory reviews and enterprise security questionnaires faster."
+          },
+          {
+            "title": "Reduced Compliance Risk and Remediation Cost",
+            "copy": "Problems are caught in design, not in production. Compliance retrofits are expensive — building correctly the first time is not."
+          },
+          {
+            "title": "A Product That Can Grow Into New Markets",
+            "copy": "Regulatory and architecture decisions made with expansion in mind let you enter new geographies or product categories without starting over."
+          },
+          {
+            "title": "Improved Unit Economics",
+            "copy": "Better onboarding, activation, and retention improve the LTV:CAC ratio — making every acquisition dollar work harder."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "What Financial Regulations Do You Have Experience With?",
+        "answer": "We have experience building products that address KYC/AML requirements, SEC/FINRA guidelines, SOC 2 compliance, PCI-DSS for payment processing, and state-level money transmission requirements. We always recommend working with legal counsel for specific regulatory advice."
+      },
+      {
+        "question": "How Do You Handle KYC and Identity Verification Flows?",
+        "answer": "We design KYC flows to be as frictionless as possible while meeting compliance requirements — integrating with providers like Persona, Jumio, or Plaid Identity and designing the UX to maximize completion rates."
+      },
+      {
+        "question": "Can You Work With Banking APIs and Plaid Integrations?",
+        "answer": "Yes. We have experience with Plaid, Stripe, and direct banking API integrations. We scope integration complexity honestly and account for edge cases that simpler implementations miss."
+      },
+      {
+        "question": "How Do You Make Complex Financial Data Legible for Non-Expert Users?",
+        "answer": "We research your specific user population — their financial sophistication, goals, and anxieties — and design data presentation that gives users the information they need to act confidently without overwhelming them."
+      }
+    ]
+  },
+  "healthcare-platform-revamp": {
+    "title": "Modernizing Healthcare Platforms to Improve Patient Engagement.",
+    "pageTitle": "Modernizing Healthcare Platforms to Improve Patient Engagement",
+    "description": "Modernize healthcare platforms with patient-centered UX, secure integrations, and scalable architecture to boost engagement and reduce operational friction.",
+    "intro": "Healthcare organizations are under pressure to deliver more digital touchpoints with fewer resources. We help health systems, digital health companies, and care platforms modernize their technology, improve the patient experience, and meet compliance requirements without disrupting operations.",
+    "metrics": [
+      {
+        "value": "4–8 Weeks",
+        "label": "Discovery to Design Direction"
+      },
+      {
+        "value": "500+",
+        "label": "Products Launched"
+      },
+      {
+        "value": "12+ Years",
+        "label": "Custom Software Experience"
+      }
+    ],
+    "sections": [
+      {
+        "id": "audience",
+        "label": "Who It’s For",
+        "title": "Built for Healthcare Organizations Whose Digital Experience Is Lagging Behind Patient Expectations",
+        "intro": "The organizations we work with serve real patients with real clinical and administrative needs. The bar for reliability, clarity, and compliance is higher than in any other industry — and the cost of getting it wrong is significant.",
+        "items": [
+          {
+            "title": "Healthcare IT and Digital Health Leaders",
+            "copy": "VPs of Technology, Chief Digital Officers, and Digital Health Directors at health systems, clinics, and payers who are accountable for patient-facing digital experiences and need a partner with both technical depth and healthcare domain knowledge."
+          },
+          {
+            "title": "Digital Health Founders and Product Teams",
+            "copy": "Companies building patient engagement platforms, care coordination tools, telehealth products, or health data applications that need a team experienced in healthcare UX and compliance."
+          },
+          {
+            "title": "Patient Experience and Clinical Operations Teams",
+            "copy": "Clinical and operational leaders who see digital engagement as a lever for improving outcomes, reducing no-shows, and lowering the cost of care delivery."
+          },
+          {
+            "title": "Health Systems Modernizing Legacy Platforms",
+            "copy": "Organizations running outdated patient portals, scheduling systems, or clinical tools that are generating patient complaints, high support volume, and staff frustration."
+          }
+        ]
+      },
+      {
+        "id": "challenges",
+        "label": "Why It’s Hard",
+        "title": "Healthcare Technology Is Hard to Build Well — and Costly to Build Wrong",
+        "intro": "Healthcare digital products operate at the intersection of clinical workflow, patient trust, regulatory compliance, and enterprise IT complexity. Each layer adds constraint. Missing any one of them creates real risk.",
+        "metrics": [
+          {
+            "value": "72%",
+            "label": "of patients say a poor digital experience negatively affects their perception of their provider"
+          },
+          {
+            "value": "40–60%",
+            "label": "of healthcare IT projects exceed budget or timeline due to compliance and integration complexity"
+          },
+          {
+            "value": "<35%",
+            "label": "of patients actively use the patient portal their provider has invested in"
+          }
+        ],
+        "items": [
+          {
+            "title": "EHR Integration Complexity",
+            "copy": "Most healthcare digital products need to connect with Epic, Cerner, Athena, or other EHR systems. These integrations are technically complex, documentation is limited, and timelines are routinely underestimated."
+          },
+          {
+            "title": "HIPAA Compliance as an Afterthought",
+            "copy": "Teams that don’t build compliance into architecture from the beginning face expensive retrofits — or worse, a breach that damages patient trust and creates regulatory liability."
+          },
+          {
+            "title": "Patient Experiences Designed for Clinical Staff, Not Patients",
+            "copy": "Many healthcare portals and apps are built to satisfy clinical workflow requirements, not patient usability needs. The result is low adoption and high drop-off."
+          },
+          {
+            "title": "Change Management and Clinician Buy-In",
+            "copy": "Even a well-built tool fails if clinical staff don’t adopt it. Healthcare technology initiatives routinely underestimate the importance of designing for staff workflow alongside patient experience."
+          }
+        ]
+      },
+      {
+        "id": "success",
+        "label": "What Success Looks Like",
+        "title": "Patients Engage With Your Platform — and the Clinical and Operational Benefits Follow",
+        "intro": "A well-built healthcare digital experience doesn’t just look good — it increases patient activation, reduces administrative burden, and delivers measurable outcomes improvements.",
+        "items": [
+          {
+            "title": "A Patient Portal or App Patients Actually Use",
+            "copy": "Adoption rates improve because the experience is designed for patients — not for IT requirements or regulatory checkboxes."
+          },
+          {
+            "title": "HIPAA-Compliant Architecture From Day One",
+            "copy": "The system is built with appropriate data handling, access controls, audit logging, and security practices — not retrofitted under pressure."
+          },
+          {
+            "title": "Seamless EHR Integration",
+            "copy": "Patient data flows accurately and reliably between your digital product and your clinical systems — reducing manual reconciliation and clinical risk."
+          },
+          {
+            "title": "Measurable Reduction in No-Shows and Support Volume",
+            "copy": "Automated reminders, self-scheduling, and clearer patient communications reduce administrative overhead and improve appointment adherence."
+          },
+          {
+            "title": "Improved Patient Satisfaction Scores",
+            "copy": "A better digital experience correlates directly with higher HCAHPS and patient satisfaction outcomes — affecting reimbursement and reputation."
+          },
+          {
+            "title": "A Platform Ready for Future Clinical Programs",
+            "copy": "The architecture supports new care programs, additional integrations, and population health initiatives without requiring a rebuild."
+          }
+        ]
+      },
+      {
+        "id": "uc-approach",
+        "label": "Our Approach",
+        "title": "How Goji Labs Approaches Healthcare Platform Modernization",
+        "intro": "We bring both technical depth and healthcare domain experience — so compliance, integration, and clinical workflow are built in from the beginning, not bolted on at the end.",
+        "items": [
+          {
+            "title": "Platform Audit & Stakeholder Alignment",
+            "copy": "We assess the current state of your platform — technically, clinically, and from a patient experience perspective — and align with your clinical, IT, and operations leadership on priorities."
+          },
+          {
+            "title": "Compliance & Integration Architecture Planning",
+            "copy": "We map HIPAA requirements and EHR integration needs before design begins — ensuring that compliance and connectivity are foundational, not afterthoughts."
+          },
+          {
+            "title": "Patient & Staff UX Research",
+            "copy": "We research both patient users and clinical staff — because a healthcare digital product has to serve both populations well to achieve adoption."
+          },
+          {
+            "title": "Design & HIPAA-Ready Build",
+            "copy": "We design and develop the platform with compliance, accessibility, and clinical workflow requirements addressed in every component."
+          },
+          {
+            "title": "Rollout, Training & Adoption Support",
+            "copy": "We support phased rollout, staff training, and patient communication strategy — because launch is just the beginning of adoption."
+          }
+        ]
+      },
+      {
+        "id": "outcomes",
+        "label": "Business Outcomes",
+        "title": "What Changes After A Healthcare Platform Modernization Engagement",
+        "intro": "The outcomes show up in patient activation rates, clinical efficiency, and the organization’s ability to scale digital health programs without proportional staff growth.",
+        "items": [
+          {
+            "title": "Higher Patient Portal Activation and Return Rates",
+            "copy": "More patients log in, complete tasks, and return — because the experience is worth coming back to."
+          },
+          {
+            "title": "Reduced Administrative and Support Overhead",
+            "copy": "Self-service scheduling, messaging, and record access reduce the volume of phone calls, manual paperwork, and staff-assisted tasks."
+          },
+          {
+            "title": "Improved Care Coordination and Follow-Through",
+            "copy": "Digital reminders, care plan access, and communication tools improve patient adherence to follow-up care."
+          },
+          {
+            "title": "Stronger Compliance Posture",
+            "copy": "A HIPAA-compliant architecture reduces breach risk and simplifies audit and reporting requirements."
+          },
+          {
+            "title": "Better Patient Satisfaction Outcomes",
+            "copy": "A more accessible, clearer digital experience correlates with improved satisfaction scores across care settings."
+          },
+          {
+            "title": "A Foundation for Digital Health Program Expansion",
+            "copy": "The platform can accommodate telehealth, remote monitoring, population health, or new service lines without starting over."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "Do You Have Experience With HIPAA Compliance?",
+        "answer": "Yes. We build healthcare products with HIPAA-compliant architecture from the ground up — including appropriate data encryption, access controls, audit logging, and BAA documentation. We don’t retrofit compliance."
+      },
+      {
+        "question": "Can You Integrate With Epic, Cerner, or Athena?",
+        "answer": "Yes. We have experience with major EHR integrations using HL7 FHIR APIs and other integration patterns. We scope integration complexity honestly at the start of every healthcare engagement."
+      },
+      {
+        "question": "How Do You Balance Patient Usability With Clinical Workflow Requirements?",
+        "answer": "We research both populations separately — patients and clinical staff — and design for the intersection of their needs. The goal is a product that improves outcomes for both, not a compromise that serves neither well."
+      },
+      {
+        "question": "What’s the Typical Timeline for a Patient Portal Modernization?",
+        "answer": "Discovery and design typically take 4–8 weeks. Development timelines vary significantly based on integration complexity and scope. We scope this precisely after the initial assessment."
+      },
+      {
+        "question": "How Do You Approach Patient Accessibility?",
+        "answer": "We design to WCAG 2.1 AA standards and account for the specific accessibility needs of healthcare populations — including older adults, those with chronic conditions, and non-English speakers."
+      },
+      {
+        "question": "Can You Work With Our Existing EHR Vendor?",
+        "answer": "Yes. We have experience coordinating with EHR vendor professional services teams, navigating their developer programs, and building to their API specifications."
+      },
+      {
+        "question": "How Do You Handle Change Management for Clinical Staff Adoption?",
+        "answer": "We design clinical workflows with staff input from the beginning and create rollout plans that include training materials and phased adoption milestones. Adoption is treated as a design problem, not an afterthought."
+      }
+    ]
+  },
+  "scaling-impact": {
+    "title": "How to Scale Impact Through Strategic Digital Product Design.",
+    "pageTitle": "Scale Nonprofit Impact With Strategic Product Design | Goji Labs",
+    "description": "Reach more users, deepen engagement, and scale your mission through purpose-built digital products.",
+    "intro": "Mission-driven organizations can’t afford to build the wrong thing. We help nonprofits, social enterprises, and purpose-led companies build digital products that extend their reach, deepen engagement, and make their mission more sustainable.",
+    "metrics": [
+      {
+        "value": "2–4 Weeks",
+        "label": "Discovery & Strategy"
+      },
+      {
+        "value": "500+",
+        "label": "Products Launched"
+      },
+      {
+        "value": "12+ Years",
+        "label": "Custom Software Experience"
+      }
+    ],
+    "sections": [
+      {
+        "id": "audience",
+        "label": "Who It’s For",
+        "title": "Built for Organizations Whose Mission Has Outgrown Their Digital Presence",
+        "intro": "The organizations we work with have proven programs, committed communities, and a clear sense of purpose. What they need is a digital product that can extend that impact at scale.",
+        "items": [
+          {
+            "title": "Nonprofit Executive Directors and COOs",
+            "copy": "Leaders of growing nonprofits who need technology to serve more people without proportionally growing headcount — and who are accountable to boards, funders, and beneficiaries."
+          },
+          {
+            "title": "Social Enterprise Founders",
+            "copy": "Founders building purpose-driven companies where the product IS the mission delivery mechanism — and where user trust and community engagement are as important as revenue."
+          },
+          {
+            "title": "Development and Programs Teams",
+            "copy": "Nonprofit staff responsible for donor engagement, program delivery, or beneficiary services who need better digital tools to do their work effectively."
+          },
+          {
+            "title": "Organizations Preparing for a Digital Transformation Initiative",
+            "copy": "Leaders who know their current technology is limiting their reach and are ready to invest seriously in a platform that can grow with them."
+          }
+        ]
+      },
+      {
+        "id": "challenges",
+        "label": "Why It’s Hard",
+        "title": "Building for Impact Is Different — and the Stakes Are Higher",
+        "intro": "Mission-driven organizations face unique constraints: tight budgets, diverse audiences with varying digital literacy, complex stakeholder ecosystems, and an obligation to serve communities, not just acquire users.",
+        "metrics": [
+          {
+            "value": "60%+",
+            "label": "of nonprofits report that outdated technology limits their ability to scale programs"
+          },
+          {
+            "value": "3–4×",
+            "label": "more complex to build for diverse, often underserved populations than commercial audiences"
+          },
+          {
+            "value": "<40%",
+            "label": "of digital transformation initiatives at nonprofits are considered fully successful"
+          }
+        ],
+        "items": [
+          {
+            "title": "Technology Built for Convenience, Not Mission Fit",
+            "copy": "Off-the-shelf tools are designed for generic commercial use cases. Mission-specific workflows, populations, and data needs often require custom solutions to work well."
+          },
+          {
+            "title": "Donor and Beneficiary Experiences That Diverge",
+            "copy": "Serving two very different audiences — donors and beneficiaries — with one platform requires careful UX architecture. Most organizations handle one well and neglect the other."
+          },
+          {
+            "title": "Budget Constraints That Lead to Underbuilt Products",
+            "copy": "Limited budgets lead to compromises in scope that produce a product nobody finds valuable — and that eventually requires a complete rebuild."
+          },
+          {
+            "title": "Impact Measurement That’s Manual and Incomplete",
+            "copy": "Organizations can’t demonstrate ROI to funders or boards because the digital platform isn’t capturing the data needed to tell the impact story."
+          }
+        ]
+      },
+      {
+        "id": "success",
+        "label": "What Success Looks Like",
+        "title": "Your Digital Platform Extends Your Reach and Makes Your Mission More Sustainable",
+        "intro": "A well-built impact platform doesn’t just serve your current community — it makes your programs more scalable, your funding story more compelling, and your staff more effective.",
+        "items": [
+          {
+            "title": "A Product That Serves Your Specific Audience",
+            "copy": "The platform is designed for the real humans in your community — including those with lower digital literacy, limited connectivity, or accessibility needs."
+          },
+          {
+            "title": "Donor and Funder Engagement That Converts",
+            "copy": "The digital experience makes giving easy, makes impact visible, and gives donors a reason to give again."
+          },
+          {
+            "title": "Automated Program Delivery at Scale",
+            "copy": "Workflows that currently require manual staff effort are automated — allowing your team to serve more people without proportionally growing costs."
+          },
+          {
+            "title": "Impact Data You Can Measure and Report",
+            "copy": "The platform captures the data that proves program effectiveness — making funder reporting faster and board conversations more substantive."
+          },
+          {
+            "title": "A Community Platform That Builds Itself",
+            "copy": "Your beneficiaries and supporters become contributors to the community — reducing the ongoing cost of engagement and driving organic growth."
+          },
+          {
+            "title": "A Technology Foundation That Grows With Your Mission",
+            "copy": "You’re not rebuilding in three years. The architecture is extensible and the UX system can accommodate new programs, geographies, and audiences."
+          }
+        ]
+      },
+      {
+        "id": "uc-approach",
+        "label": "Our Approach",
+        "title": "How Goji Labs Approaches Impact-Driven Digital Product Development",
+        "intro": "We start with your mission and work backward to the technology — not the other way around. Every product decision is evaluated against the impact you’re trying to create.",
+        "items": [
+          {
+            "title": "Mission & Stakeholder Alignment",
+            "copy": "We work with your leadership, programs team, and community representatives to define what the platform needs to accomplish and for whom — before any design or architecture decisions are made."
+          },
+          {
+            "title": "Audience Research & Accessibility Planning",
+            "copy": "We research your specific populations — their technology access, digital literacy, and specific needs — to ensure the product actually works for the people it’s meant to serve."
+          },
+          {
+            "title": "Platform Strategy & Scope Definition",
+            "copy": "We define what gets built, in what order, and how it will be measured — with a roadmap that fits your budget and timeline realities."
+          },
+          {
+            "title": "Design, Build & Community Testing",
+            "copy": "We design and develop the platform iteratively, testing with real community members throughout — not just with internal stakeholders."
+          },
+          {
+            "title": "Launch, Adoption & Impact Measurement",
+            "copy": "We support launch, help your team drive adoption, and establish the measurement framework to track and report on program impact."
+          }
+        ]
+      },
+      {
+        "id": "outcomes",
+        "label": "Business Outcomes",
+        "title": "What Changes After a Strategic Impact Platform Engagement",
+        "intro": "The outcomes go beyond the product itself — they show up in the communities you serve, the funders who support you, and the staff who deliver your programs.",
+        "items": [
+          {
+            "title": "More People Served With the Same Resources",
+            "copy": "Digital automation and self-service capabilities let your programs reach more beneficiaries without proportional staff growth."
+          },
+          {
+            "title": "Stronger Donor Retention and Online Revenue",
+            "copy": "A compelling digital experience for donors increases giving, improves repeat donation rates, and expands your online fundraising contribution."
+          },
+          {
+            "title": "Faster, More Credible Funder Reporting",
+            "copy": "Impact data is captured automatically and reported clearly — making your grant reporting faster and your conversations with funders more substantive."
+          },
+          {
+            "title": "Better Staff Efficiency and Reduced Burnout",
+            "copy": "Manual, repetitive tasks are automated. Staff focus on high-value work — program delivery, community relationships, strategy."
+          },
+          {
+            "title": "A Community That Advocates for Your Mission",
+            "copy": "Engaged community members become ambassadors — sharing your work, recruiting volunteers, and expanding your network organically."
+          },
+          {
+            "title": "A Platform You Can Build On for Years",
+            "copy": "Built with sustainability in mind — extensible, maintainable, and designed to grow as your mission evolves."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "Does Goji Work With Nonprofits Specifically?",
+        "answer": "Yes — we have deep experience with nonprofits across education, healthcare, community services, and advocacy. We understand the funding constraints, governance structures, and audience diversity that make nonprofit technology work different."
+      },
+      {
+        "question": "Can We Afford Custom Software as a Nonprofit?",
+        "answer": "It depends on your scale and goals. We help organizations assess whether custom is the right investment versus a well-configured off-the-shelf solution. When custom is the right answer, we scope it for sustainability."
+      },
+      {
+        "question": "How Do You Design for Diverse or Underserved Populations?",
+        "answer": "We conduct direct research with the communities you serve — not just with staff or leadership. We account for digital literacy, language, connectivity, and accessibility in our design decisions."
+      },
+      {
+        "question": "How Do We Measure Impact From a Digital Platform?",
+        "answer": "We help you define what impact looks like in your context, then build the data capture and reporting infrastructure to measure it. This typically includes program participation, outcomes tracking, donor behavior, and staff efficiency metrics."
+      },
+      {
+        "question": "What’s the Right Time to Invest in a Custom Platform?",
+        "answer": "When off-the-shelf tools are creating significant friction in your programs, when you’re managing critical community data in spreadsheets, or when your digital experience is limiting your ability to grow your donor base or beneficiary community."
+      },
+      {
+        "question": "Can You Help Us Migrate From an Existing Platform?",
+        "answer": "Yes. We handle data migration, legacy system integrations, and the transition plan for communities who are moving from one platform to another."
+      },
+      {
+        "question": "How Do You Handle Accessibility Requirements?",
+        "answer": "We build to WCAG 2.1 AA standards at minimum and go beyond that when your audience requires it. Accessibility is not an afterthought — it’s part of our design process from the beginning."
+      }
+    ]
+  },
+  "reduce-churn-customer-reactivation": {
+    "title": "How to Reduce Churn and Drive Customer Reactivation in Your Mobile App.",
+    "pageTitle": "How to Reduce Mobile App Churn | Goji Labs",
+    "description": "Reduce churn and bring users back with lifecycle optimization, re-engagement flows, and value-driven UX.",
+    "intro": "Acquiring users is expensive. Losing them quietly is even more so. We help mobile product teams diagnose why users disengage, redesign the moments that matter, and build reactivation paths that bring them back.",
+    "metrics": [
+      {
+        "value": "3–5 Weeks",
+        "label": "Audit to Retention Roadmap"
+      },
+      {
+        "value": "500+",
+        "label": "Products Launched"
+      },
+      {
+        "value": "12+ Years",
+        "label": "Custom Software Experience"
+      }
+    ],
+    "sections": [
+      {
+        "id": "audience",
+        "label": "Who It’s For",
+        "title": "Built For Mobile Product Teams Where Acquisition Is Outpacing Retention",
+        "intro": "The teams we work with aren’t short on downloads or installs. They’re short on users who stay — and they want to understand why before doubling down on acquisition spend.",
+        "items": [
+          {
+            "title": "Consumer App Teams With High Early Churn",
+            "copy": "Products with strong app store performance but significant drop-off in the first 7–30 days. The activation experience isn’t delivering on the promise that drove the install."
+          },
+          {
+            "title": "Subscription App Companies",
+            "copy": "Teams where trial-to-paid conversion is lower than expected, or where paid users are canceling at a rate that’s eroding MRR despite steady new subscriber growth."
+          },
+          {
+            "title": "Marketplace and Community Apps",
+            "copy": "Products where value depends on ongoing participation. When activity falls, the product becomes a ghost town — and re-engaging dormant users is as important as acquiring new ones."
+          },
+          {
+            "title": "Growth Teams and Product Leads With Churn KPIs",
+            "copy": "Leaders accountable for DAU, MAU, retention D1/D7/D30, or subscription renewal rates — who need a strategic partner to diagnose and act on behavioral data."
+          }
+        ]
+      },
+      {
+        "id": "challenges",
+        "label": "Why It’s Hard",
+        "title": "Churn Is a Symptom. The Cause Is Almost Always in the Experience.",
+        "intro": "Most teams treat churn as a notification problem — adding more push campaigns when the real issue is earlier in the lifecycle. Re-engagement can’t fix an activation problem, and no push cadence can substitute for a product that delivers clear, habitual value.",
+        "metrics": [
+          {
+            "value": "~80%",
+            "label": "of app users churn within the first 90 days of install"
+          },
+          {
+            "value": "5–7×",
+            "label": "more expensive to acquire a new user than to retain an existing one"
+          },
+          {
+            "value": "<25%",
+            "label": "of churn is addressed effectively by notification or email campaigns alone"
+          }
+        ],
+        "items": [
+          {
+            "title": "Fixing Churn With Notifications Instead of the Product",
+            "copy": "Push campaigns and re-engagement emails are symptoms-level interventions. They can extend a session or recapture a lapsed user, but they can’t fix an experience that isn’t delivering value."
+          },
+          {
+            "title": "No Clear Understanding of the Activation Moment",
+            "copy": "Teams that don’t know when a user has truly ‘activated’ can’t identify where they’re falling short of that moment — or design toward it reliably."
+          },
+          {
+            "title": "Treating All Churned Users the Same",
+            "copy": "Not all churn has the same cause. Users who disengage at day 3 have a different problem than users who cancel at month 4. Blending them into a single retention strategy produces mediocre results for both."
+          },
+          {
+            "title": "Reactivation Without Addressing What Drove the Departure",
+            "copy": "Campaigns that bring users back to the same broken experience just accelerate the second departure — and erode the brand credibility that makes re-engagement possible in the first place."
+          }
+        ]
+      },
+      {
+        "id": "success",
+        "label": "What Success Looks Like",
+        "title": "You Know Why Users Leave — And You’ve Given Them a Reason to Stay",
+        "intro": "Retention work done well changes the product, not just the messaging. You come out with a clearer understanding of user behavior and a more compelling experience for the users you want to keep.",
+        "items": [
+          {
+            "title": "A Behavioral Map of Your Churn Lifecycle",
+            "copy": "You understand when users disengage, what they experience in the moments before they leave, and which user segments are most at risk."
+          },
+          {
+            "title": "A Redesigned Activation and Onboarding Experience",
+            "copy": "New users reach the value moment faster — and the first-session experience is designed to build the habit that sustains long-term retention."
+          },
+          {
+            "title": "Segmented Retention Strategies",
+            "copy": "Different user types get different interventions, at the right moments in their lifecycle — not a one-size-fits-all push campaign."
+          },
+          {
+            "title": "A Reactivation Program That Actually Works",
+            "copy": "Lapsed users receive reactivation communications tied to specific behavioral triggers — and return to an experience worth coming back to."
+          },
+          {
+            "title": "Measurable Improvement in D7, D30, and D90 Retention",
+            "copy": "You have clear before/after metrics for retention at key lifecycle milestones — and a process for continuing to improve them."
+          },
+          {
+            "title": "Lower Effective CAC Through Better Retention",
+            "copy": "When retention improves, the return on every acquisition dollar increases. The product itself becomes a more efficient growth engine."
+          }
+        ]
+      },
+      {
+        "id": "uc-approach",
+        "label": "Our Approach",
+        "title": "How Goji Labs Approaches Churn Reduction and Reactivation",
+        "intro": "A lifecycle-first approach that diagnoses before it prescribes — so every retention and reactivation intervention is grounded in behavioral evidence.",
+        "items": [
+          {
+            "title": "Churn Audit & Behavioral Analysis",
+            "copy": "We analyze your user data to identify churn patterns — when users disengage, which segments churn most, and what behavioral signals predict departure."
+          },
+          {
+            "title": "Lifecycle & Activation Mapping",
+            "copy": "We map the full user journey from install to activation to habit to churn — identifying the critical moments where the experience succeeds or fails."
+          },
+          {
+            "title": "Experience Redesign",
+            "copy": "We redesign the highest-impact moments in the lifecycle — typically activation and early engagement — with prototypes validated before production."
+          },
+          {
+            "title": "Reactivation Strategy & Execution",
+            "copy": "We design a reactivation program with segmented messaging, behavioral triggers, and a re-entry experience worth returning to."
+          },
+          {
+            "title": "Measurement & Continuous Improvement",
+            "copy": "We establish retention metrics, set up dashboards, and create a feedback loop for ongoing lifecycle optimization."
+          }
+        ]
+      },
+      {
+        "id": "outcomes",
+        "label": "Business Outcomes",
+        "title": "What Changes After a Structured Retention Engagement",
+        "intro": "When retention improves, every other part of your growth equation gets better — CAC efficiency, LTV, word-of-mouth, and the overall unit economics of your business.",
+        "items": [
+          {
+            "title": "Improved D7, D30, and D90 Retention Rates",
+            "copy": "Users stay longer at every lifecycle milestone — with measurable improvement in the cohort data that matters most."
+          },
+          {
+            "title": "Higher Trial-to-Paid Conversion",
+            "copy": "Users who reach activation convert at a higher rate — because the product experience between install and first value has been intentionally designed."
+          },
+          {
+            "title": "Better LTV Across Cohorts",
+            "copy": "When users stay longer, their lifetime value increases — improving the economics of every acquisition channel."
+          },
+          {
+            "title": "More Efficient Reactivation Campaigns",
+            "copy": "Reactivation efforts deliver better results because they’re targeted, timely, and return users to a better experience."
+          },
+          {
+            "title": "Reduced Dependence on Acquisition Spend",
+            "copy": "Improving retention reduces the acquisition volume required to hit growth targets — lowering overall CAC."
+          },
+          {
+            "title": "A Product Your Users Actually Recommend",
+            "copy": "Users who have a consistent, valuable experience become your most efficient acquisition channel through word of mouth and reviews."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "What’s the Difference Between Churn and Low Engagement?",
+        "answer": "Low engagement is often a leading indicator of churn. Users who use the product less frequently are more likely to cancel or stop returning. We look at both — and treat engagement as an early warning system for churn risk."
+      },
+      {
+        "question": "How Do You Identify the ‘Activation Moment’ for a Mobile App?",
+        "answer": "We look at your behavioral data to find the actions that correlate most strongly with long-term retention — the specific things users do in their first session or first week that predict whether they’ll still be active 30 days later."
+      },
+      {
+        "question": "Should We Fix Onboarding or Invest in Re-Engagement Campaigns?",
+        "answer": "Usually both — but onboarding first. A broken onboarding experience can’t be compensated for by better push campaigns. We diagnose which is the higher-leverage investment for your specific situation."
+      },
+      {
+        "question": "What Data Do We Need to Start a Churn Analysis?",
+        "answer": "Ideally: event-level behavioral data (installs, sessions, key actions), cohort retention data, and any exit survey or cancellation reason data you’ve collected. We’ll also identify gaps in your instrumentation that are limiting visibility."
+      },
+      {
+        "question": "How Quickly Can We See Results From Retention Work?",
+        "answer": "Changes to onboarding and activation typically show results within 2–4 weeks of launch. Longer-term retention improvements (D30, D90) take longer to measure by definition. We’ll set realistic timelines at the start of engagement."
+      },
+      {
+        "question": "Can You Help Us Build an In-App Retention Mechanic, Not Just Campaigns?",
+        "answer": "Yes — in-app interventions are often more effective than out-of-app campaigns. We design retention mechanics that are native to the product experience rather than layered on top of it."
+      },
+      {
+        "question": "Do You Work With Subscription Apps Specifically?",
+        "answer": "Yes. Subscription retention has specific dynamics — trial length, billing moment, cancel flow design, and pricing page optimization — that we have deep experience with."
+      }
+    ]
+  },
+  "scale-revenue-software-product": {
+    "title": "How to Scale Revenue With a Digital Product That Supports Growth.",
+    "pageTitle": "Grow SaaS Revenue With Great Software | Goji Labs",
+    "description": "Grow your revenue with smarter product UX, pricing strategy, and scalable monetization systems.",
+    "intro": "Revenue growth exposes every weakness in your product. We help teams build the infrastructure, features, and user experience that let growth compound — instead of creating the drag that slows it down.",
+    "metrics": [
+      {
+        "value": "3–6 Weeks",
+        "label": "Discovery to Growth Roadmap"
+      },
+      {
+        "value": "500+",
+        "label": "Products Launched"
+      },
+      {
+        "value": "12+ Years",
+        "label": "Custom Software Experience"
+      }
+    ],
+    "sections": [
+      {
+        "id": "audience",
+        "label": "Who It’s For",
+        "title": "Built for Teams Where the Product Is No Longer Keeping Pace With the Business",
+        "intro": "The teams that come to Goji aren’t struggling to find customers — they’re struggling to build a product that can serve them efficiently and grow profitably.",
+        "items": [
+          {
+            "title": "Growth-Stage SaaS Companies",
+            "copy": "Products with early traction and a growing customer base, where the original architecture and UX are beginning to limit how fast the team can move and how efficiently they can serve customers."
+          },
+          {
+            "title": "PE-Backed Portfolio Companies",
+            "copy": "Operating teams under mandate to grow a digital product’s revenue contribution — and needing a partner that understands both the product and the business context."
+          },
+          {
+            "title": "eCommerce & Marketplace Operators",
+            "copy": "Teams where growth in transaction volume is exposing performance, trust, and UX issues that are starting to affect conversion and retention."
+          },
+          {
+            "title": "Heads of Product at Revenue-Driven Organizations",
+            "copy": "Product leaders accountable for ARR, ARPU, or LTV — who need to connect product decisions to revenue outcomes and build the case for investment."
+          }
+        ]
+      },
+      {
+        "id": "challenges",
+        "label": "Why It’s Hard",
+        "title": "Scaling Revenue Through a Digital Product Is Harder Than It Looks",
+        "intro": "Growth creates pressure that surfaces every weakness — in architecture, UX, operations, and team process. What works at 1,000 users usually doesn’t work at 100,000. What worked for SMB customers rarely works for enterprise.",
+        "metrics": [
+          {
+            "value": "70%+",
+            "label": "of high-growth products hit a significant scalability constraint before Series B"
+          },
+          {
+            "value": "3–5×",
+            "label": "is the typical support cost increase when UX isn’t optimized for scale"
+          },
+          {
+            "value": "<30%",
+            "label": "of product-led growth initiatives achieve target revenue impact without UX investment"
+          }
+        ],
+        "items": [
+          {
+            "title": "Architecture Built for Early Stage, Not Scale",
+            "copy": "The original product was built to validate, not to scale. As volume grows, performance degrades, costs spike, and engineering becomes a bottleneck."
+          },
+          {
+            "title": "Onboarding and Activation That Doesn’t Convert",
+            "copy": "Sales teams close deals that product can’t activate efficiently. Onboarding is manual, confusing, or too slow — eroding the revenue gains from sales."
+          },
+          {
+            "title": "Features That Serve Early Customers, Not the ICP You’re Scaling Into",
+            "copy": "The product was shaped by early adopters. As you move upmarket or into new segments, it stops fitting the buyer you’re now selling to."
+          },
+          {
+            "title": "No Clear Measurement of Product’s Revenue Contribution",
+            "copy": "Teams can’t articulate which product decisions are driving or blocking revenue. Investment is made on instinct rather than evidence."
+          }
+        ]
+      },
+      {
+        "id": "success",
+        "label": "What Success Looks Like",
+        "title": "Your Product Accelerates Revenue — Instead of Being the Reason It Stalls",
+        "intro": "A product built for scale isn’t just faster — it converts better, retains longer, and requires less manual intervention at every stage of the customer lifecycle.",
+        "items": [
+          {
+            "title": "Higher Activation Rates for New Customers",
+            "copy": "Onboarding is efficient and self-serve. New customers reach first value faster, reducing churn in the critical first 30 days."
+          },
+          {
+            "title": "A Product That Supports Your Sales Motion",
+            "copy": "Enterprise prospects can see what they’re buying. Sales teams have demos and trials that reflect actual product capability."
+          },
+          {
+            "title": "Improved Expansion Revenue",
+            "copy": "Upsell and cross-sell paths are designed into the product — not bolted on after the fact."
+          },
+          {
+            "title": "Infrastructure That Handles Volume Without Performance Degradation",
+            "copy": "The product performs reliably as user volume and transaction load grow — without emergency engineering sprints."
+          },
+          {
+            "title": "Measurable Connection Between Product and Revenue",
+            "copy": "You have dashboards and metrics that show how product usage correlates with expansion, retention, and churn."
+          },
+          {
+            "title": "A Roadmap Driven by Revenue Impact",
+            "copy": "Product priorities are ranked by expected revenue contribution — so investment goes toward what moves the business."
+          }
+        ]
+      },
+      {
+        "id": "uc-approach",
+        "label": "Our Approach",
+        "title": "How Goji Labs Approaches Revenue-Focused Product Development",
+        "intro": "We connect product decisions to business outcomes — so your roadmap is driven by what actually grows revenue, not what’s technically interesting or loudly requested.",
+        "items": [
+          {
+            "title": "Growth Audit & Revenue Mapping",
+            "copy": "We map the relationship between your product and your revenue model — identifying where the product is enabling growth and where it’s creating drag."
+          },
+          {
+            "title": "Bottleneck Identification",
+            "copy": "We find the specific product, UX, and architecture issues that are limiting activation, expansion, or retention — and quantify their revenue impact."
+          },
+          {
+            "title": "Strategy & Roadmap Development",
+            "copy": "We build a prioritized product roadmap organized around revenue outcomes — with clear rationale for sequencing and investment level."
+          },
+          {
+            "title": "Design & Build",
+            "copy": "We design and develop the features, flows, and infrastructure required to remove the identified bottlenecks — with ongoing validation against target metrics."
+          },
+          {
+            "title": "Measurement & Optimization",
+            "copy": "We establish dashboards and measurement frameworks to track product-revenue correlation and identify the next round of highest-impact improvements."
+          }
+        ]
+      },
+      {
+        "id": "outcomes",
+        "label": "Business Outcomes",
+        "title": "What Changes After a Structured Revenue-Focused Product Engagement",
+        "intro": "The business impact shows up in faster onboarding, better expansion rates, reduced support overhead, and a clearer line from product investment to revenue return.",
+        "items": [
+          {
+            "title": "Faster Customer Onboarding and Activation",
+            "copy": "New customers reach value faster — reducing churn risk and decreasing the cost of each new customer relationship."
+          },
+          {
+            "title": "Higher Net Revenue Retention",
+            "copy": "Customers expand usage, upgrade to higher tiers, and churn less — because the product is designed to grow with them."
+          },
+          {
+            "title": "Reduced Sales-to-Implementation Friction",
+            "copy": "The gap between what sales promises and what product delivers gets narrower. Implementation timelines shorten."
+          },
+          {
+            "title": "Lower Support-to-Revenue Ratio",
+            "copy": "Growth doesn’t require proportional growth in your support team — because the product handles more without hand-holding."
+          },
+          {
+            "title": "Clearer ROI on Product Investment",
+            "copy": "Leadership can see the connection between product decisions and business outcomes — making it easier to fund the next round of product work."
+          },
+          {
+            "title": "A Product That Can Grow Into New Markets",
+            "copy": "Architecture and UX decisions made with scale in mind let you enter new segments or geographies without a rebuild."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "How Do You Define ‘Scaling Revenue’ in the Context of a Digital Product?",
+        "answer": "We look at the full lifecycle: activation (are new customers reaching value quickly?), retention (are they staying and expanding?), and efficiency (is the product reducing the cost of serving customers at volume?). All three matter."
+      },
+      {
+        "question": "Where Do You Usually Find the Biggest Revenue Leaks?",
+        "answer": "Most commonly in onboarding — where activation is too slow or too manual — and in the gap between what sales sells and what product actually delivers."
+      },
+      {
+        "question": "How Long Does This Type of Engagement Take?",
+        "answer": "A growth audit and roadmap typically takes 3–6 weeks. Development cycles depend on scope. We can run a focused sprint on a specific bottleneck or manage a broader multi-quarter engagement."
+      },
+      {
+        "question": "What if We’re Also Preparing for a Fundraise?",
+        "answer": "We understand what investors look for in a product at your stage. We can shape the engagement to produce both operational improvement and a compelling narrative for your raise."
+      },
+      {
+        "question": "Do You Work With Enterprise-Focused Products?",
+        "answer": "Yes. We have significant experience working on products serving enterprise customers — including onboarding complexity, permission systems, multi-tenant architecture, and sales-assist workflows."
+      },
+      {
+        "question": "Can You Help Us Define the Metrics We Should Be Tracking?",
+        "answer": "Absolutely. Establishing the right product-to-revenue metrics is usually one of the first things we do. Most teams are tracking the wrong things or not tracking the right things with enough granularity."
+      }
+    ]
+  },
+  "technical-debt-paydown": {
+    "title": "How to Pay Down Technical Debt Without Starting From Scratch.",
+    "pageTitle": "How to Pay Down Technical Debt | Goji Labs",
+    "description": "Refactor fragile systems, improve delivery speed, and scale confidently by eliminating technical debt.",
+    "intro": "Most teams don’t have the luxury of a full rebuild. We help engineering and product leaders identify the debt that’s actually costing them, prioritize what to address, and execute a modernization path that keeps the product running while it improves.",
+    "metrics": [
+      {
+        "value": "2–4 Weeks",
+        "label": "Audit to Prioritized Roadmap"
+      },
+      {
+        "value": "500+",
+        "label": "Products Built & Modernized"
+      },
+      {
+        "value": "12+ Years",
+        "label": "Custom Software Experience"
+      }
+    ],
+    "sections": [
+      {
+        "id": "audience",
+        "label": "Who It’s For",
+        "title": "Built for Engineering and Product Leaders Whose Codebase Is Slowing Them Down",
+        "intro": "The teams we work with aren’t in crisis — yet. They’re feeling the early signs: slower sprints, harder onboarding, growing fear around certain parts of the codebase.",
+        "items": [
+          {
+            "title": "CTOs and VP Engineering at Growth-Stage Companies",
+            "copy": "Teams where the original codebase was built for speed, not scale — and now every new feature takes longer than it should and every deploy carries more risk than it used to."
+          },
+          {
+            "title": "Product Leaders Blocked by Engineering Bandwidth",
+            "copy": "Heads of Product whose roadmaps are increasingly dominated by tech debt cleanup requests rather than new feature development."
+          },
+          {
+            "title": "PE-Backed Teams Post-Acquisition",
+            "copy": "Operating partners and portfolio technology leaders conducting technical due diligence or inheriting a codebase they didn’t build and need to assess quickly."
+          },
+          {
+            "title": "Companies Preparing for Scale or a Major Integration",
+            "copy": "Teams about to add significant user volume, onboard an enterprise client, or integrate with a partner system — and need to know what’s fragile before they stress-test it."
+          }
+        ]
+      },
+      {
+        "id": "challenges",
+        "label": "Why It’s Hard",
+        "title": "Technical Debt Feels Like a Known Problem. The Hard Part Is Knowing Where to Start.",
+        "intro": "Every engineering team knows they have debt. What they rarely have is a clear picture of which debt is actually slowing them down, which carries real risk, and where modernization investment produces the highest return.",
+        "metrics": [
+          {
+            "value": "40–60%",
+            "label": "of engineering time at mature startups is spent on maintenance vs. new development"
+          },
+          {
+            "value": "3–5×",
+            "label": "slower average feature velocity in codebases with unaddressed architectural debt"
+          },
+          {
+            "value": "$1 in debt today",
+            "label": "costs an estimated $5–10 to fix if deferred 12–18 months"
+          }
+        ],
+        "items": [
+          {
+            "title": "All Debt Looks Urgent Until You Have to Prioritize It",
+            "copy": "Without a structured audit, every engineer has a different view of what the biggest problems are. Teams debate instead of execute, and nothing gets addressed systematically."
+          },
+          {
+            "title": "Refactoring While Building Is Extremely Hard to Scope",
+            "copy": "Paying down debt while continuing to ship features requires precise sequencing. Done wrong, it introduces instability and slows velocity even further."
+          },
+          {
+            "title": "The Business Doesn’t Understand Why It Takes so Long",
+            "copy": "Technical debt is hard to explain to non-technical stakeholders. Without a clear business impact model, it’s nearly impossible to get headspace or budget to address it."
+          },
+          {
+            "title": "Fear of Breaking Things That Work",
+            "copy": "Some parts of the codebase are fragile and undocumented. No one wants to touch them. That fear compounds over time and increases risk."
+          }
+        ]
+      },
+      {
+        "id": "success",
+        "label": "What Success Looks Like",
+        "title": "Your Team Ships Faster, With More Confidence, and Less Fear",
+        "intro": "Paying down technical debt well isn’t about having a pristine codebase — it’s about removing the friction that’s making every sprint harder than it needs to be.",
+        "items": [
+          {
+            "title": "A Clear Map of What Debt You Have and Why It Matters",
+            "copy": "You have an honest, prioritized inventory of technical debt — including its business impact, risk level, and estimated cost to address."
+          },
+          {
+            "title": "A Phased Roadmap That Doesn’t Require a Full Rebuild",
+            "copy": "Modernization is sequenced so that high-impact improvements happen first, while the product continues to run and ship."
+          },
+          {
+            "title": "Faster Feature Development",
+            "copy": "Removing the right architectural bottlenecks directly reduces the time and effort required to build new features."
+          },
+          {
+            "title": "Lower Deploy Risk",
+            "copy": "Better test coverage, cleaner architecture, and documented systems mean deploys carry less fear and fewer incidents."
+          },
+          {
+            "title": "Easier Engineering Onboarding",
+            "copy": "New engineers can understand and contribute to the codebase without months of tribal knowledge acquisition."
+          },
+          {
+            "title": "Business Stakeholders Who Understand the Investment",
+            "copy": "A clear articulation of the before/after business case helps leadership support and fund ongoing modernization work."
+          }
+        ]
+      },
+      {
+        "id": "uc-approach",
+        "label": "Our Approach",
+        "title": "How Goji Labs Approaches Technical Debt Paydown",
+        "intro": "A pragmatic process that starts with honest assessment — so you’re making prioritization decisions based on business impact, not engineering preference.",
+        "items": [
+          {
+            "title": "Technical Audit & Debt Mapping",
+            "copy": "We assess the current codebase, infrastructure, and architecture — identifying where debt lives, what it’s costing in velocity and risk, and what’s functioning well."
+          },
+          {
+            "title": "Business Impact Prioritization",
+            "copy": "We translate technical findings into business terms — which debt is blocking revenue, creating risk, or limiting scale — and build a prioritized modernization backlog."
+          },
+          {
+            "title": "Refactor Strategy & Sequencing",
+            "copy": "We define the approach: what gets refactored, what gets replaced, what gets wrapped, and in what order — so work can happen without destabilizing the product."
+          },
+          {
+            "title": "Phased Execution with Continuous Validation",
+            "copy": "We execute the modernization plan in phases, validating stability at each step. New feature development can continue in parallel."
+          },
+          {
+            "title": "Documentation, Testing & Handoff",
+            "copy": "We document what was changed, ensure test coverage is in place, and set your team up to maintain and build on the improved foundation."
+          }
+        ]
+      },
+      {
+        "id": "outcomes",
+        "label": "Business Outcomes",
+        "title": "What Changes After a Structured Modernization Engagement",
+        "intro": "The return on technical debt paydown is slower sprint cycles reversed, deploys made safer, and engineering capacity freed up for the work that actually moves the product forward.",
+        "items": [
+          {
+            "title": "Faster Sprint Velocity",
+            "copy": "Engineers spend less time fighting the codebase and more time building. Feature cycle times improve measurably."
+          },
+          {
+            "title": "Reduced Incident Rate and Deploy Anxiety",
+            "copy": "A cleaner, better-tested codebase means fewer production incidents and less risk associated with each deploy."
+          },
+          {
+            "title": "Freed Engineering Capacity",
+            "copy": "Time previously absorbed by maintenance, debugging, and workarounds gets redirected to roadmap features and product improvements."
+          },
+          {
+            "title": "Lower Cost of New Feature Development",
+            "copy": "When the foundation is solid, adding new capabilities costs significantly less time and effort."
+          },
+          {
+            "title": "Improved Engineering Team Morale and Retention",
+            "copy": "Engineers don’t want to work in a codebase they’re afraid of. Improving it improves the team."
+          },
+          {
+            "title": "A Technology Foundation Ready for Scale",
+            "copy": "Whether you’re preparing for a fundraise, an enterprise deal, or rapid user growth — you have infrastructure that can support it."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "How Do You Know Which Technical Debt to Fix First?",
+        "answer": "We assess debt against three dimensions: business impact (is it slowing revenue or creating risk?), effort to address, and compounding cost over time. That produces a prioritized roadmap, not just a list."
+      },
+      {
+        "question": "Can We Address Debt While Still Shipping New Features?",
+        "answer": "Yes — that’s the goal. We sequence the work so modernization happens in parallel with ongoing development, not instead of it."
+      },
+      {
+        "question": "How Do You Explain Technical Debt to Non-Technical Stakeholders?",
+        "answer": "We translate technical findings into business terms: slower time-to-market, higher incident rates, longer onboarding times, and risk of system failure under load. This helps leadership understand and fund the investment."
+      },
+      {
+        "question": "Do You Do Full Rewrites?",
+        "answer": "Rarely. A full rewrite is usually the highest-risk, highest-cost option. We look for the highest-impact interventions that don’t require starting from scratch — and recommend a full rebuild only when the evidence clearly supports it."
+      },
+      {
+        "question": "How Long Does a Technical Debt Engagement Take?",
+        "answer": "An initial audit and prioritized roadmap typically takes 2–4 weeks. Execution timelines vary based on the scope of debt and engineering capacity. We scope this precisely after the audit."
+      },
+      {
+        "question": "Can You Work With Our Existing Engineering Team?",
+        "answer": "Yes. We embed alongside your team, not instead of it. We can lead the process, work in parallel, or advise — depending on what your team needs."
+      },
+      {
+        "question": "What Technologies Do You Work With?",
+        "answer": "We work across a wide range of stacks — mobile (iOS, Android, React Native), web (React, Angular, Vue), and backend (Node, Python, Ruby, PHP, .NET). We’ll assess fit during initial conversations."
+      }
+    ]
+  },
+  "experience-redesign": {
+    "title": "How to Redesign Your Digital Product for Usability and Growth.",
+    "pageTitle": "Redesign Your UX to Align Users | Goji Labs",
+    "description": "Redesign your digital product to align with user needs, brand goals, and long-term usability.",
+    "intro": "Most products don’t fail because the technology is wrong — they stall because the experience is. We help teams redesign for the users they have now, the growth they want next, and the product they need to maintain long term.",
+    "metrics": [
+      {
+        "value": "4–8 Weeks",
+        "label": "Discovery to Design Direction"
+      },
+      {
+        "value": "500+",
+        "label": "Products Launched"
+      },
+      {
+        "value": "12+ Years",
+        "label": "Digital Product Experience"
+      }
+    ],
+    "sections": [
+      {
+        "id": "audience",
+        "label": "Who It’s For",
+        "title": "Built for Teams Whose Product Has Outgrown Its Original Design",
+        "intro": "The teams we work with aren’t starting from scratch — they have users, data, and a product that works. What they need is a design foundation that can scale.",
+        "items": [
+          {
+            "title": "Maturing Startups",
+            "copy": "Products that launched fast and got traction, but are showing the seams. The original design wasn’t built for the user volume, feature depth, or audience sophistication you have today."
+          },
+          {
+            "title": "Enterprise Teams with UX Debt",
+            "copy": "Internal or external products where years of incremental additions have created a fragmented, confusing experience that’s costing adoption and driving support tickets."
+          },
+          {
+            "title": "Heads of Product After Poor KPIs",
+            "copy": "Leaders accountable for engagement, retention, or NPS who have tried fixes piecemeal and need a more strategic intervention — not another round of component-level tweaks."
+          },
+          {
+            "title": "Teams Ahead of a Fundraise or Major Release",
+            "copy": "Companies that need a credible, polished product experience before a Series A, enterprise pitch, or major public launch — and need a team that can move fast without cutting corners."
+          }
+        ]
+      },
+      {
+        "id": "challenges",
+        "label": "Why It’s Hard",
+        "title": "A Product Redesign Sounds Straightforward. It Almost Never Is.",
+        "intro": "Redesigning a live product means improving the experience without breaking what works — while managing stakeholder expectations, engineering constraints, and user transition risk all at once.",
+        "metrics": [
+          {
+            "value": "60%+",
+            "label": "of redesigns introduce new usability problems if not validated before launch"
+          },
+          {
+            "value": "2–3×",
+            "label": "is the typical cost increase when scope isn’t defined before design begins"
+          },
+          {
+            "value": "<40%",
+            "label": "of product redesigns achieve their target KPI improvement within 6 months"
+          }
+        ],
+        "items": [
+          {
+            "title": "Redesigning Without a Clear Success Definition",
+            "copy": "Teams start with a vague directive to ‘improve the experience’ without defining what improvement looks like or how it will be measured. The redesign ships and nothing changes."
+          },
+          {
+            "title": "Scope That Expands Mid-Project",
+            "copy": "Every stakeholder has opinions about what the new design should do. Without disciplined scope management, a focused redesign becomes a full platform rebuild."
+          },
+          {
+            "title": "Disrupting Existing Users",
+            "copy": "Making something better for new users can confuse and frustrate your existing user base. Managing that transition requires careful design and rollout strategy."
+          },
+          {
+            "title": "Engineering Feasibility Isn’t Considered Early Enough",
+            "copy": "Beautiful designs that can’t be built on schedule or within budget create friction between design and engineering — and often result in a watered-down final product."
+          }
+        ]
+      },
+      {
+        "id": "success",
+        "label": "What Success Looks Like",
+        "title": "You Come Out With a Product Your Users Understand — and Your Team Can Build On",
+        "intro": "A well-executed redesign isn’t just a new UI. It’s a more coherent product experience, a more maintainable design system, and a clearer path for what comes next.",
+        "items": [
+          {
+            "title": "A Design System That Scales",
+            "copy": "Components and patterns are consistent, documented, and built to accommodate new features without creating visual or functional inconsistency."
+          },
+          {
+            "title": "Measurably Better Usability Scores",
+            "copy": "Core user tasks take fewer steps, generate fewer errors, and require less support intervention — with data to show the before/after."
+          },
+          {
+            "title": "Improved Retention and Engagement Metrics",
+            "copy": "Users who can navigate and accomplish their goals come back more often and churn less. The redesign moves the KPIs it was intended to move."
+          },
+          {
+            "title": "Smooth Rollout Without User Disruption",
+            "copy": "Existing users make the transition without significant confusion or complaint. Rollout is staged, communicated, and supported."
+          },
+          {
+            "title": "Alignment Between Design, Product, and Engineering",
+            "copy": "The design direction is grounded in what can actually be built — so delivery matches the vision without costly compromises."
+          },
+          {
+            "title": "A Clear Product Roadmap for What Comes Next",
+            "copy": "The redesign surfaces new opportunities and unresolved gaps. You finish the project with a sharper understanding of your next priorities."
+          }
+        ]
+      },
+      {
+        "id": "uc-approach",
+        "label": "Our Approach",
+        "title": "How Goji Labs Approaches a Product Redesign",
+        "intro": "A rigorous process that starts with understanding what you have before deciding what to change — so you’re solving real problems, not just making things look different.",
+        "items": [
+          {
+            "title": "UX Audit & Competitive Benchmarking",
+            "copy": "We assess your existing product against usability standards, user behavior data, and competitive benchmarks — so we know what’s actually broken and what’s working."
+          },
+          {
+            "title": "User Research & Insight Synthesis",
+            "copy": "We talk to real users to understand their mental models, pain points, and unmet needs. We don’t redesign based on internal opinions alone."
+          },
+          {
+            "title": "Design Strategy & Scope Definition",
+            "copy": "We define what the redesign will and won’t include, what success looks like, and how changes will be validated — before any visual design begins."
+          },
+          {
+            "title": "Prototype Design & User Validation",
+            "copy": "We build interactive prototypes of the redesigned experience and test them with users, iterating before a single line of production code is written."
+          },
+          {
+            "title": "Phased Rollout & Implementation Support",
+            "copy": "We work with your engineering team through implementation — managing design QA, rollout sequencing, and the transition plan for existing users."
+          }
+        ]
+      },
+      {
+        "id": "outcomes",
+        "label": "Business Outcomes",
+        "title": "What Changes After A Structured Redesign Engagement",
+        "intro": "The impact of a well-executed redesign shows up in product metrics, team velocity, and your organization’s confidence in the product going forward.",
+        "items": [
+          {
+            "title": "Improved Engagement and Retention",
+            "copy": "Users who can navigate clearly and accomplish their goals are more likely to stay, return, and convert on key actions."
+          },
+          {
+            "title": "Reduced Support and Training Costs",
+            "copy": "A more intuitive product means fewer support tickets, shorter onboarding times, and less internal training overhead."
+          },
+          {
+            "title": "Faster Feature Development",
+            "copy": "A coherent design system makes adding new features faster and cheaper — no more reinventing components or arguing about patterns."
+          },
+          {
+            "title": "Stronger Product Positioning",
+            "copy": "A polished experience signals quality and maturity. It improves how enterprise prospects, investors, and new users perceive your product."
+          },
+          {
+            "title": "Clearer Internal Alignment",
+            "copy": "The redesign process surfaces hidden disagreements about product direction. Coming out of it, teams are more aligned on what the product is and who it’s for."
+          },
+          {
+            "title": "A Foundation for the Next Stage of Growth",
+            "copy": "Whether you’re heading into a fundraise, enterprise sales, or a major market expansion — you have a product experience that can support it."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "What’s the Difference Between a Redesign and a Rebrand?",
+        "answer": "A rebrand changes visual identity — logos, colors, typography. A product redesign changes how users interact with and navigate your product. They can happen together, but they’re different scopes of work."
+      },
+      {
+        "question": "How Do You Redesign a Live Product Without Disrupting Existing Users?",
+        "answer": "We stage the rollout, communicate changes clearly, and test with real users before full deployment. We also flag which changes carry the highest transition risk and plan accordingly."
+      },
+      {
+        "question": "How Long Does a Full Product Redesign Take?",
+        "answer": "Discovery through validated design direction typically takes 4–8 weeks. Full implementation varies significantly based on product scope and engineering capacity. We scope this precisely in the initial engagement."
+      },
+      {
+        "question": "Do We Need to Rebuild Our Entire Product?",
+        "answer": "Not necessarily. Redesigns can be scoped by user flow, product area, or priority. We’ll assess what needs to change versus what’s working and shouldn’t be touched."
+      },
+      {
+        "question": "What if We Don’t Have Dedicated In-House Design Resources?",
+        "answer": "We can handle the full design process — from research through production-ready specs. Or we can augment your existing team. Either model works."
+      },
+      {
+        "question": "How Do You Ensure the Redesign Actually Improves Our KPIs?",
+        "answer": "We define target metrics before design begins and validate prototypes with real users. Design decisions are tied to measurable outcomes, not aesthetic preference."
+      },
+      {
+        "question": "Can You Help Us Document and Maintain the Design System Afterward?",
+        "answer": "Yes. We can build and document a component library your team can own and extend — including handoff guidelines and governance recommendations."
+      }
+    ]
+  },
+  "conversion-optimization": {
+    "title": "How to Improve Conversion Rates Across Your Product Experience.",
+    "pageTitle": "Improve Conversion Rates With Less Friction | Goji Labs",
+    "description": "Turn more users into customers by identifying friction and optimizing conversion across your product experience.",
+    "intro": "Most conversion problems aren’t traffic problems — they’re product problems. We help teams identify where users drop off, why they hesitate, and how to design their way to measurably better outcomes.",
+    "metrics": [
+      {
+        "value": "3–6 Weeks",
+        "label": "Audit to First Recommendations"
+      },
+      {
+        "value": "500+",
+        "label": "Products Launched"
+      },
+      {
+        "value": "12+ Years",
+        "label": "Digital Product Experience"
+      }
+    ],
+    "sections": [
+      {
+        "id": "audience",
+        "label": "Who It’s For",
+        "title": "Built for Teams Leaving Revenue on the Table — And Who Know It",
+        "intro": "The teams that come to Goji typically have traffic and users. What they’re missing is the conversion layer — the UX decisions that turn interest into action.",
+        "items": [
+          {
+            "title": "Early-Stage SaaS & Growth Teams",
+            "copy": "Companies with a working product moving from acquisition-focused growth to activation and conversion-focused growth. The funnel exists — it just doesn’t perform."
+          },
+          {
+            "title": "eCommerce & Marketplace Operators",
+            "copy": "Teams managing storefronts or multi-sided marketplaces where marginal conversion improvements compound into significant revenue at scale."
+          },
+          {
+            "title": "Heads of Product & CX Leaders",
+            "copy": "Heads of Product, VP Experience, or Chief Digital Officers accountable for revenue KPIs who need a diagnostic partner — not just a design vendor."
+          },
+          {
+            "title": "Teams After Stalled Optimization Efforts",
+            "copy": "Companies that have run A/B tests and UI tweaks without meaningful results, and need a structural diagnosis rather than more surface-level changes."
+          }
+        ]
+      },
+      {
+        "id": "challenges",
+        "label": "Why It’s Hard",
+        "title": "Conversion Optimization Is Misunderstood — Most Fixes Don’t Move the Number",
+        "intro": "The easy assumption is that conversion is a design or copy problem. In practice, it sits at the intersection of UX, product logic, audience expectations, and technical performance. Surface-level changes rarely produce lasting lift.",
+        "metrics": [
+          {
+            "value": "~70%",
+            "label": "of A/B tests produce no statistically significant result"
+          },
+          {
+            "value": "3–5 Steps",
+            "label": "into a funnel is where most drop-off concentrates"
+          },
+          {
+            "value": "<20%",
+            "label": "of conversion issues are resolved by copy or color changes alone"
+          }
+        ],
+        "items": [
+          {
+            "title": "Optimizing Symptoms Instead of Causes",
+            "copy": "Teams change CTAs and button placement without understanding why users hesitate. The real friction is almost always upstream — in the flow logic or the value framing."
+          },
+          {
+            "title": "Missing or Incomplete Funnel Instrumentation",
+            "copy": "If you can’t measure where users drop off with precision, you’re guessing. Most teams have partial analytics and significant blind spots in their data."
+          },
+          {
+            "title": "Misalignment Between Marketing and Product",
+            "copy": "Marketing drives traffic expecting the product to convert. Product blames acquisition quality. The actual problem usually sits in the handoff between the two."
+          },
+          {
+            "title": "Testing Without Statistical Confidence",
+            "copy": "Underpowered tests on low-traffic funnels produce false signals. Teams declare wins on noise, deprioritize real problems, and compound the issue."
+          }
+        ]
+      },
+      {
+        "id": "success",
+        "label": "What Success Looks Like",
+        "title": "You Know Exactly Where You’re Losing Users — And You’ve Fixed It",
+        "intro": "A well-executed conversion engagement doesn’t just improve one metric. It produces a clear understanding of your full funnel and a roadmap for sustained improvement.",
+        "items": [
+          {
+            "title": "A Documented Funnel With Pinpointed Drop-Off",
+            "copy": "You have a precise map of where users exit, what they experience before they leave, and what the evidence says about why — not speculation."
+          },
+          {
+            "title": "Hypothesis-Driven Redesigns, Not Guesses",
+            "copy": "Every UX change is backed by behavioral data, user research, or session evidence. Changes are prioritized by expected impact, not stakeholder preference."
+          },
+          {
+            "title": "Measurable Lift on the Metrics That Matter",
+            "copy": "Whether it’s signup-to-activation, trial-to-paid, or checkout completion — you’re moving the metrics that directly affect revenue."
+          },
+          {
+            "title": "A Repeatable Optimization Process",
+            "copy": "Your team has a system for ongoing testing and iteration — not a one-time fix that fades as your product evolves."
+          },
+          {
+            "title": "Better Alignment Across Product, Marketing, and Engineering",
+            "copy": "Conversion work surfaces organizational misalignment. The process helps teams agree on what they’re optimizing for and how to measure it."
+          },
+          {
+            "title": "Confidence in Future Product Decisions",
+            "copy": "You’re making product decisions based on evidence. That confidence compounds across every subsequent initiative."
+          }
+        ]
+      },
+      {
+        "id": "uc-approach",
+        "label": "Our Approach",
+        "title": "How Goji Labs Approaches Conversion Optimization",
+        "intro": "A structured engagement that moves from diagnostic to implemented improvement — without wasting cycles on changes that won’t move the number.",
+        "items": [
+          {
+            "title": "Funnel Audit & Analytics Review",
+            "copy": "We map your complete user journey, identify where drop-off occurs, and verify that your analytics are measuring what matters. If your funnel isn’t instrumented well, we address that first."
+          },
+          {
+            "title": "User Research & Friction Identification",
+            "copy": "We combine behavioral data with direct user research to understand not just where users leave — but why. We look for patterns across different user types and conversion paths."
+          },
+          {
+            "title": "Prioritization & Hypothesis Development",
+            "copy": "We rank friction points by expected impact and develop a clear set of testable hypotheses — so your team knows what to work on first and why."
+          },
+          {
+            "title": "UX Redesign & Prototype Validation",
+            "copy": "We redesign the highest-priority friction points and validate prototypes with real users. Changes are grounded in evidence, not aesthetic preference."
+          },
+          {
+            "title": "Implementation Support & Measurement",
+            "copy": "We support the build, establish measurement frameworks, and help your team interpret results — including what to do when tests don’t land as expected."
+          }
+        ]
+      },
+      {
+        "id": "outcomes",
+        "label": "Business Outcomes",
+        "title": "What Changes After A Structured Conversion Engagement",
+        "intro": "The business impact shows up in revenue, team efficiency, and how confidently your team makes product decisions going forward.",
+        "items": [
+          {
+            "title": "Higher Activation and Completion Rates",
+            "copy": "Fewer users abandon your funnel before experiencing the core value of your product."
+          },
+          {
+            "title": "Revenue Growth Without Increasing Ad Spend",
+            "copy": "Conversion improvements multiply the value of your existing traffic — no additional acquisition budget required."
+          },
+          {
+            "title": "Faster Product Iteration",
+            "copy": "When your team knows what to test and how to measure it, you ship improvements faster with less internal debate."
+          },
+          {
+            "title": "Less Engineering Time on Low-Signal Changes",
+            "copy": "Fewer cycles on gut-feel changes. Engineering effort goes toward validated improvements with clear success criteria."
+          },
+          {
+            "title": "A Shared Language Around Product Performance",
+            "copy": "Product, marketing, and leadership stop arguing about whose numbers are right and start aligning on what to optimize."
+          },
+          {
+            "title": "Infrastructure for Sustained Growth",
+            "copy": "You’re not just fixing today’s funnel — you’re building the capability and discipline to keep improving it."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "What Is Conversion Rate Optimization for a Digital Product?",
+        "answer": "It’s the process of identifying why users don’t complete key actions — sign up, activate, purchase, upgrade — and improving the experience to increase that rate. It combines UX research, behavioral analytics, design iteration, and testing."
+      },
+      {
+        "question": "How Is This Different From Just Running A/B Tests?",
+        "answer": "A/B testing is one tool, not the whole process. We start with diagnosis before jumping to experiments. Most meaningful conversion improvements come from understanding the problem deeply before designing solutions."
+      },
+      {
+        "question": "How Long Does a Conversion Engagement Take?",
+        "answer": "Audits and first-round recommendations typically take 3–6 weeks. Implementation and testing cycles vary based on scope and your team’s capacity to build and iterate."
+      },
+      {
+        "question": "What Analytics Tools Do You Work With?",
+        "answer": "We work with whatever you have in place — Mixpanel, Amplitude, GA4, Heap, Hotjar, etc. — and flag any instrumentation gaps limiting your diagnostic accuracy."
+      },
+      {
+        "question": "Our Traffic Is Strong. Why Aren’t We Converting?",
+        "answer": "Strong traffic with poor conversion usually means the product experience doesn’t match what users expected when they arrived — or there’s too much friction before they reach the value moment. We diagnose which it is."
+      },
+      {
+        "question": "Can You Focus on One Specific Funnel Rather Than the Whole Product?",
+        "answer": "Yes. We can scope work around a specific funnel — onboarding, checkout, upgrade, reactivation — or take a broader look at the full product experience. Most teams start with the highest-value funnel first."
+      },
+      {
+        "question": "Do You Work With Our Team or Run the Project Independently?",
+        "answer": "Both, depending on what you need. We can embed with your existing product and design team or operate independently and hand off. We’ll clarify roles at the start of engagement."
+      }
+    ]
+  },
+  "onboarding-optimization": {
+    "title": "How To Optimize Onboarding To Increase User Activation.",
+    "pageTitle": "Optimize User Onboarding and Improve Activation | Goji Labs",
+    "description": "Improve activation and reduce early drop-off with onboarding flows that guide users to value—fast.",
+    "intro": "Most products lose the majority of new users before they’ve experienced any real value. We help teams redesign the onboarding experience so new users reach their first meaningful moment faster — and are far more likely to stay.",
+    "metrics": [
+      {
+        "value": "2–4 Weeks",
+        "label": "Audit to Redesign Direction"
+      },
+      {
+        "value": "500+",
+        "label": "Products Launched"
+      },
+      {
+        "value": "12+ Years",
+        "label": "Digital Product Experience"
+      }
+    ],
+    "sections": [
+      {
+        "id": "audience",
+        "label": "Who It’s For",
+        "title": "Built For Teams With a Working Product and a Leaky Top of Funnel",
+        "intro": "The teams we work with have acquisition working. What they’re struggling with is the moment after — when new users arrive and the product fails to deliver on what brought them there.",
+        "items": [
+          {
+            "title": "Consumer App Teams with Low D7 Retention",
+            "copy": "Products with solid download numbers but poor early retention. Users install, explore briefly, and disappear — often before reaching the feature that would have made them stay."
+          },
+          {
+            "title": "SaaS Companies with Low Trial-to-Paid Conversion",
+            "copy": "Businesses where trials start but rarely convert — because the activation experience is too complex, too slow, or too disconnected from the value proposition that sold the trial."
+          },
+          {
+            "title": "Heads of Growth and Product",
+            "copy": "Leaders accountable for activation rate, D7 retention, or trial conversion who have tried incremental improvements and need a more systematic intervention."
+          },
+          {
+            "title": "Teams Post-Launch Seeing Unexpected Drop-Off",
+            "copy": "Companies that shipped a new product or feature and are seeing users abandon before reaching the core experience — and need a fast, evidence-based diagnosis."
+          }
+        ]
+      },
+      {
+        "id": "challenges",
+        "label": "Why It’s Hard",
+        "title": "Onboarding Feels Like a Setup Problem. It’s Almost Always a Value Delivery Problem.",
+        "intro": "Teams tend to focus on reducing friction in onboarding — fewer steps, shorter forms, less friction. But the most common reason users don’t activate has nothing to do with friction. It’s that they never clearly understood what they were supposed to do, or why it would matter.",
+        "metrics": [
+          {
+            "value": "~77%",
+            "label": "of app users churn within the first 3 days if they don’t activate"
+          },
+          {
+            "value": "2–3 minutes",
+            "label": "is the typical window a new user gives a product to show its value"
+          },
+          {
+            "value": "<40%",
+            "label": "of SaaS trials convert when onboarding relies on self-discovery alone"
+          }
+        ],
+        "items": [
+          {
+            "title": "No Defined Activation Moment",
+            "copy": "Teams optimize onboarding without agreeing on what ‘activated’ means. If you don’t know what success looks like, you can’t design toward it — or measure whether you’re reaching it."
+          },
+          {
+            "title": "Onboarding Designed for the Product, Not the User",
+            "copy": "Most onboarding flows walk users through the product’s features in the order they appear in the nav — not in the order that delivers value to a first-time user who doesn’t yet understand what they’re doing."
+          },
+          {
+            "title": "Too Many Steps Before First Value",
+            "copy": "Profile completion, email verification, preference settings, tutorial videos — these add up. By the time users reach the part worth staying for, many have already left."
+          },
+          {
+            "title": "No Differentiation by User Type or Intent",
+            "copy": "Different users come to a product with different jobs to be done. A single onboarding flow that ignores that diversity will work poorly for most of them."
+          }
+        ]
+      },
+      {
+        "id": "success",
+        "label": "What Success Looks Like",
+        "title": "New Users Reach First Value Faster — and Come Back Because of It",
+        "intro": "A well-redesigned onboarding experience doesn’t just reduce drop-off at step one. It reframes the entire first session around the moment of value — and sets users up for a habit that compounds over time.",
+        "items": [
+          {
+            "title": "A Clearly Defined Activation Metric",
+            "copy": "Your team agrees on what ‘activated’ means — and you have the instrumentation to measure it accurately across new user cohorts."
+          },
+          {
+            "title": "An Onboarding Flow Mapped to Real User Intent",
+            "copy": "The first-session experience leads users to value in the fewest steps possible — removing everything that doesn’t contribute to that moment."
+          },
+          {
+            "title": "Measurably Higher Activation Rates",
+            "copy": "The percentage of new users who complete the activation sequence improves — with before/after cohort data to show the impact."
+          },
+          {
+            "title": "Better D7 and D30 Retention",
+            "copy": "Users who activate in the first session are significantly more likely to return. Improving onboarding creates downstream retention gains that compound over time."
+          },
+          {
+            "title": "Higher Trial-to-Paid Conversion",
+            "copy": "For SaaS products, a cleaner path to value means more trial users reach the moment that justifies paying — before their trial expires."
+          },
+          {
+            "title": "A Repeatable Onboarding Optimization Process",
+            "copy": "Your team has a framework for ongoing testing — so onboarding improvements continue as the product evolves, rather than becoming stale after the first sprint."
+          }
+        ]
+      },
+      {
+        "id": "uc-approach",
+        "label": "Our Approach",
+        "title": "How Goji Labs Approaches Onboarding Optimization",
+        "intro": "We start by defining activation before touching the design — because an onboarding redesign without a clear success metric is just rearranging steps.",
+        "items": [
+          {
+            "title": "Activation Definition & Analytics Review",
+            "copy": "We work with your team to define the activation moment — the specific action or outcome that predicts long-term retention — and audit your analytics to ensure you can measure it accurately."
+          },
+          {
+            "title": "Drop-Off Mapping & User Research",
+            "copy": "We identify exactly where users leave during onboarding, what they experience in the moments before they disengage, and what research reveals about why. We combine behavioral data with direct user observation."
+          },
+          {
+            "title": "Onboarding Redesign",
+            "copy": "We redesign the onboarding sequence to deliver first value as directly as possible — removing friction where it matters, adding clarity where it’s missing, and personalizing where user intent varies."
+          },
+          {
+            "title": "Prototype Validation",
+            "copy": "Before building, we validate the redesigned onboarding with real users in research sessions — confirming that the new experience actually achieves the activation moment we’re designing toward."
+          },
+          {
+            "title": "Implementation, Measurement & Iteration",
+            "copy": "We support the build, establish the measurement framework, and create a process for ongoing onboarding testing — so improvements compound rather than stop at the first sprint."
+          }
+        ]
+      },
+      {
+        "id": "outcomes",
+        "label": "Business Outcomes",
+        "title": "What Changes After a Structured Onboarding Engagement",
+        "intro": "The impact of better onboarding shows up immediately in activation rates and compounds over time through improved retention, lower support volume, and better conversion economics.",
+        "items": [
+          {
+            "title": "Higher New User Activation Rates",
+            "copy": "More new users reach the moment that makes the product worth coming back to — measurable in the cohort data within weeks of launch."
+          },
+          {
+            "title": "Improved Early Retention",
+            "copy": "D7 and D30 retention improve because users who activate in session one are fundamentally more likely to return than those who didn’t."
+          },
+          {
+            "title": "Higher Trial-to-Paid Conversion",
+            "copy": "Trial users reach the value moment before their trial expires — and are more likely to convert because they’ve actually experienced what they’re being asked to pay for."
+          },
+          {
+            "title": "Lower Support and Onboarding-Related Ticket Volume",
+            "copy": "Confused new users generate support tickets. A clearer onboarding experience reduces that volume — freeing your support team for higher-value work."
+          },
+          {
+            "title": "Better Economics Across Every Acquisition Channel",
+            "copy": "When activation improves, the return on every dollar spent on acquisition increases. The product itself becomes more efficient as a growth mechanism."
+          },
+          {
+            "title": "A Shared Team Understanding of What Activation Means",
+            "copy": "Product, marketing, and leadership align on a single activation metric — making it easier to evaluate feature decisions, campaign performance, and roadmap priorities through a common lens."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "What Is User Activation, and How Is It Different From Signing Up?",
+        "answer": "Activation is the moment a new user first experiences the core value of your product — not just completing registration. For a project management tool, it might be creating a first project with a collaborator. For a fitness app, it might be completing a first workout. Sign-up is a prerequisite; activation is the outcome that predicts whether someone will stay."
+      },
+      {
+        "question": "How Do You Define the Activation Moment for Our Product?",
+        "answer": "We look at your behavioral data to find the actions most strongly correlated with long-term retention — what users who stayed did in their first session that users who churned typically didn’t. That becomes the activation benchmark we design onboarding toward."
+      },
+      {
+        "question": "How Long Does an Onboarding Optimization Engagement Take?",
+        "answer": "An activation audit and redesign direction typically takes 2–4 weeks. Implementation and validation cycles depend on scope and your team’s build capacity. We can target a specific launch window or run a longer iterative engagement."
+      },
+      {
+        "question": "Should We Add More Onboarding Steps to Better Explain the Product?",
+        "answer": "Usually not. More steps typically means more drop-off. The goal is to remove everything between new users and the value moment — not to give them more to read or click through. Explanation is often better delivered in context, at the moment it’s relevant, than upfront."
+      },
+      {
+        "question": "What if We Have Multiple User Types With Different Goals?",
+        "answer": "We account for that explicitly. If your users arrive with meaningfully different jobs to be done, we design differentiated onboarding paths — or identify the single activation moment that works across segments — rather than forcing everyone through one flow."
+      },
+      {
+        "question": "We Already Have a Product Tour. Isn’t That Onboarding?",
+        "answer": "A product tour is one onboarding mechanism — and often a weak one. Most users skip walkthroughs. We focus on what actually drives activation: getting users to the first meaningful action as quickly as possible, with the right framing, rather than narrating a feature set."
+      },
+      {
+        "question": "Can You Help if We’re Redesigning the Product at the Same Time?",
+        "answer": "Yes. We can scope onboarding optimization as part of a broader product redesign or as a focused sprint that runs in parallel. The two inform each other — what we learn in onboarding research often has implications for the broader product experience."
+      },
+      {
+        "question": "How Do We Know if an Onboarding Change Actually Worked?",
+        "answer": "We define success metrics before any design work begins — typically activation rate, D7 retention, and (for SaaS) trial-to-paid conversion. We establish baseline measurements and measure against them after each change, so results are attributable, not assumed."
+      }
+    ]
+  }
+}

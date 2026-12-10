@@ -1,0 +1,114 @@
+.hero {
+  padding-top: calc(var(--section-space) + 16px);
+  color: var(--hero-text);
+  text-align: center;
+}
+.hero h1 {
+  width: min(800px, calc(100% - 2 * var(--home-gutter)));
+  margin-inline: auto;
+  font: 500 64px/1.2 var(--display);
+  letter-spacing: var(--hero-title-tracking);
+}
+.hero h1 span { color: var(--nav-accent); }
+.collage, .cubes { position: relative; width: 100%; }
+.collage { max-width: 1440px; margin-inline: auto; }
+.collage img, .cubes img { display: block; width: 100%; height: auto; }
+.collage canvas, .cubes canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .collage canvas[data-ready], .cubes canvas[data-ready] { opacity: 1; }
+  .collage canvas[data-ready] + img, .cubes canvas[data-ready] + img { visibility: hidden; }
+}
+
+.section, .join { padding-block: var(--section-space); }
+.section :is(h2, h3), .overview h2 { color: var(--hero-text); }
+.section > h2 { max-width: 700px; }
+.section p { color: var(--nav-muted); }
+.columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+.overview { padding-block: var(--section-space) 40px; background: var(--paper); }
+.overview .columns { min-height: 540px; }
+.overview h2 { font-size: 32px; }
+.overview img { align-self: end; width: 100%; height: auto; }
+.jobLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hero-cta-gap);
+  padding: var(--hero-cta-padding);
+  background: #000;
+  color: #fff;
+  font: 500 var(--hero-cta-size)/1.3 var(--display);
+}
+.jobLink svg { flex-shrink: 0; }
+.jobLink:is(:hover, :focus-visible) { background: var(--nav-accent); }
+.overview .jobLink { margin-top: var(--section-gap); }
+
+.teamPhoto, .principles, .perks, .gallery { margin-top: var(--section-gap); }
+.teamPhoto { width: 100%; height: auto; }
+.principles h3 { font-size: 24px; letter-spacing: .4px; }
+.principles p { margin-top: 16px; }
+.perksIntro { max-width: 650px; margin-top: 32px; }
+.perks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.perks li {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 40px;
+  padding: 32px;
+  background: var(--paper);
+  font: 500 20px/1.4 var(--display);
+}
+
+.join { background: var(--nav-accent); color: #fff; }
+.joinFrame {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 16px;
+  padding: 17px 0 17px 40px;
+}
+.joinFrame::before, .joinFrame::after {
+  position: absolute;
+  inset-inline: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #fff, transparent);
+  content: "";
+}
+.joinFrame::before { top: 0; }
+.joinFrame::after { bottom: 0; }
+.joinCopy { display: grid; justify-items: start; gap: 32px; padding-block: 40px; }
+.joinCopy h2 { color: var(--paper); }
+.joinCopy .jobLink { border: 1px solid #fff; background: transparent; }
+.joinCopy .jobLink:is(:hover, :focus-visible) { background: #fff; color: var(--hero-text); }
+
+.gallery, .photoPairs, .photoPairs > div { display: grid; align-items: start; gap: 8px; }
+.gallery { grid-template-columns: minmax(0, 1fr) 31.69%; }
+.photoPairs > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.photoPairs > div:first-child { grid-template-columns: 37.65% minmax(0, 1fr); }
+.gallery img { width: 100%; height: auto; }
+
+@media (max-width: 781px) {
+  .hero { padding-top: calc(var(--section-space) + 8px); }
+  .hero h1 { font-size: 32px; }
+  .columns, .joinFrame { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .overview { padding-bottom: 32px; }
+  .overview .columns { min-height: auto; }
+  .overview h2, .principles h3 { font-size: 20px; }
+  .principles p { margin-top: 8px; }
+  .perksIntro { margin-top: 24px; }
+  .perks { gap: 8px; }
+  .perks li { gap: 32px; padding: 24px; font-size: 16px; }
+  .joinFrame { padding: 9px 0; }
+  .joinCopy { gap: 24px; padding: 32px 0 32px 32px; }
+  .gallery, .photoPairs, .photoPairs > div, .photoPairs > div:first-child { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+@media (min-width: 650px) and (max-width: 768px) {
+  .perks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 520px) and (max-width: 649px) {
+  .perks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 519px) {
+  .perks { grid-template-columns: minmax(0, 1fr); }
+}

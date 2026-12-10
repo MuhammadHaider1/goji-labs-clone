@@ -1,0 +1,135 @@
+.page {
+  isolation: isolate;
+  background-color: #fff;
+}
+
+.page::before {
+  position: fixed;
+  z-index: -1;
+  top: calc(50% + var(--nav-height));
+  left: 0;
+  width: 100%;
+  height: calc(100% - var(--nav-height));
+  transform: translateY(-50%);
+  background: url("/home/body-bg_v3.webp") no-repeat center / cover;
+  pointer-events: none;
+  content: "";
+}
+
+.inner {
+  width: min(1200px, calc(100% - 2 * var(--home-gutter)));
+  margin-inline: auto;
+}
+
+.hero {
+  --section-gap: 80px;
+  padding-block: var(--section-space) 80px;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 59fr) minmax(0, 41fr);
+  gap: 16px;
+}
+
+.copy { max-width: 670px; }
+.copy h1 {
+  font: 500 64px/1.2 var(--display);
+  letter-spacing: var(--hero-title-tracking);
+  overflow-wrap: break-word;
+}
+.copy h1 span { color: var(--nav-accent); }
+.copy p { margin-top: 32px; color: var(--nav-muted); }
+
+.withMedia { background: #fff; }
+.withMedia .intro { align-items: center; }
+.withMedia .copy { max-width: 650px; color: var(--hero-text); }
+.reel { background: #000; }
+.reel video, .withMedia video { display: block; width: 100%; height: auto; }
+
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  min-height: 250px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  padding: 32px;
+}
+.card::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  transform: translateY(101%);
+  background: #000;
+  transition: transform .4s ease-in-out;
+  content: "";
+}
+.card h2 {
+  flex: 0 0 40%;
+  color: var(--hero-text);
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: normal;
+}
+.cardCopy { color: var(--nav-muted); }
+.action {
+  max-height: 0;
+  overflow: hidden;
+  padding-top: 32px;
+  opacity: 0;
+  transition: max-height .4s, opacity .3s;
+}
+.action span {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid currentColor;
+  padding: 8px 12px;
+  font: 500 18px/1.3 var(--display);
+}
+.card:is(:hover, :focus-visible)::before { transform: none; }
+.card:is(:hover, :focus-visible) h2 { background: var(--metal); background-clip: text; color: transparent; }
+.card:is(:hover, :focus-visible) .cardCopy { color: var(--silver); }
+.card:is(:hover, :focus-visible) .action { max-height: 100px; color: #fff; opacity: 1; }
+
+.tile {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  height: 100%;
+  min-height: 323px;
+  border: 0;
+  background: var(--paper);
+}
+.tile h2 { flex: none; max-width: min(386px, 100%); letter-spacing: .96px; }
+.tile .cardCopy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 16px; }
+.tile .action { margin-top: auto; }
+.tile .action span { border: 0; padding: 0; }
+.tile .action span:hover { color: var(--nav-accent); }
+.tile .action svg { width: 28px; height: 28px; }
+
+@media (max-width: 781px) {
+  .hero { --section-gap: 72px; padding-bottom: 64px; }
+  .intro { display: block; }
+  .withMedia { --section-gap: 64px; }
+  .withMedia .intro { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .copy h1 { font-size: 32px; }
+  .copy p { margin-top: 24px; }
+  .card { flex-direction: column; align-items: start; justify-content: center; gap: 16px; padding: 24px; }
+  .card h2 { flex: none; font-size: 20px; }
+  .action { padding-top: 24px; }
+  .action span { font-size: 16px; }
+  .tile { min-height: 250px; }
+  .tile .cardCopy { gap: 8px; }
+}
+
+@media (hover: none) {
+  :where(.card:not(.tile)) .action { max-height: none; color: var(--dark-line); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card::before, .action { transition: none; }
+}

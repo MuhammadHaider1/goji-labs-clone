@@ -1,0 +1,36 @@
+.article {
+  width: min(1200px, calc(100% - 2 * var(--home-gutter)));
+  margin-inline: auto;
+  padding-block: var(--section-space);
+  color: var(--hero-text);
+}
+.back { display: inline-flex; align-items: center; gap: 10px; color: var(--nav-muted); font: 500 16px/1.3 var(--display); }
+.back:hover { color: var(--nav-accent); }
+.header h1 { max-width: 1000px; margin: 32px 0 var(--section-gap); font: 500 64px/1.15 var(--display); letter-spacing: var(--hero-title-tracking); overflow-wrap: break-word; }
+.categories, .byline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.byline { margin-top: 16px; color: var(--dark-line); font-size: 16px; }
+.byline span::before { content: "·"; padding-right: 8px; }
+.cover { width: 100%; height: auto; max-height: 560px; margin-top: 32px; object-fit: cover; }
+.prose { max-width: 780px; margin: var(--section-gap) auto; font-size: 18px; line-height: 1.65; overflow-wrap: anywhere; }
+.prose :where(p, ul, ol, blockquote, figure, table, dl, pre) { margin-block: 1.2em; }
+.prose :where(h2, h3, h4, h5, h6) { margin: 1.4em 0 .45em; scroll-margin-top: 90px; font: 500 28px/1.2 var(--display); }
+.prose h2 { font-size: 36px; }
+.prose :where(h4, h5, h6) { font-size: 22px; }
+.prose a { color: #ab2940; text-decoration: underline; text-underline-offset: .15em; }
+.prose ul, .prose ol { padding-left: 1.6em; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li + li { margin-top: .35em; }
+.prose blockquote { padding-left: 24px; border-left: 3px solid var(--nav-accent); }
+.prose :where(img, figure) { max-width: 100%; height: auto; }
+.prose figcaption { margin-top: 8px; color: var(--nav-muted); font-size: 14px; }
+.prose pre { max-width: 100%; overflow-x: auto; padding: 16px; background: var(--paper); }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; }
+.prose :where(th, td) { min-width: 8em; border: 1px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; }
+.prose th { background: var(--paper); }
+@media (max-width: 781px) {
+  .header h1 { font-size: 32px; }
+  .prose { font-size: 16px; }
+  .prose h2 { font-size: 28px; }
+  .prose h3 { font-size: 22px; }
+}
