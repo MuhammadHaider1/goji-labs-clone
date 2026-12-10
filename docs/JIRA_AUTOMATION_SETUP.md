@@ -4,17 +4,17 @@ A labeled Jira issue or a manual dispatch can change production. Enable the rule
 
 ## 1. Configure GitHub and Vercel
 
-In **Settings → Secrets and variables → Actions → Repository secrets**, create these five secrets for the OpenAI setup:
+In **Settings → Secrets and variables → Actions → Repository secrets**, add one model key and the four Jira and Vercel settings below:
 
 | Repository secret | Value |
 | --- | --- |
-| `OPENAI_API_KEY` | OpenAI API key with access to `gpt-4.1`. |
+| `GROQ_API_KEY`, `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` | Groq (`openai/gpt-oss-120b`), OpenAI (`gpt-4.1`) or Anthropic (`claude-sonnet-4-6`), respectively. |
 | `JIRA_BASE_URL` | Jira Cloud site URL, e.g. `https://your-team.atlassian.net`. |
 | `JIRA_USER_EMAIL` | Email of the Atlassian account used to post comments. |
 | `JIRA_API_TOKEN` | API token for that account. It needs **Browse projects** and **Add comments** on the target issues. For a scoped token, use `https://api.atlassian.com/ex/jira/<cloud-id>` as the base URL and grant the comment-write scope. |
 | `VERCEL_LIVE_URL` | Production URL: `https://gojilabsreplica.vercel.app`. |
 
-`ANTHROPIC_API_KEY` is optional: use a key with access to `claude-sonnet-4-6` as an alternative or secondary provider. The default OpenAI setup needs no Anthropic key.
+With only `GROQ_API_KEY`, both OpenCode and the direct API fallback call Groq; no OpenAI account is needed. If multiple keys are configured, the order is OpenAI, Anthropic, then Groq.
 
 Enable GitHub Actions and confirm repository/organization rules permit this workflow's `contents: write` token to push to `main`. A rule requiring a pull request or disallowing the bot's push will stop publication. In Vercel, connect the GitHub repository, select `main` as the production branch, and verify Git deployments from the bot author are permitted. No Vercel API token is used.
 

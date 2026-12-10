@@ -86,13 +86,13 @@ function openCodePatch(temp, provider, task) {
 async function complete(provider, system, user, maxTokens) {
   const messages = [{ role: 'user', content: user }];
   let text;
-  if (provider.name === 'openai') {
-    const response = await post('https://api.openai.com/v1/chat/completions', {
+  if (provider.chatCompletionsUrl) {
+    const response = await post(provider.chatCompletionsUrl, {
       Authorization: `Bearer ${env[provider.key]}`,
     }, {
       model: provider.model, messages: [{ role: 'system', content: system }, ...messages],
       max_completion_tokens: maxTokens,
-    }, 'OpenAI');
+    }, provider.name);
     const choice = (await response.json()).choices?.[0];
     if (choice?.finish_reason === 'stop') text = choice.message?.content;
   } else {
@@ -166,10 +166,14 @@ async function generate() {
   const task = JSON.stringify({ issue_key: key, summary, description: env.ISSUE_DESCRIPTION ?? '' });
   if (git(['status', '--porcelain'])) throw new Error('A clean checkout is required.');
   const providers = [
-    { name: 'openai', key: 'OPENAI_API_KEY', model: 'gpt-4.1' },
+    { name: 'openai', key: 'OPENAI_API_KEY', model: 'gpt-4.1',
+      chatCompletionsUrl: 'https://api.openai.com/v1/chat/completions' },
     { name: 'anthropic', key: 'ANTHROPIC_API_KEY', model: 'claude-sonnet-4-6' },
+    { name: 'groq', key: 'GROQ_API_KEY', model: 'openai/gpt-oss-120b',
+      chatCompletionsUrl: 'https://api.groq.com/openai/v1/chat/completions' },
   ].filter(provider => env[provider.key]);
-  if (!providers.length) throw new Error('Configure OPENAI_API_KEY or ANTHROPIC_API_KEY.');
+  if (!providers.length) throw new Error('Configure OPENAI_API_KEY, ANTHROPIC_API_KEY or GROQ_API_KEY.');
+  console.log(`OpenCode model: ${providers[0].name}/${providers[0].model}`);
 
   const temp = mkdtempSync(join(env.RUNNER_TEMP || tmpdir(), 'jira-agent-'));
   try {
