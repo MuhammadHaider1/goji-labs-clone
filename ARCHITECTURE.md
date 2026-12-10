@@ -2,13 +2,20 @@
 
 The root layout provides the sticky Navbar and skip link. Each route owns its `main` landmark. The homepage includes the showreel, results, work, client logos, services, technologies, awards, partner reviews, booking CTA and footer. Pages are grouped by site section in `src/app/`.
 
-## Project structure
+## GitHub repository and production deployment
+
+The [MuhammadHaider1/goji-labs-clone](https://github.com/MuhammadHaider1/goji-labs-clone) repository contains one Next.js app. `src/` holds the application code, `public/` holds the assets served by the app, and the dependency lockfile and build configuration are at the repository root.
+
+`main` is the production branch. The connected Vercel project, `h-a1/gojilabs_replica`, builds from the repository root and publishes production releases at **<https://gojilabsreplica.vercel.app>**.
+
+## Repository structure
 
 ```text
 public/
 ├── brand/goji-labs.webp        Header mark and wordmark, one lockup
 ├── fonts/                      Switzer and Clash Display variable WOFF2 files
 ├── home/                       Homepage artwork, logos, portraits and Rive assets
+├── templates/                  Template library artwork, video and animated examples
 ├── about/, blog/, case-studies/, guides/, industries/, use-cases/   Section artwork
 └── media/                      Videos and posters
 src/
