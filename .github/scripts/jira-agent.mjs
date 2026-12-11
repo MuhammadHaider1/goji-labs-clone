@@ -1,7 +1,10 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { request as httpsRequest } from 'node:https';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { text as readText } from 'node:stream/consumers';
+import { setTimeout as delay } from 'node:timers/promises';
 import { stripVTControlCharacters } from 'node:util';
 
 const env = process.env;
@@ -42,43 +45,43 @@ function unfence(text) {
 }
 
 async function post(url, headers, body, service) {
-  // Gateways and provider tiers answer 429 under short bursts; retry those and transient 5xx before giving up.
-  for (let attempt = 1; ; attempt++) {
-    const response = await fetch(url, {
-      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(1_200_000),
-      headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body),
-    });
-    if (response.ok) return response;
-    const retryable = response.status === 429 || response.status === 500 || response.status === 503;
-    if (!retryable || attempt >= 4) throw new Error(`${service} returned HTTP ${response.status}.`);
-    const retryAfter = Number(response.headers.get('retry-after'));
-    const wait = Number.isFinite(retryAfter) && retryAfter > 0
-      ? Math.min(retryAfter, 45) * 1000 : attempt * 5000;
-    console.warn(`${service} HTTP ${response.status}; retrying in ${Math.round(wait / 1000)}s.`);
-    await new Promise(resolve => setTimeout(resolve, wait));
+  const payload = Buffer.from(JSON.stringify(body));
+  const started = Date.now();
+  // Native HTTPS has no independent five-minute wait limit for response headers.
+  // One deadline covers the connection, response body and any status-code retries.
+  const signal = AbortSignal.timeout(20 * 60_000);
+  const options = { method: 'POST', signal, headers: {
+    'Content-Type': 'application/json', 'Content-Length': payload.length, ...headers,
+  } };
+  try {
+    for (let attempt = 1; ; attempt++) {
+      const response = await new Promise((resolve, reject) => {
+        const request = httpsRequest(url, options, resolve);
+        request.on('error', reject);
+        request.end(payload);
+      });
+      const status = response.statusCode;
+      if (status >= 200 && status < 300) return await readText(response);
+      response.destroy();
+      if (![429, 500, 503].includes(status) || attempt >= 4) throw new Error(`HTTP ${status}`);
+      const retryAfter = Number(response.headers['retry-after']);
+      const wait = Number.isFinite(retryAfter) && retryAfter > 0
+        ? Math.min(retryAfter, 45) * 1000 : attempt * 5000;
+      console.warn(`${service} HTTP ${status}; retrying in ${Math.round(wait / 1000)}s.`);
+      await delay(wait, undefined, { signal });
+    }
+  } catch (error) {
+    const reason = signal.aborted ? '20-minute deadline exceeded' : error.code ?? error.message;
+    throw new Error(`${service} POST failed after ${Math.round((Date.now() - started) / 1000)}s: ${reason}.`, { cause: error });
   }
 }
-
-// AgentRouter validates the calling client, not just the API key: anything that
-// does not look like an allow-listed coding agent gets 401 "unauthorized client
-// detected". These are the fingerprint headers its Roo Code client sends.
-const clientHeaders = {
-  'User-Agent': 'RooCode/3.53.0',
-  'X-Title': 'Roo Code',
-  'HTTP-Referer': 'https://github.com/RooVetGit/Roo-Cline',
-  'X-Stainless-OS': 'Linux',
-  'X-Stainless-Arch': 'x64',
-  'X-Stainless-Lang': 'js',
-  'X-Stainless-Runtime': 'node',
-  'X-Stainless-Runtime-Version': 'v22.22.1',
-};
 
 async function complete(provider, system, user, maxTokens) {
   // GPT-6.2 Astra is only exposed through the Responses API; its /chat/completions
   // route answers 400 for this model.
   const response = await post(provider.responsesUrl, {
     Authorization: `Bearer ${env[provider.key]}`,
-    ...provider.headers,
+    'User-Agent': 'goji-labs-jira-agent/1.0',
   }, {
     model: provider.model,
     instructions: system,
@@ -88,7 +91,12 @@ async function complete(provider, system, user, maxTokens) {
     max_output_tokens: maxTokens,
     ...(provider.reasoningEffort ? { reasoning: { effort: provider.reasoningEffort } } : {}),
   }, provider.name);
-  const reply = await response.json();
+  let reply;
+  try {
+    reply = JSON.parse(response);
+  } catch {
+    throw new Error(`${provider.name} returned invalid JSON.`);
+  }
   if (reply.status !== 'completed') {
     throw new Error(`Incomplete model response (${reply.status ?? 'unknown status'}).`);
   }
@@ -235,27 +243,16 @@ async function generate() {
   }
   const task = JSON.stringify({ issue_key: key, summary, description: env.ISSUE_DESCRIPTION ?? '' });
   if (git(['status', '--porcelain'])) throw new Error('A clean checkout is required.');
-  const providers = [
-    { name: 'agentrouter', key: 'AGENTROUTER_API_KEY', model: env.AGENTROUTER_MODEL ?? 'gpt-6.2-astra',
-      responsesUrl: 'https://agentrouter.org/v1/responses',
-      headers: clientHeaders,
-      reasoningEffort: env.AGENTROUTER_REASONING_EFFORT || undefined },
-  ].filter(provider => env[provider.key]);
-  if (!providers.length) throw new Error('Configure AGENTROUTER_API_KEY.');
+  if (!env.AGENTROUTER_API_KEY) throw new Error('Configure AGENTROUTER_API_KEY.');
+  const provider = {
+    name: 'agentrouter', key: 'AGENTROUTER_API_KEY', model: env.AGENTROUTER_MODEL ?? 'gpt-6.2-astra',
+    responsesUrl: 'https://agentrouter.org/v1/responses', reasoningEffort: env.AGENTROUTER_REASONING_EFFORT,
+  };
 
   const temp = mkdtempSync(join(env.RUNNER_TEMP || tmpdir(), 'jira-agent-'));
   try {
-    let proposal;
-    for (const provider of providers) {
-      console.log(`Agent model: ${provider.name}/${provider.model}`);
-      try {
-        proposal = await apiPlan(provider, task);
-        break;
-      } catch (failure) {
-        console.warn(`${provider.name} failed: ${failure.message.split('\n')[0]}`);
-      }
-    }
-    if (!proposal) throw new Error('No provider returned a complete proposal.');
+    console.log(`Agent model: ${provider.name}/${provider.model}`);
+    const proposal = await apiPlan(provider, task);
     applyPlan(proposal, join(temp, 'candidate.index'));
   } finally {
     rmSync(temp, { recursive: true, force: true });
