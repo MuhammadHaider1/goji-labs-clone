@@ -4,7 +4,16 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import booking from "@/app/(contact)/book-a-call/booking.module.css";
 import styles from "../accounts.module.css";
 
-type Operation = "signup" | "login" | "verify-email" | "forgot-password" | "reset-password" | "change-password" | "logout";
+type Operation = "signup" | "login" | "google" | "verify-email" | "forgot-password" | "reset-password" | "change-password" | "logout";
+
+export function GoogleSignIn() {
+  return (
+    <>
+      <AuthForm operation="google" label="Continue with Google" />
+      <p className={styles.divider}>or continue with email</p>
+    </>
+  );
+}
 
 export default function AuthForm({ operation, label, children }: { operation: Operation; label: string; children?: ReactNode }) {
   const [pending, setPending] = useState(false);
@@ -44,8 +53,8 @@ export default function AuthForm({ operation, label, children }: { operation: Op
     <form className={booking.form} method="post" action={`/api/auth/${operation}`} onSubmit={submit} aria-busy={pending}>
       {children}
       {feedback && <p role={feedback.error ? "alert" : "status"}>{feedback.text}</p>}
-      <button className={booking.submitButton} type="submit" disabled={pending}>
-        {pending ? "Please wait…" : label}<span aria-hidden="true">→</span>
+      <button className={operation === "google" ? styles.googleButton : booking.submitButton} type="submit" disabled={pending}>
+        {pending ? "Please wait…" : label}{operation !== "google" && <span aria-hidden="true">→</span>}
       </button>
       {operation === "verify-email" && <button className={styles.secondary} type="submit" value="resend" formNoValidate disabled={pending}>Resend code</button>}
     </form>
