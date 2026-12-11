@@ -1,10 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
-import { request as httpsRequest } from 'node:https';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { text as readText } from 'node:stream/consumers';
-import { setTimeout as delay } from 'node:timers/promises';
 import { stripVTControlCharacters } from 'node:util';
 
 const env = process.env;
@@ -45,79 +42,55 @@ function unfence(text) {
 }
 
 async function post(url, headers, body, service) {
-  const payload = Buffer.from(JSON.stringify(body));
-  const started = Date.now();
-  // Native HTTPS has no independent five-minute wait limit for response headers.
-  // One deadline covers the connection, response body and any status-code retries.
-  const signal = AbortSignal.timeout(20 * 60_000);
-  const options = { method: 'POST', signal, headers: {
-    'Content-Type': 'application/json', 'Content-Length': payload.length, ...headers,
-  } };
-  try {
-    for (let attempt = 1; ; attempt++) {
-      const response = await new Promise((resolve, reject) => {
-        const request = httpsRequest(url, options, resolve);
-        request.on('error', reject);
-        request.end(payload);
-      });
-      const status = response.statusCode;
-      if (status >= 200 && status < 300) return await readText(response);
-      response.destroy();
-      if (![429, 500, 503].includes(status) || attempt >= 4) throw new Error(`HTTP ${status}`);
-      const retryAfter = Number(response.headers['retry-after']);
-      const wait = Number.isFinite(retryAfter) && retryAfter > 0
-        ? Math.min(retryAfter, 45) * 1000 : attempt * 5000;
-      console.warn(`${service} HTTP ${status}; retrying in ${Math.round(wait / 1000)}s.`);
-      await delay(wait, undefined, { signal });
-    }
-  } catch (error) {
-    const reason = signal.aborted ? '20-minute deadline exceeded' : error.code ?? error.message;
-    throw new Error(`${service} POST failed after ${Math.round((Date.now() - started) / 1000)}s: ${reason}.`, { cause: error });
+  // Provider free tiers answer 429 under short bursts; retry those and transient 5xx before giving up.
+  for (let attempt = 1; ; attempt++) {
+    const response = await fetch(url, {
+      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(120_000),
+      headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body),
+    });
+    if (response.ok) return response;
+    const retryable = response.status === 429 || response.status === 500 || response.status === 503;
+    if (!retryable || attempt >= 4) throw new Error(`${service} returned HTTP ${response.status}.`);
+    const retryAfter = Number(response.headers.get('retry-after'));
+    const wait = Number.isFinite(retryAfter) && retryAfter > 0
+      ? Math.min(retryAfter, 45) * 1000 : attempt * 5000;
+    console.warn(`${service} HTTP ${response.status}; retrying in ${Math.round(wait / 1000)}s.`);
+    await new Promise(resolve => setTimeout(resolve, wait));
   }
 }
 
 async function complete(provider, system, user, maxTokens) {
-  // GPT-6.2 Astra is only exposed through the Responses API; its /chat/completions
-  // route answers 400 for this model.
-  const response = await post(provider.responsesUrl, {
-    Authorization: `Bearer ${env[provider.key]}`,
-    'User-Agent': 'goji-labs-jira-agent/1.0',
-  }, {
-    model: provider.model,
-    instructions: system,
-    input: user,
-    // Reasoning tokens are billed and counted against this cap, so the budget
-    // must leave room for the JSON plan on top of the hidden reasoning.
-    max_output_tokens: maxTokens,
-    ...(provider.reasoningEffort ? { reasoning: { effort: provider.reasoningEffort } } : {}),
-  }, provider.name);
-  let reply;
-  try {
-    reply = JSON.parse(response);
-  } catch {
-    throw new Error(`${provider.name} returned invalid JSON.`);
+  const messages = [{ role: 'user', content: user }];
+  let text;
+  if (provider.chatCompletionsUrl) {
+    const response = await post(provider.chatCompletionsUrl, {
+      Authorization: `Bearer ${env[provider.key]}`,
+    }, {
+      model: provider.model, messages: [{ role: 'system', content: system }, ...messages],
+      max_completion_tokens: maxTokens,
+    }, provider.name);
+    const choice = (await response.json()).choices?.[0];
+    if (choice?.finish_reason === 'stop') text = choice.message?.content;
+  } else {
+    const response = await post('https://api.anthropic.com/v1/messages', {
+      'x-api-key': env[provider.key], 'anthropic-version': '2023-06-01',
+    }, { model: provider.model, system, messages, max_tokens: maxTokens }, 'Anthropic');
+    const reply = await response.json();
+    if (reply.stop_reason === 'end_turn') {
+      text = reply.content?.filter(part => part.type === 'text').map(part => part.text).join('');
+    }
   }
-  if (reply.status !== 'completed') {
-    throw new Error(`Incomplete model response (${reply.status ?? 'unknown status'}).`);
-  }
-  const text = (reply.output ?? [])
-    .filter(item => item.type === 'message')
-    .flatMap(item => item.content ?? [])
-    .filter(part => part.type === 'output_text')
-    .map(part => part.text)
-    .join('');
-  if (!text.trim()) throw new Error('Incomplete model response.');
+  if (typeof text !== 'string' || !text.trim()) throw new Error('Incomplete model response.');
   return unfence(text);
 }
 
 async function apiPlan(provider, task) {
   // Let the provider request relevant files rather than sending the whole site (including large catalogs).
   const paths = new Set(git(['ls-files', '-z', '--', 'src/']).split('\0').filter(Boolean));
-  console.log('Selecting source files for the task.');
   const selection = await complete(provider, `${rules}\nSelect the existing source needed for
 this task from the manifest. Return only a JSON array of {"path":"src/..."} objects. For large files,
 specify inclusive 1-based startLine and endLine. Select at most 120,000 characters of source.`,
-  `${task}\nSource manifest:\n${[...paths].join('\n')}`, 8192);
+  `${task}\nSource manifest:\n${[...paths].join('\n')}`, 2048);
   const picked = selectionArray(selection);
   const sources = [];
   let size = 0;
@@ -134,8 +107,7 @@ specify inclusive 1-based startLine and endLine. Select at most 120,000 characte
     if (size > 120_000 || content.includes('\0')) throw new Error('Selected context is too large or binary.');
     sources.push({ path, startLine, content });
   }
-  console.log(`Writing an edit plan from ${sources.length} excerpt(s), ${size} characters of source.`);
-  return complete(provider, `${rules}\n${planFormat}`, `${task}\nSource excerpts:\n${JSON.stringify(sources)}`, 32768);
+  return complete(provider, `${rules}\n${planFormat}`, `${task}\nSource excerpts:\n${JSON.stringify(sources)}`, 8192);
 }
 
 function selectionArray(text) {
@@ -243,16 +215,30 @@ async function generate() {
   }
   const task = JSON.stringify({ issue_key: key, summary, description: env.ISSUE_DESCRIPTION ?? '' });
   if (git(['status', '--porcelain'])) throw new Error('A clean checkout is required.');
-  if (!env.AGENTROUTER_API_KEY) throw new Error('Configure AGENTROUTER_API_KEY.');
-  const provider = {
-    name: 'agentrouter', key: 'AGENTROUTER_API_KEY', model: env.AGENTROUTER_MODEL ?? 'gpt-6.2-astra',
-    responsesUrl: 'https://agentrouter.org/v1/responses', reasoningEffort: env.AGENTROUTER_REASONING_EFFORT,
-  };
+  const providers = [
+    { name: 'google', key: 'GOOGLE_API_KEY', model: env.GOOGLE_MODEL ?? 'gemini-3.5-flash',
+      chatCompletionsUrl: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions' },
+    { name: 'anthropic', key: 'ANTHROPIC_API_KEY', model: 'claude-sonnet-4-6' },
+    { name: 'openai', key: 'OPENAI_API_KEY', model: 'gpt-4.1',
+      chatCompletionsUrl: 'https://api.openai.com/v1/chat/completions' },
+    { name: 'groq', key: 'GROQ_API_KEY', model: 'openai/gpt-oss-120b',
+      chatCompletionsUrl: 'https://api.groq.com/openai/v1/chat/completions' },
+  ].filter(provider => env[provider.key]);
+  if (!providers.length) throw new Error('Configure GOOGLE_API_KEY, ANTHROPIC_API_KEY, OPENAI_API_KEY or GROQ_API_KEY.');
 
   const temp = mkdtempSync(join(env.RUNNER_TEMP || tmpdir(), 'jira-agent-'));
   try {
-    console.log(`Agent model: ${provider.name}/${provider.model}`);
-    const proposal = await apiPlan(provider, task);
+    let proposal;
+    for (const provider of providers) {
+      console.log(`Agent model: ${provider.name}/${provider.model}`);
+      try {
+        proposal = await apiPlan(provider, task);
+        break;
+      } catch (failure) {
+        console.warn(`${provider.name} failed: ${failure.message.split('\n')[0]}`);
+      }
+    }
+    if (!proposal) throw new Error('No provider returned a complete proposal.');
     applyPlan(proposal, join(temp, 'candidate.index'));
   } finally {
     rmSync(temp, { recursive: true, force: true });

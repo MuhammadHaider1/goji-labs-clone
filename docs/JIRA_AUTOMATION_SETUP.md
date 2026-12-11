@@ -8,19 +8,15 @@ In **Settings → Secrets and variables → Actions → Repository secrets**, ad
 
 | Repository secret | Value |
 | --- | --- |
-| `AGENTROUTER_API_KEY` | AgentRouter API key (OpenAI-compatible gateway). The agent uses `gpt-6.2-astra`; override the model with `AGENTROUTER_MODEL` and optionally set `AGENTROUTER_REASONING_EFFORT` (`low`, `medium`, `high`) if the gateway forwards it. |
+| `GOOGLE_API_KEY`, `GROQ_API_KEY`, `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` | Google Gemini (`gemini-3.5-flash`, override with `GOOGLE_MODEL`), Groq (`openai/gpt-oss-120b`), OpenAI (`gpt-4.1`) or Anthropic (`claude-sonnet-4-6`), respectively. |
 | `JIRA_BASE_URL` | Jira Cloud site URL, e.g. `https://your-team.atlassian.net`. |
 | `JIRA_USER_EMAIL` | Email of the Atlassian account used to post comments. |
 | `JIRA_API_TOKEN` | API token for that account. It needs **Browse projects** and **Add comments** on the target issues. For a scoped token, use `https://api.atlassian.com/ex/jira/<cloud-id>` as the base URL and select the classic `write:jira-work` scope. If using granular scopes, grant the full set listed under [Add comment](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-comments/#api-rest-api-3-issue-issueidorkey-comment-post); `write:comment:jira` alone is insufficient. |
 | `VERCEL_LIVE_URL` | Production URL: `https://gojilabsreplica.vercel.app`. |
 
-The runner needs access to AgentRouter's Responses API (`/v1/responses`) as `goji-labs-jira-agent/1.0`. An HTTP 401 means the gateway rejected the credentials or the client. `gpt-6.2-astra` uses up to 8192 output tokens for file selection and 32768 for the edit plan, including reasoning tokens.
-
-Each POST has a **20-minute deadline**, including reading the body and retrying HTTP 429, 500 or 503. The script uses Node's native HTTPS client so a plan can take more than five minutes to send its first response header. The GitHub Actions job has a separate **90-minute limit**. If a connection drops, the log records the elapsed time and transport error; the script does not replay an unconfirmed POST. A failed plan stops publication and the workflow reports the outcome to Jira.
+The agent calls one provider over HTTPS; a key alone is enough. If several are configured the order is Google, Anthropic, OpenAI, then Groq, and the first one that returns a usable edit plan wins. A Claude or Gemini subscription in a browser is not usable here: Actions needs an API key, not a signed-in session.
 
 Enable GitHub Actions and confirm repository/organization rules permit this workflow's `contents: write` token to push to `main`. A rule requiring a pull request or disallowing the bot's push will stop publication. In Vercel, connect the GitHub repository, select `main` as the production branch, and verify Git deployments from the bot author are permitted. No Vercel API token is used.
-
-The job runs on a **self-hosted runner** labelled `goji-labs` (`runs-on: [self-hosted, goji-labs]`), not on GitHub-hosted runners: AgentRouter's WAF answers GitHub's datacenter IPs with a captcha page instead of the API. Install `actions-runner` on a trusted machine, register it to this repository with the `goji-labs` label, and keep it running as a service so it survives reboots. That machine must be online when a ticket fires — queued jobs wait for it, and a long outage can drop the run. It receives the repository secrets and executes the repository's code, so do not share it with untrusted workflows.
 
 ## 2. Create the Jira Cloud Automation rule
 
