@@ -45,7 +45,7 @@ async function post(url, headers, body, service) {
   // Gateways and provider tiers answer 429 under short bursts; retry those and transient 5xx before giving up.
   for (let attempt = 1; ; attempt++) {
     const response = await fetch(url, {
-      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(300_000),
+      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(900_000),
       headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body),
     });
     if (response.ok) return response;
@@ -105,6 +105,7 @@ async function complete(provider, system, user, maxTokens) {
 async function apiPlan(provider, task) {
   // Let the provider request relevant files rather than sending the whole site (including large catalogs).
   const paths = new Set(git(['ls-files', '-z', '--', 'src/']).split('\0').filter(Boolean));
+  console.log('Selecting source files for the task.');
   const selection = await complete(provider, `${rules}\nSelect the existing source needed for
 this task from the manifest. Return only a JSON array of {"path":"src/..."} objects. For large files,
 specify inclusive 1-based startLine and endLine. Select at most 120,000 characters of source.`,
@@ -125,6 +126,7 @@ specify inclusive 1-based startLine and endLine. Select at most 120,000 characte
     if (size > 120_000 || content.includes('\0')) throw new Error('Selected context is too large or binary.');
     sources.push({ path, startLine, content });
   }
+  console.log(`Writing an edit plan from ${sources.length} excerpt(s), ${size} characters of source.`);
   return complete(provider, `${rules}\n${planFormat}`, `${task}\nSource excerpts:\n${JSON.stringify(sources)}`, 32768);
 }
 
