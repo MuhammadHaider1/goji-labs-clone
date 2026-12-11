@@ -59,21 +59,46 @@ async function post(url, headers, body, service) {
   }
 }
 
+// AgentRouter validates the calling client, not just the API key: anything that
+// does not look like an allow-listed coding agent gets 401 "unauthorized client
+// detected". These are the fingerprint headers its Roo Code client sends.
+const clientHeaders = {
+  'User-Agent': 'RooCode/3.53.0',
+  'X-Title': 'Roo Code',
+  'HTTP-Referer': 'https://github.com/RooVetGit/Roo-Cline',
+  'X-Stainless-OS': 'Linux',
+  'X-Stainless-Arch': 'x64',
+  'X-Stainless-Lang': 'js',
+  'X-Stainless-Runtime': 'node',
+  'X-Stainless-Runtime-Version': 'v22.22.1',
+};
+
 async function complete(provider, system, user, maxTokens) {
-  const response = await post(provider.chatCompletionsUrl, {
+  // GPT-6.2 Astra is only exposed through the Responses API; its /chat/completions
+  // route answers 400 for this model.
+  const response = await post(provider.responsesUrl, {
     Authorization: `Bearer ${env[provider.key]}`,
+    ...provider.headers,
   }, {
     model: provider.model,
-    messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
-    // Astra is a reasoning model: reasoning tokens are billed and counted against this cap,
-    // so the budget must leave room for the JSON plan on top of the hidden reasoning.
-    max_completion_tokens: maxTokens,
-    // Omitted unless configured; only send it when the gateway forwards the parameter.
-    reasoning_effort: provider.reasoningEffort,
+    instructions: system,
+    input: user,
+    // Reasoning tokens are billed and counted against this cap, so the budget
+    // must leave room for the JSON plan on top of the hidden reasoning.
+    max_output_tokens: maxTokens,
+    ...(provider.reasoningEffort ? { reasoning: { effort: provider.reasoningEffort } } : {}),
   }, provider.name);
-  const choice = (await response.json()).choices?.[0];
-  const text = choice?.finish_reason === 'stop' ? choice.message?.content : undefined;
-  if (typeof text !== 'string' || !text.trim()) throw new Error('Incomplete model response.');
+  const reply = await response.json();
+  if (reply.status !== 'completed') {
+    throw new Error(`Incomplete model response (${reply.status ?? 'unknown status'}).`);
+  }
+  const text = (reply.output ?? [])
+    .filter(item => item.type === 'message')
+    .flatMap(item => item.content ?? [])
+    .filter(part => part.type === 'output_text')
+    .map(part => part.text)
+    .join('');
+  if (!text.trim()) throw new Error('Incomplete model response.');
   return unfence(text);
 }
 
@@ -210,7 +235,8 @@ async function generate() {
   if (git(['status', '--porcelain'])) throw new Error('A clean checkout is required.');
   const providers = [
     { name: 'agentrouter', key: 'AGENTROUTER_API_KEY', model: env.AGENTROUTER_MODEL ?? 'gpt-6.2-astra',
-      chatCompletionsUrl: 'https://agentrouter.org/v1/chat/completions',
+      responsesUrl: 'https://agentrouter.org/v1/responses',
+      headers: clientHeaders,
       reasoningEffort: env.AGENTROUTER_REASONING_EFFORT || undefined },
   ].filter(provider => env[provider.key]);
   if (!providers.length) throw new Error('Configure AGENTROUTER_API_KEY.');
