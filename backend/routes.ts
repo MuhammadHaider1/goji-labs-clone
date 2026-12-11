@@ -85,6 +85,7 @@ export async function POST(request: Request, context: Context) {
         return navigate(data?.user.emailVerified ? "/account" : "/verify-email");
       }
       case "google": {
+        if (!config.googleEnabled) return message("Google sign-in is unavailable here. Please continue with email.", 404);
         const { data, error } = await auth.signIn.social({
           provider: "google",
           callbackURL: new URL("/api/auth/google/callback", config.origin).href,

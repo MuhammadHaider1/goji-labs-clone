@@ -9,7 +9,12 @@ export function authConfig() {
   const secret = process.env.NEON_AUTH_COOKIE_SECRET;
   const origin = process.env.AUTH_APP_ORIGIN;
   if (!baseUrl || !URL.canParse(baseUrl) || !secret || secret.length < 32 || !origin || !URL.canParse(origin)) return null;
-  return { baseUrl, cookies: { secret }, origin: new URL(origin).origin };
+  return {
+    baseUrl,
+    cookies: { secret },
+    origin: new URL(origin).origin,
+    googleEnabled: process.env.AUTH_GOOGLE_ENABLED === "true",
+  };
 }
 
 export function authServer(config: NonNullable<ReturnType<typeof authConfig>>) {
