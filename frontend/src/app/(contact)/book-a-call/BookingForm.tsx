@@ -213,7 +213,7 @@ export default function BookingForm({ countries, inline = false }: { countries: 
         <div className={inline ? undefined : styles.actions}>
           {!inline && <p ref={noteRef} className={styles.note}>No hard bid quote, and no obligation to proceed.<br />We discuss scope before any proposal.</p>}
           <div className={styles.submit}>
-            <button type="submit" disabled={status === "sending"}>
+            <button className={styles.submitButton} type="submit" disabled={status === "sending"}>
               {status === "sending" ? "Sending…" : "Submit"}{inline ? <Arrow /> : <span aria-hidden="true">→</span>}
             </button>
           </div>

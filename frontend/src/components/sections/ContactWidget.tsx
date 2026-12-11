@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import useSplitFormPage from "@/components/layout/useSplitFormPage";
 import { getChatReply, type ChatReply, type ChatStudy } from "@/data/chatReplies";
 import { bookingCta, contactEmail } from "@/data/gojiData";
 import { emailFormAction, sendFormEmail } from "@/lib/formEmail";
@@ -18,7 +18,7 @@ function CloseIcon() {
 }
 
 export default function ContactWidget({ studies }: { studies: readonly ChatStudy[] }) {
-  const onBookingPage = usePathname() === bookingCta.href;
+  const onFormPage = useSplitFormPage();
   const panel = useRef<HTMLDialogElement>(null);
   const launcher = useRef<HTMLButtonElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -51,8 +51,8 @@ export default function ContactWidget({ studies }: { studies: readonly ChatStudy
   }, [messages, view]);
 
   useEffect(() => {
-    if (onBookingPage) panel.current?.close();
-  }, [onBookingPage]);
+    if (onFormPage) panel.current?.close();
+  }, [onFormPage]);
 
   function openPanel() {
     const dialog = panel.current;
@@ -99,7 +99,7 @@ export default function ContactWidget({ studies }: { studies: readonly ChatStudy
   }
 
   return (
-    <aside className={styles.widget} aria-label="Contact Goji Labs" hidden={onBookingPage}>
+    <aside className={styles.widget} aria-label="Contact Goji Labs" hidden={onFormPage}>
       {view === "greeting" && (
         <div className={styles.greeting}>
           <Image className={styles.portrait} src="/home/phil.webp" alt="" width={40} height={40} unoptimized />

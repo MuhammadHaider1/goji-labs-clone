@@ -152,7 +152,7 @@
 }
 .card[data-more] .actions::before { opacity: 1; }
 .note { align-self: stretch; align-content: center; color: var(--nav-muted); font-size: var(--fine-size); line-height: 1.4286; }
-.submit button {
+.submitButton {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -164,13 +164,13 @@
   touch-action: manipulation;
   transition: background-color .3s;
 }
-.submit button span { width: 1em; transition: transform .3s; }
-.submit button:focus-visible { outline: 2px solid var(--nav-accent); outline-offset: 3px; }
-.submit button:active { filter: brightness(.88); }
-.submit button:disabled { cursor: wait; opacity: .7; }
+.submitButton span { width: 1em; transition: transform .3s; }
+.submitButton:focus-visible { outline: 2px solid var(--nav-accent); outline-offset: 3px; }
+.submitButton:active { filter: brightness(.88); }
+.submitButton:disabled { cursor: wait; opacity: .7; }
 @media (hover: hover) {
-  .submit button:hover { background: #000; }
-  .submit button:hover span { transform: translateX(4px); }
+  .submitButton:hover { background: #000; }
+  .submitButton:hover span { transform: translateX(4px); }
 }
 @container (max-width: 519px) {
   .actions { grid-template-columns: 1fr; row-gap: 14px; }
@@ -234,8 +234,8 @@
   .row { gap: 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .control, .actions::before, .submit button, .submit button span { transition: none; }
-  .submit button:hover span { transform: none; }
+  .control, .actions::before, .submitButton, .submitButton span { transition: none; }
+  .submitButton:hover span { transform: none; }
 }
 
 .inline {

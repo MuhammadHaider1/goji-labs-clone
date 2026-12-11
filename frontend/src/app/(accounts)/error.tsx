@@ -1,11 +1,12 @@
 "use client";
 
+import booking from "@/app/(contact)/book-a-call/booking.module.css";
+import AccountScreen from "./_components/AccountScreen";
+
 export default function AccountError({ retry }: { retry: () => void }) {
   return (
-    <>
-      <h1>Couldn’t load your account</h1>
-      <p>The account service is temporarily unavailable.</p>
-      <button type="button" onClick={retry}>Try again</button>
-    </>
+    <AccountScreen title="Couldn’t load your account" description="The account service is temporarily unavailable.">
+      <button className={booking.submitButton} type="button" onClick={retry}>Try again</button>
+    </AccountScreen>
   );
 }

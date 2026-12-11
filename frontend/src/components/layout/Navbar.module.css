@@ -17,21 +17,21 @@
   border-radius: var(--nav-radius);
 }
 
-.header[data-booking] {
+.header[data-dark] {
   --nav-bg: #000;
   --nav-text: #fff;
   --nav-muted: #c7c4c4;
   --nav-border: 1px solid #383636;
 }
 
-.header[data-booking] .cta:not(:hover) {
+.header[data-dark] .cta:not(:hover) {
   background: var(--nav-text);
   color: var(--nav-bg);
 }
 
-.header[data-booking] .iconButton {
+.header[data-dark] .iconButton {
   border-color: #514f4f;
-  color: #514f4f;
+  color: var(--nav-text);
 }
 
 .header :where(a, button):focus-visible {

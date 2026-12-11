@@ -31,7 +31,9 @@ Open [http://localhost:3000](http://localhost:3000). The booking and newsletter 
 
 ### Preview and production
 
-Use separate Neon branches, origins and cookie secrets in each Vercel environment. Use a **stable branch alias** for the preview origin, register it with Neon, and use only test accounts there. Run the branch configuration above again for the production branch and its exact HTTPS origin. Under **Settings → Better Auth**, configure and test a verified SMTP sender for *Goji Labs Replica* and disable localhost on production. Account emails use this sender, never FormSubmit. [Neon production checklist](https://neon.com/docs/auth/production-checklist).
+The [live demo](https://gojilabsreplica.vercel.app/login) uses Neon's shared, rate-limited email sender for signup codes and password resets. Account emails come from Neon, not the booking form's FormSubmit service.
+
+Use separate Neon branches, origins and cookie secrets in each Vercel environment. Register a **stable branch alias** for Preview and use only test accounts there. Configure the deployed branch with its exact HTTPS origin and disable localhost. For a public launch beyond the demo, configure and test a verified SMTP sender under **Settings → Better Auth**. [Neon production checklist](https://neon.com/docs/auth/production-checklist).
 
 Set the three variables in Vercel **before building** and redeploy after changing them. Without them the account screens explain that accounts are unavailable. On a configured preview, confirm signup/verification/resend, sign-in after refresh, direct access to both private pages, logout, and password change/reset using two independent browser sessions. Check that old sessions, the old password and a used or expired reset link are rejected.
 

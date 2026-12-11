@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ComponentProps, type Dispatch, type SetStateAction } from "react";
-import { bookingCta, navigation, type NavGroup, type NavItem, type NavLink } from "@/data/gojiData";
+import { navigation, type NavGroup, type NavItem, type NavLink } from "@/data/gojiData";
+import useSplitFormPage from "./useSplitFormPage";
 import styles from "./Navbar.module.css";
 
 const desktopQuery = "(min-width: 783px)";
@@ -17,7 +18,7 @@ function isActive(item: NavItem, pathname: string) {
   return links.some(({ href }) => pathname === href || (href !== "/about" && pathname.startsWith(`${href}/`)));
 }
 
-function Brand({ pathname, onNavigate }: PathProps & { onNavigate?: () => void }) {
+function Brand({ pathname, dark, onNavigate }: PathProps & { dark: boolean; onNavigate?: () => void }) {
   return (
     <Link
       href="/"
@@ -26,7 +27,7 @@ function Brand({ pathname, onNavigate }: PathProps & { onNavigate?: () => void }
       aria-current={pathname === "/" ? "page" : undefined}
       onNavigate={onNavigate}
     >
-      <Image src={pathname === bookingCta.href ? "/brand/goji-labs-contrast.webp" : "/brand/goji-labs.webp"} width={140} height={30} alt="Goji Labs" loading="eager" unoptimized />
+      <Image src={dark ? "/brand/goji-labs-contrast.webp" : "/brand/goji-labs.webp"} width={140} height={30} alt="Goji Labs" loading="eager" unoptimized />
     </Link>
   );
 }
@@ -179,7 +180,7 @@ function DesktopNav({ pathname }: PathProps) {
   );
 }
 
-function MobileNav({ pathname, cta }: PathProps & { cta: NavLink }) {
+function MobileNav({ pathname, cta, dark }: PathProps & { cta: NavLink; dark: boolean }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [expandedGroup, setExpandedGroup] = useState<GroupId | null>(null);
@@ -230,7 +231,7 @@ function MobileNav({ pathname, cta }: PathProps & { cta: NavLink }) {
       >
         <div className={styles.drawerHeader}>
           <div className={styles.bar}>
-            <Brand pathname={pathname} onNavigate={closeDrawer} />
+            <Brand pathname={pathname} dark={dark} onNavigate={closeDrawer} />
             <button type="button" className={styles.iconButton} aria-label="Close navigation" onClick={closeDrawer}>
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
                 <path d="m13.06 12 6.47-6.47-1.06-1.06L12 10.94 5.53 4.47 4.47 5.53 10.94 12l-6.47 6.47 1.06 1.06L12 13.06l6.47 6.47 1.06-1.06L13.06 12Z" />
@@ -264,6 +265,7 @@ const accountLink: NavLink = { label: "My account", href: "/account" };
 
 export default function Navbar() {
   const pathname = usePathname();
+  const dark = useSplitFormPage();
   const [signedIn, setSignedIn] = useState(false);
 
   useEffect(() => {
@@ -289,14 +291,14 @@ export default function Navbar() {
   const accountCta = signedIn ? accountLink : loginLink;
 
   return (
-    <header className={styles.header} data-booking={pathname === bookingCta.href || undefined}>
+    <header className={styles.header} data-dark={dark || undefined}>
       <div className={styles.bar}>
-        <Brand pathname={pathname} />
+        <Brand pathname={pathname} dark={dark} />
         <DesktopNav key={`desktop:${pathname}`} pathname={pathname} />
         <RouteLink link={accountCta} pathname={pathname} className={styles.cta} prefetch={false}>
           <Arrow />
         </RouteLink>
-        <MobileNav key={`mobile:${pathname}`} pathname={pathname} cta={accountCta} />
+        <MobileNav key={`mobile:${pathname}`} pathname={pathname} cta={accountCta} dark={dark} />
       </div>
     </header>
   );

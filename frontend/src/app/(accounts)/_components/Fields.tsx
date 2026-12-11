@@ -1,25 +1,39 @@
 import Link from "next/link";
+import type { ComponentProps, ReactNode } from "react";
+import booking from "@/app/(contact)/book-a-call/booking.module.css";
 import styles from "../accounts.module.css";
 
+type FieldProps = ComponentProps<"input"> & { name: string; label: string; children?: ReactNode };
+
+export function AccountField({ name, label, children, ...input }: FieldProps) {
+  return (
+    <div className={booking.field}>
+      <div className={styles.fieldHeading}>
+        <label htmlFor={name}>{label}</label>
+        {children}
+      </div>
+      <div className={booking.control}><input {...input} id={name} name={name} required /></div>
+    </div>
+  );
+}
+
 export function EmailField() {
-  return <label>Email address<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>;
+  return <AccountField label="Email address" name="email" type="email" autoComplete="email" maxLength={254} />;
 }
 
 export function CurrentPasswordField({ name, label }: { name: "password" | "currentPassword"; label: string }) {
   return (
-    <div className={styles.passwordField}>
-      <label htmlFor={name}>{label}</label>
+    <AccountField label={label} name={name} type="password" autoComplete="current-password" maxLength={128}>
       <Link href="/forgot-password">Forgot password?</Link>
-      <input id={name} name={name} type="password" autoComplete="current-password" maxLength={128} required />
-    </div>
+    </AccountField>
   );
 }
 
 export function NewPasswordFields() {
   return (
     <>
-      <label>New password (8–128 characters)<input name="newPassword" type="password" autoComplete="new-password" minLength={8} maxLength={128} required /></label>
-      <label>Confirm new password<input name="confirmation" type="password" autoComplete="new-password" minLength={8} maxLength={128} required /></label>
+      <AccountField label="New password (8–128 characters)" name="newPassword" type="password" autoComplete="new-password" minLength={8} maxLength={128} />
+      <AccountField label="Confirm new password" name="confirmation" type="password" autoComplete="new-password" minLength={8} maxLength={128} />
     </>
   );
 }

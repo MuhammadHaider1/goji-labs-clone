@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent, type ReactNode } from "react";
+import booking from "@/app/(contact)/book-a-call/booking.module.css";
 import styles from "../accounts.module.css";
 
 type Operation = "signup" | "login" | "verify-email" | "forgot-password" | "reset-password" | "change-password" | "logout";
@@ -40,10 +41,12 @@ export default function AuthForm({ operation, label, children }: { operation: Op
   }
 
   return (
-    <form method="post" action={`/api/auth/${operation}`} onSubmit={submit} aria-busy={pending}>
+    <form className={booking.form} method="post" action={`/api/auth/${operation}`} onSubmit={submit} aria-busy={pending}>
       {children}
       {feedback && <p role={feedback.error ? "alert" : "status"}>{feedback.text}</p>}
-      <button type="submit" disabled={pending}>{pending ? "Please wait…" : label}</button>
+      <button className={booking.submitButton} type="submit" disabled={pending}>
+        {pending ? "Please wait…" : label}<span aria-hidden="true">→</span>
+      </button>
       {operation === "verify-email" && <button className={styles.secondary} type="submit" value="resend" formNoValidate disabled={pending}>Resend code</button>}
     </form>
   );
