@@ -45,7 +45,7 @@ async function post(url, headers, body, service) {
   // Gateways and provider tiers answer 429 under short bursts; retry those and transient 5xx before giving up.
   for (let attempt = 1; ; attempt++) {
     const response = await fetch(url, {
-      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(900_000),
+      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(1_200_000),
       headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body),
     });
     if (response.ok) return response;
