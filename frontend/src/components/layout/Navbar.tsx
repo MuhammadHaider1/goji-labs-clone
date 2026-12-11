@@ -259,7 +259,7 @@ function MobileNav({ pathname, cta }: PathProps & { cta: NavLink }) {
   );
 }
 
-const loginLink: NavLink = { label: "Log in", href: "/login" };
+const loginLink: NavLink = { label: "Log in / Sign up", href: "/login" };
 const accountLink: NavLink = { label: "My account", href: "/account" };
 
 export default function Navbar() {

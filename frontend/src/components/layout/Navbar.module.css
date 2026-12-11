@@ -279,12 +279,23 @@
   }
 
   .bar {
+    gap: var(--space-2);
     min-height: 0;
     padding-block: var(--space-4);
   }
 
-  .desktopNav,
+  .brand {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
   .cta {
+    margin-inline-start: auto;
+    padding-block: var(--space-2);
+  }
+
+  .desktopNav,
+  .cta .arrow {
     display: none;
   }
 
