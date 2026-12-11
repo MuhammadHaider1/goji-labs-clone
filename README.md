@@ -6,7 +6,7 @@ This project recreates the Goji Labs agency website in Next.js 16 (App Router), 
 
 ## Run locally
 
-Use Node.js 24 LTS and npm. No `.env` file is required to run the app.
+Use Node.js 24 LTS and npm. Run commands at the repository root. Public pages work without an `.env` file.
 
 ```sh
 git clone https://github.com/MuhammadHaider1/goji-labs-clone.git
@@ -15,7 +15,25 @@ npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The booking and newsletter forms send submissions through FormSubmit, including during local development. The recipient is set by `contactEmail` in [`src/data/gojiData.ts`](src/data/gojiData.ts).
+Open [http://localhost:3000](http://localhost:3000). The booking and newsletter forms send submissions through FormSubmit, including during local development. Their recipient is set by `contactEmail` in [`frontend/src/data/gojiData.ts`](frontend/src/data/gojiData.ts). Account forms have a separate backend.
+
+## Enable accounts
+
+1. In an owned Neon project, enable **Managed Better Auth** on a **development** Postgres branch. Neon creates and migrates `neon_auth` (users, credential hashes, sessions and verification records). The app calls the managed service; it doesn't need a database owner password or a second users table.
+2. Authenticate the Neon CLI as the project owner. Configure signup verification, OTP delivery, session revocation after reset, the app name and the trusted origin for **that branch**:
+
+   ```sh
+   bash backend/configure-auth.sh PROJECT_ID BRANCH_ID http://localhost:3000
+   ```
+
+3. Copy [`frontend/.env.example`](frontend/.env.example) to `frontend/.env.local`. Set `NEON_AUTH_BASE_URL` to that branch's **Auth URL** (not the SQL connection string), generate `NEON_AUTH_COOKIE_SECRET` with `openssl rand -hex 32`, and set `AUTH_APP_ORIGIN` to the exact application origin. Restart the app. All three settings are server-only.
+4. The navbar now links to `/login` or `/account` on desktop and mobile. Signup sends a six-digit code; `/verify-email` can resend it. `/forgot-password` sends a single-use link to `/reset-password`. `/account/security` requires the current password and signs out other sessions. Booking stays public at `/book-a-call`.
+
+### Preview and production
+
+Use separate Neon branches, origins and cookie secrets in each Vercel environment. Use a **stable branch alias** for the preview origin, register it with Neon, and use only test accounts there. Run the branch configuration above again for the production branch and its exact HTTPS origin. Under **Settings → Better Auth**, configure and test a verified SMTP sender for *Goji Labs Replica* and disable localhost on production. Account emails use this sender, never FormSubmit. [Neon production checklist](https://neon.com/docs/auth/production-checklist).
+
+Set the three variables in Vercel **before building** and redeploy after changing them. Without them the account screens explain that accounts are unavailable. On a configured preview, confirm signup/verification/resend, sign-in after refresh, direct access to both private pages, logout, and password change/reset using two independent browser sessions. Check that old sessions, the old password and a used or expired reset link are rejected.
 
 ## Check and build
 
@@ -28,11 +46,12 @@ Open [http://localhost:3000](http://localhost:3000). The booking and newsletter 
 
 ## Where to make changes
 
-- **Pages and articles:** [`src/app/`](src/app/) groups routes by section. For example, the case-study archive lives under `src/app/(work)/case-studies/` and appears at `/case-studies`.
-- **Shared UI:** [`src/components/`](src/components/) contains the navigation, homepage sections, carousels, and forms. Component styles use CSS Modules alongside Tailwind CSS 4.
-- **Content:** Edit [`homeContent.ts`](src/data/homeContent.ts) for featured projects and homepage copy, [`gojiData.ts`](src/data/gojiData.ts) for navigation and footer links, or [`src/data/work/`](src/data/work/) for the case-study catalog and search data.
-- **Design and media:** [`src/styles/tokens.css`](src/styles/tokens.css) defines shared colors, type, and spacing. [`public/`](public/) holds fonts, images, videos, and Rive animations.
+- **Pages and articles:** [`frontend/src/app/`](frontend/src/app/) groups routes by section, including `(accounts)/` for account screens.
+- **Account backend:** [`backend/`](backend/) contains the server-only Neon integration, fresh session checks and account operations. A thin Next.js route mounts them at `/api/auth/*` on the same origin.
+- **Shared UI:** [`frontend/src/components/`](frontend/src/components/) contains the navigation, homepage sections, carousels, and forms. Component styles use CSS Modules alongside Tailwind CSS 4.
+- **Content:** Edit [`homeContent.ts`](frontend/src/data/homeContent.ts) for featured projects and homepage copy, [`gojiData.ts`](frontend/src/data/gojiData.ts) for navigation and footer links, or [`frontend/src/data/work/`](frontend/src/data/work/) for the case-study catalog and search data.
+- **Design and media:** [`frontend/src/styles/tokens.css`](frontend/src/styles/tokens.css) defines shared colors, type, and spacing. [`frontend/public/`](frontend/public/) holds fonts, images, videos, and Rive animations.
 
 ## Deployment
 
-Vercel deploys the repository's `main` branch to the live demo. See the [architecture guide](ARCHITECTURE.md) for the route map and component details, or the [Jira automation guide](docs/JIRA_AUTOMATION_SETUP.md) for the optional GitHub Actions workflow that turns labeled issues into tested changes.
+Vercel deploys `main` as one project from the repository root. [`vercel.json`](vercel.json) routes the site to a single Next.js service in `frontend/`, which bundles the `backend/` workspace. See the [architecture guide](ARCHITECTURE.md) and [Jira automation guide](docs/JIRA_AUTOMATION_SETUP.md).

@@ -1,18 +1,18 @@
 # Goji Labs · Homepage replica
 
-The root layout provides the sticky Navbar and skip link. Each route owns its `main` landmark. The homepage includes the showreel, results, work, client logos, services, technologies, awards, partner reviews, booking CTA and footer. Pages are grouped by site section in `src/app/`.
+The root layout provides the sticky Navbar and skip link. Each route owns its `main` landmark. The homepage includes the showreel, results, work, client logos, services, technologies, awards, partner reviews, booking CTA and footer. All `src/` and `public/` paths below are relative to `frontend/`.
 
 ## GitHub repository and production deployment
 
-The [MuhammadHaider1/goji-labs-clone](https://github.com/MuhammadHaider1/goji-labs-clone) repository contains one Next.js app. `src/` holds the application code, `public/` holds the assets served by the app, and the dependency lockfile and build configuration are at the repository root.
+The [MuhammadHaider1/goji-labs-clone](https://github.com/MuhammadHaider1/goji-labs-clone) repository has two npm workspaces. `frontend/` contains the Next.js app and assets; `backend/` contains the server-only account API and database-backed session checks. Both share the root lockfile and deploy together.
 
-`main` is the production branch. The connected Vercel project, `h-a1/gojilabs_replica`, builds from the repository root and publishes production releases at **<https://gojilabsreplica.vercel.app>**.
+`main` is the production branch. The connected Vercel project, `h-a1/gojilabs_replica`, reads `vercel.json` at the repository root, builds the Next.js service in `frontend/` and publishes at **<https://gojilabsreplica.vercel.app>**.
 
 ### Automated Jira → GitHub Actions → model → Vercel loop
 
 Creating an issue labeled `ai-agent` makes Jira Automation send a `jira-task` repository dispatch to [the workflow](.github/workflows/jira-auto-deploy.yml). A manual Actions run accepts the same issue key, summary and description. Runs queue against `main`, so each task starts from the latest production source.
 
-[The agent](.github/scripts/jira-agent.mjs) asks the configured provider (Google Gemini, Anthropic, OpenAI or Groq) for a JSON edit plan — exact-match string edits plus whole-file writes — and turns that plan into a diff itself, so the model never writes Git headers or hunk coordinates. Git resolves the result in a private index, and only regular files under `src/` can reach the checkout. The prompt keeps sections in `src/components/sections/`, uses the theme tokens, requires internal links and preserves the existing motion unless the issue requests otherwise.
+[The agent](.github/scripts/jira-agent.mjs) asks the configured provider (Google Gemini, Anthropic, OpenAI or Groq) for a JSON edit plan — exact-match string edits plus whole-file writes — and turns that plan into a diff itself, so the model never writes Git headers or hunk coordinates. Git resolves the result in a private index, and only regular files under `frontend/src/` can reach the checkout. The prompt keeps sections in `frontend/src/components/sections/`, uses the theme tokens, requires internal links and preserves the existing motion unless the issue requests otherwise.
 
 Actions exports the staged tree to a disposable Node 20 build with no network or credentials. Route type generation, `tsc --noEmit` and the production build must pass before the bot commits and pushes the tested source. A no-op makes no commit; a concurrent update to `main` rejects a stale push. Vercel's Git integration picks up a successful push. Jira gets the Actions run link and the pushed SHA, changed paths and production URL, or a failure notice with the build log excerpt. A retry of the same run recognizes its published commit. See [Jira automation setup](docs/JIRA_AUTOMATION_SETUP.md) for credentials, webhook JSON and a manual test.
 
@@ -39,6 +39,8 @@ src/
 │   ├── (work)/case-studies/    Archive, [slug]/ details and _components/
 │   ├── (company)/              about/ (including faq/), blog/, careers/ and guides/
 │   ├── (contact)/              book-a-call/ (including thank-you/) and contact/
+│   ├── (accounts)/             Login, signup, verification, recovery and private account pages
+│   ├── api/auth/[...path]/     Same-origin route for the backend workspace
 │   └── (resources)/            Locations, press, templates, policy and social links
 ├── components/
 │   ├── layout/
@@ -73,7 +75,7 @@ src/
 └── styles/tokens.css           Theme values, component tokens and Tailwind theme mappings
 ```
 
-At the root, `package.json` and `package-lock.json` define the dependencies and scripts. `next.config.ts`, `postcss.config.mjs`, `eslint.config.mjs` and `tsconfig.json` configure Next.js, Tailwind CSS v4, ESLint and strict TypeScript. Next generates `next-env.d.ts` for its framework types. `@/` imports resolve to `src/`.
+The root `package.json` exposes the workspace scripts; ESLint and the lockfile are also at the root. `frontend/next.config.ts`, `frontend/postcss.config.mjs` and `frontend/tsconfig.json` configure Next.js, Tailwind CSS v4 and strict TypeScript. Next generates `frontend/next-env.d.ts`. `@/` imports resolve to `frontend/src/`.
 
 In `src/app/(company)/guides/`, `guideArchive.json` holds the ordered cards and category memberships. `[slug]/guideArticles.json` holds the article text, contents links, and metadata. Blog and Guides share the category picker and newsletter form in `src/app/(company)/_components/`.
 
@@ -113,9 +115,9 @@ The supplied header measurement is **61px, white, Switzer**. The three-bar SVG i
 | Dropdown tiles | `--nav-menu-width`, `--nav-tile-gap`, `--nav-tile-border`, `--nav-arrow-border`, `--nav-shadow` | 1280px grid, 16px tile padding, 40px text/icon gap; `#E3E1E1` tiles with 32px `#C7C4C4` arrow boxes. Hover inverts the tile to white on black. |
 | Mobile controls | `--nav-toggle-padding`, `--nav-icon-size`, `--nav-muted`, `--nav-drawer-header-height` | 24px menu glyph with 5px × 10px padding and a 1px rule; `#696767` child links; 80px masthead in the open menu |
 
-`<Navbar />` takes no props. Its desktop row distributes the home lockup, main navigation, and **Get Started ↗** across the available width with `space-between`. At **783px** and wider, hovering Services, Verticals, or Company opens a full-width panel below the header. The panel has 32px vertical padding and four tile columns; from 783–1280px it uses two columns and 12px side insets. Work is a direct link.
+The Navbar shows **Log in** or **My account** using a private session-status request, leaving public marketing pages statically renderable. At **783px** and wider, hovering Services, Verticals, or Company opens a full-width panel below the header. The panel has 32px vertical padding and four tile columns; from 783–1280px it uses two columns and 12px side insets. Work is a direct link.
 
-Below 783px the closed bar has 16px block padding around the logo and hamburger. The hamburger opens a full-screen native `dialog` with the same logo, a close button, the four menu entries, and **Book a call** as the final row. Only one group expands at a time. The link list scrolls independently; the modal traps focus and locks page scrolling.
+Below 783px the closed bar has 16px block padding around the logo and hamburger. The hamburger opens a full-screen native `dialog` with the same logo, a close button, the four menu entries, and the account CTA as the final row. Only one group expands at a time. The link list scrolls independently; the modal traps focus and locks page scrolling.
 
 Group labels retain their own URLs. Activation opens a collapsed group, and activating an open label follows its link. Space toggles the focused group; Tab reaches its children. On desktop, Escape, outside clicks, and leaving the group dismiss the panel (pointer exit preserves keyboard focus inside). Escape restores focus to the owning link when focus was in the navigation. Closing the mobile dialog resets its groups and restores focus to the opener. Both views expose `aria-controls` and `aria-expanded`, reset on route or breakpoint changes, and respect reduced motion.
 
@@ -170,7 +172,7 @@ The full-bleed `<canvas class="hero-video-grid">` draws a 104 × 88px lattice wi
 | Work | `/case-studies` |
 | Verticals → `/industries` | Industries → `/industries`; Use Cases → `/use-cases` |
 | Company → `/about` | About Us → `/about`; Blog → `/blog`; Careers → `/careers`; Guides → `/guides` |
-| Get Started (desktop) / Book a call (mobile) | `bookingCta` / `mobileBookingCta` → `/book-a-call` |
+| Log in / My account (desktop and mobile) | `/login` or `/account`; `/book-a-call` remains public and linked from the footer and contact page |
 
 Parenthesized folders are Next.js route groups: `src/app/(verticals)/use-cases/[slug]/page.tsx` serves `/use-cases/:slug`. To add a use case, add its card to `use-cases/useCases.json` and its article to `use-cases/[slug]/useCaseArticles.json` in that group. Each section generates its own detail routes. The industry and service detail routes also include their original bookmark URLs; unknown slugs return 404. Exact Navbar matches receive `aria-current="page"`; the berry active state also identifies the group that owns a child route.
 

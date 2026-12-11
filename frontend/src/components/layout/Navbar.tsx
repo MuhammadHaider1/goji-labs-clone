@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ComponentProps, type Dispatch, type SetStateAction } from "react";
-import { bookingCta, mobileBookingCta, navigation, type NavGroup, type NavItem } from "@/data/gojiData";
+import { bookingCta, navigation, type NavGroup, type NavItem, type NavLink } from "@/data/gojiData";
 import styles from "./Navbar.module.css";
 
 const desktopQuery = "(min-width: 783px)";
@@ -179,7 +179,7 @@ function DesktopNav({ pathname }: PathProps) {
   );
 }
 
-function MobileNav({ pathname }: PathProps) {
+function MobileNav({ pathname, cta }: PathProps & { cta: NavLink }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [expandedGroup, setExpandedGroup] = useState<GroupId | null>(null);
@@ -248,7 +248,7 @@ function MobileNav({ pathname }: PathProps) {
               onNavigate={closeDrawer}
             />
             <li>
-              <RouteLink link={mobileBookingCta} pathname={pathname} className={styles.mobileCta} onNavigate={closeDrawer}>
+              <RouteLink link={cta} pathname={pathname} className={styles.mobileCta} onNavigate={closeDrawer} prefetch={false}>
                 <Arrow />
               </RouteLink>
             </li>
@@ -259,18 +259,44 @@ function MobileNav({ pathname }: PathProps) {
   );
 }
 
+const loginLink: NavLink = { label: "Log in", href: "/login" };
+const accountLink: NavLink = { label: "My account", href: "/account" };
+
 export default function Navbar() {
   const pathname = usePathname();
+  const [signedIn, setSignedIn] = useState(false);
+
+  useEffect(() => {
+    let request: AbortController;
+    async function updateAccountLink() {
+      request?.abort();
+      request = new AbortController();
+      try {
+        const response = await fetch("/api/auth/session", { cache: "no-store", signal: request.signal });
+        if (response.ok) setSignedIn((await response.json()).signedIn === true);
+      } catch { /* Keep the last known label while offline. The account page checks again. */ }
+    }
+    void updateAccountLink();
+    window.addEventListener("focus", updateAccountLink);
+    window.addEventListener("pageshow", updateAccountLink);
+    return () => {
+      request?.abort();
+      window.removeEventListener("focus", updateAccountLink);
+      window.removeEventListener("pageshow", updateAccountLink);
+    };
+  }, []);
+
+  const accountCta = signedIn ? accountLink : loginLink;
 
   return (
     <header className={styles.header} data-booking={pathname === bookingCta.href || undefined}>
       <div className={styles.bar}>
         <Brand pathname={pathname} />
         <DesktopNav key={`desktop:${pathname}`} pathname={pathname} />
-        <RouteLink link={bookingCta} pathname={pathname} className={styles.cta}>
+        <RouteLink link={accountCta} pathname={pathname} className={styles.cta} prefetch={false}>
           <Arrow />
         </RouteLink>
-        <MobileNav key={`mobile:${pathname}`} pathname={pathname} />
+        <MobileNav key={`mobile:${pathname}`} pathname={pathname} cta={accountCta} />
       </div>
     </header>
   );

@@ -50,7 +50,6 @@ export const footerGroups: readonly { label: string; links: readonly NavLink[] }
 ];
 
 export const bookingCta: NavLink = { label: "Get Started", href: "/book-a-call" };
-export const mobileBookingCta: NavLink = { ...bookingCta, label: "Book a call" };
 export const talkCta: NavLink = { label: "Let's Talk", href: "/contact" };
 export const contactEmail = "muhammedhaider915@gmail.com";
 export const contactPhone = { label: "+1 (213) 816-1285", href: "tel:12138161285" };
