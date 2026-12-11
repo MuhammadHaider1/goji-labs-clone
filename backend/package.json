@@ -1,0 +1,17 @@
+{
+  "name": "@goji/backend",
+  "version": "0.1.0",
+  "private": true,
+  "exports": {
+    "./auth": "./auth.ts",
+    "./routes": "./routes.ts"
+  },
+  "dependencies": {
+    "@neon/auth": "0.8.2",
+    "server-only": "0.0.1",
+    "zod": "^4.5.4"
+  },
+  "peerDependencies": {
+    "next": ">=16"
+  }
+}

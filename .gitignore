@@ -6,6 +6,8 @@ out/
 next-env.d.ts
 *.log
 .env*
+!.env.example
+.neon
 
 .DS_Store
 ._*
