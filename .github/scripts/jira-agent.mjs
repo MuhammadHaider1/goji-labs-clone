@@ -42,10 +42,10 @@ function unfence(text) {
 }
 
 async function post(url, headers, body, service) {
-  // Provider free tiers answer 429 under short bursts; retry those and transient 5xx before giving up.
+  // Gateways and provider tiers answer 429 under short bursts; retry those and transient 5xx before giving up.
   for (let attempt = 1; ; attempt++) {
     const response = await fetch(url, {
-      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(120_000),
+      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(300_000),
       headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body),
     });
     if (response.ok) return response;
@@ -60,26 +60,19 @@ async function post(url, headers, body, service) {
 }
 
 async function complete(provider, system, user, maxTokens) {
-  const messages = [{ role: 'user', content: user }];
-  let text;
-  if (provider.chatCompletionsUrl) {
-    const response = await post(provider.chatCompletionsUrl, {
-      Authorization: `Bearer ${env[provider.key]}`,
-    }, {
-      model: provider.model, messages: [{ role: 'system', content: system }, ...messages],
-      max_completion_tokens: maxTokens,
-    }, provider.name);
-    const choice = (await response.json()).choices?.[0];
-    if (choice?.finish_reason === 'stop') text = choice.message?.content;
-  } else {
-    const response = await post('https://api.anthropic.com/v1/messages', {
-      'x-api-key': env[provider.key], 'anthropic-version': '2023-06-01',
-    }, { model: provider.model, system, messages, max_tokens: maxTokens }, 'Anthropic');
-    const reply = await response.json();
-    if (reply.stop_reason === 'end_turn') {
-      text = reply.content?.filter(part => part.type === 'text').map(part => part.text).join('');
-    }
-  }
+  const response = await post(provider.chatCompletionsUrl, {
+    Authorization: `Bearer ${env[provider.key]}`,
+  }, {
+    model: provider.model,
+    messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
+    // Astra is a reasoning model: reasoning tokens are billed and counted against this cap,
+    // so the budget must leave room for the JSON plan on top of the hidden reasoning.
+    max_completion_tokens: maxTokens,
+    // Omitted unless configured; only send it when the gateway forwards the parameter.
+    reasoning_effort: provider.reasoningEffort,
+  }, provider.name);
+  const choice = (await response.json()).choices?.[0];
+  const text = choice?.finish_reason === 'stop' ? choice.message?.content : undefined;
   if (typeof text !== 'string' || !text.trim()) throw new Error('Incomplete model response.');
   return unfence(text);
 }
@@ -90,7 +83,7 @@ async function apiPlan(provider, task) {
   const selection = await complete(provider, `${rules}\nSelect the existing source needed for
 this task from the manifest. Return only a JSON array of {"path":"src/..."} objects. For large files,
 specify inclusive 1-based startLine and endLine. Select at most 120,000 characters of source.`,
-  `${task}\nSource manifest:\n${[...paths].join('\n')}`, 2048);
+  `${task}\nSource manifest:\n${[...paths].join('\n')}`, 8192);
   const picked = selectionArray(selection);
   const sources = [];
   let size = 0;
@@ -107,7 +100,7 @@ specify inclusive 1-based startLine and endLine. Select at most 120,000 characte
     if (size > 120_000 || content.includes('\0')) throw new Error('Selected context is too large or binary.');
     sources.push({ path, startLine, content });
   }
-  return complete(provider, `${rules}\n${planFormat}`, `${task}\nSource excerpts:\n${JSON.stringify(sources)}`, 8192);
+  return complete(provider, `${rules}\n${planFormat}`, `${task}\nSource excerpts:\n${JSON.stringify(sources)}`, 32768);
 }
 
 function selectionArray(text) {
@@ -216,15 +209,11 @@ async function generate() {
   const task = JSON.stringify({ issue_key: key, summary, description: env.ISSUE_DESCRIPTION ?? '' });
   if (git(['status', '--porcelain'])) throw new Error('A clean checkout is required.');
   const providers = [
-    { name: 'google', key: 'GOOGLE_API_KEY', model: env.GOOGLE_MODEL ?? 'gemini-3.5-flash',
-      chatCompletionsUrl: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions' },
-    { name: 'anthropic', key: 'ANTHROPIC_API_KEY', model: 'claude-sonnet-4-6' },
-    { name: 'openai', key: 'OPENAI_API_KEY', model: 'gpt-4.1',
-      chatCompletionsUrl: 'https://api.openai.com/v1/chat/completions' },
-    { name: 'groq', key: 'GROQ_API_KEY', model: 'openai/gpt-oss-120b',
-      chatCompletionsUrl: 'https://api.groq.com/openai/v1/chat/completions' },
+    { name: 'agentrouter', key: 'AGENTROUTER_API_KEY', model: env.AGENTROUTER_MODEL ?? 'gpt-6.2-astra',
+      chatCompletionsUrl: 'https://agentrouter.org/v1/chat/completions',
+      reasoningEffort: env.AGENTROUTER_REASONING_EFFORT || undefined },
   ].filter(provider => env[provider.key]);
-  if (!providers.length) throw new Error('Configure GOOGLE_API_KEY, ANTHROPIC_API_KEY, OPENAI_API_KEY or GROQ_API_KEY.');
+  if (!providers.length) throw new Error('Configure AGENTROUTER_API_KEY.');
 
   const temp = mkdtempSync(join(env.RUNNER_TEMP || tmpdir(), 'jira-agent-'));
   try {
