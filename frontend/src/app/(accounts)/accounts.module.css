@@ -24,6 +24,13 @@
 .card form, .card label { display: grid; gap: var(--space-2); }
 .card form { gap: var(--space-4); }
 .card label, .card dt { font-weight: var(--weight-semibold); }
+.passwordField {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
 .card input {
   width: 100%;
   padding: var(--space-3);

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { currentAccount } from "@goji/backend/auth";
 import AuthForm from "../_components/AuthForm";
-import { EmailField } from "../_components/Fields";
+import { CurrentPasswordField, EmailField } from "../_components/Fields";
 
 export const metadata = { title: "Log in" };
 
@@ -17,9 +17,8 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       <p>New here? <Link href="/signup">Sign up</Link></p>
       <AuthForm operation="login" label="Log in">
         <EmailField />
-        <label>Password<input name="password" type="password" autoComplete="current-password" maxLength={128} required /></label>
+        <CurrentPasswordField name="password" label="Password" />
       </AuthForm>
-      <Link href="/forgot-password">Forgot password?</Link>
       <Link href="/verify-email">Verify your email</Link>
     </>
   );
