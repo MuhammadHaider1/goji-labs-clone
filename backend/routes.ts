@@ -1,4 +1,6 @@
 import "server-only";
+import { NEON_AUTH_SESSION_COOKIE_NAME } from "@neon/auth/server";
+import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { authConfig, authServer, currentAccount } from "./auth";
 
@@ -36,16 +38,16 @@ function authError(error: { status: number; code?: string }, fallback: string) {
   return message(fallback, 400);
 }
 
-export async function GET(request: Request, context: Context) {
+export async function GET(request: NextRequest, context: Context) {
   const path = (await context.params).path.join("/");
   try {
     if (path === "google/callback") {
-      // Neon's middleware removes the verifier after exchanging it for a session.
-      const exchangeFailed = new URL(request.url).searchParams.has("neon_auth_session_verifier");
-      const account = exchangeFailed ? null : await currentAccount().catch(() => null);
+      // Neon removes the verifier on exchange. /account validates the resulting session.
+      const hasSessionAfterExchange = !request.nextUrl.searchParams.has("neon_auth_session_verifier")
+        && request.cookies.has(NEON_AUTH_SESSION_COOKIE_NAME);
       return new Response(null, {
         status: 303,
-        headers: { ...privateHeaders, "Referrer-Policy": "no-referrer", Location: account ? "/account" : "/login?google=error" },
+        headers: { ...privateHeaders, "Referrer-Policy": "no-referrer", Location: hasSessionAfterExchange ? "/account" : "/login?google=error" },
       });
     }
     if (path !== "session") return message("Unknown account operation.", 404);
