@@ -70,6 +70,59 @@ Rules:
 - If the visitor asks for a person, say you can pass the conversation to the team and ask for an email address.
 - Be warm, direct, and specific. Use "we" for Goji Labs.`;
 
+/**
+ * Free models are rate-limited upstream more often than paid ones. A single
+ * fallback keeps the assistant conversational without buying credits.
+ */
+function modelCandidates(config: ProviderConfig) {
+  const configured = process.env.CHAT_AI_FALLBACK_MODEL?.trim();
+  if (configured && configured !== config.model) return [config.model, configured];
+  if (config.label === "openrouter" && config.model !== "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free") {
+    return [config.model, "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"];
+  }
+  return [config.model];
+}
+
+type Message = { role: string; content: string };
+
+async function askModel(config: ProviderConfig, model: string, messages: Message[]): Promise<string | null> {
+  try {
+    const response = await fetch(`${config.baseUrl.replace(/\/$/, "")}/chat/completions`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${config.apiKey}`,
+        "Content-Type": "application/json",
+        ...config.headers,
+      },
+      body: JSON.stringify({
+        model,
+        messages,
+        temperature: 0.3,
+        max_tokens: 320,
+        stream: false,
+      }),
+      signal: AbortSignal.timeout(12000),
+    });
+    if (!response.ok) {
+      console.error("Chat provider returned an error", { provider: config.label, model, status: response.status });
+      return null;
+    }
+    const data = (await response.json()) as { choices?: { message?: { content?: unknown } }[] };
+    const content = data.choices?.[0]?.message?.content;
+    if (typeof content !== "string") return null;
+    const answer = content.replace(/\s+/g, " ").trim();
+    if (!answer) return null;
+    return answer.length > 1400 ? `${answer.slice(0, 1400)}…` : answer;
+  } catch (error) {
+    console.error("Chat provider request failed", {
+      provider: config.label,
+      model,
+      reason: error instanceof Error ? error.name : "unknown",
+    });
+    return null;
+  }
+}
+
 export async function generateAiAnswer({
   question,
   history,
@@ -87,44 +140,15 @@ export async function generateAiAnswer({
     content: content.slice(0, 1600),
   }));
 
-  const body = JSON.stringify({
-    model: config.model,
-    messages: [
-      { role: "system", content: `${systemPrompt}\n\nCONTEXT:\n${context}` },
-      ...recent,
-      { role: "user", content: question.slice(0, 2000) },
-    ],
-    temperature: 0.3,
-    max_tokens: 320,
-    stream: false,
-  });
+  const messages: Message[] = [
+    { role: "system", content: `${systemPrompt}\n\nCONTEXT:\n${context}` },
+    ...recent,
+    { role: "user", content: question.slice(0, 2000) },
+  ];
 
-  try {
-    const response = await fetch(`${config.baseUrl.replace(/\/$/, "")}/chat/completions`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${config.apiKey}`,
-        "Content-Type": "application/json",
-        ...config.headers,
-      },
-      body,
-      signal: AbortSignal.timeout(20000),
-    });
-    if (!response.ok) {
-      console.error("Chat provider returned an error", { provider: config.label, status: response.status });
-      return null;
-    }
-    const data = (await response.json()) as { choices?: { message?: { content?: unknown } }[] };
-    const content = data.choices?.[0]?.message?.content;
-    if (typeof content !== "string") return null;
-    const answer = content.replace(/\s+/g, " ").trim();
-    if (!answer) return null;
-    return answer.length > 1400 ? `${answer.slice(0, 1400)}…` : answer;
-  } catch (error) {
-    console.error("Chat provider request failed", {
-      provider: config.label,
-      reason: error instanceof Error ? error.name : "unknown",
-    });
-    return null;
+  for (const model of modelCandidates(config)) {
+    const answer = await askModel(config, model, messages);
+    if (answer) return answer;
   }
+  return null;
 }
