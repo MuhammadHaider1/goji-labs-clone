@@ -50,7 +50,7 @@ export function aiConfig(): ProviderConfig | null {
     return {
       apiKey: openrouter,
       baseUrl: "https://openrouter.ai/api/v1",
-      model: process.env.CHAT_AI_MODEL?.trim() || "meta-llama/llama-3.3-70b-instruct:free",
+      model: process.env.CHAT_AI_MODEL?.trim() || "nvidia/nemotron-3-ultra-550b-a55b:free",
       label: "openrouter",
       headers: { "HTTP-Referer": process.env.AUTH_APP_ORIGIN ?? "https://gojilabsreplica.vercel.app", "X-Title": "Goji Labs Phil" },
     };
