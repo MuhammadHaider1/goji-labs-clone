@@ -1,55 +1,5 @@
 import type { NavLink } from "./gojiData";
 
-export type CaseStudy = NavLink & {
-  media: string;
-  description: string;
-  wide: boolean;
-  metrics: readonly { value: string; copy: string }[];
-};
-
-export const caseStudies: readonly CaseStudy[] = [
-  {
-    label: "k-ID", href: "/case-studies/kid-child-safety-verification-platform", media: "k-id", wide: true,
-    description: "The World’s First Cross-Platform Solution for Safely Onboarding Children.",
-    metrics: [{ value: "$51M", copy: "Raised in Series A in 9 Months" }, { value: "1,400%", copy: "Increase in Team Growth" }],
-  },
-  {
-    label: "Valara", href: "/case-studies/valara-rental-management-software", media: "valara", wide: false,
-    description: "An All-in-One Rental Management SaaS Platform for Fleet Businesses.",
-    metrics: [{ value: "$5M", copy: "New Revenue in First 9 Months" }],
-  },
-  {
-    label: "Enterprise Insurance Carrier", href: "/case-studies/enterprise-auto-insurance-mobile-app", media: "insurance", wide: true,
-    description: "Making Insurance Engagement Exciting Through Gamification.",
-    metrics: [{ value: "15%", copy: "Average Discount Received for Drivers Earned" }, { value: "38%", copy: "Increase in Quote-to-Policy Conversion" }],
-  },
-  {
-    label: "Castability", href: "/case-studies/castability-actor-performance-app", media: "castability", wide: false,
-    description: "Revolutionizing the Actor Training Experience Through an Intuitive Mobile App.",
-    metrics: [{ value: "29%", copy: "Increase in Daily Active Users" }],
-  },
-  {
-    label: "Katzkin Automotive Leather", href: "/case-studies/katzkin-custom-automotive-ecommerce-redesign", media: "katzkin", wide: true,
-    description: "Reinventing an Automotive Interior Retailers eCommerce Experience.",
-    metrics: [{ value: "29%", copy: "Increase in Online Configuration Usage" }, { value: "20%", copy: "Increase in Lead Conversions" }],
-  },
-  {
-    label: "Fitness Pact", href: "/case-studies/fitness-pact-goal-commitment-app", media: "fitness-pact", wide: false,
-    description: "Promoting Fitness Goal Accountability Within a Playful Community.",
-    metrics: [{ value: "4.6", copy: "App Store Rating" }],
-  },
-  {
-    label: "Intterra Group", href: "/case-studies/intterra-emergency-awareness-platform", media: "intterra", wide: true,
-    description: "Powering Emergency Response in a Real-Time Mobile Portal.",
-    metrics: [{ value: "70%", copy: "Reduced Technical Debt" }, { value: "350", copy: "Agencies Supported Nationwide" }],
-  },
-  {
-    label: "KCRW", href: "/case-studies/kcrw-member-experience-platform", media: "kcrw", wide: false,
-    description: "Reimagining a Legacy Radio Station's Mobile App for the Next Generation.",
-    metrics: [{ value: "5,000", copy: "Listeners to Monthly Subscribers" }],
-  },
-];
-
 type ClientLogo = {
   label: string;
   image: string;

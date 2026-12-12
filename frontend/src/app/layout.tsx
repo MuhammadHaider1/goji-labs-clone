@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import Navbar from "@/components/layout/Navbar";
-import HomeOverlays from "@/components/sections/HomeOverlays";
+import SiteOverlays from "@/components/overlays/SiteOverlays";
 import { studyDetails } from "@/data/work/caseStudyDetails";
 import "./globals.css";
 
@@ -19,7 +19,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <Link href="#main-content" className="skip-link">Skip to content</Link>
         <Navbar />
         {children}
-        <HomeOverlays studies={chatStudies} />
+        <SiteOverlays studies={chatStudies} />
       </body>
     </html>
   );

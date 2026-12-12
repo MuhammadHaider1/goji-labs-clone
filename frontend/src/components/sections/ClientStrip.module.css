@@ -1,0 +1,28 @@
+.clientStrip {
+  composes: marquee from "../ui/Marquee.module.css";
+  --tile-gap: 16px;
+  margin-top: var(--section-gap);
+}
+.track { composes: track from "../ui/Marquee.module.css"; }
+.sequence { composes: sequence from "../ui/Marquee.module.css"; }
+.clientStrip .track { animation: none; transform: translateX(var(--logo-offset, 0px)); }
+.clientStrip .sequence { min-width: 0; justify-content: flex-start; }
+.clientStrip:has(:focus-visible) { overflow-x: auto; scrollbar-width: none; }
+.clientStrip:has(:focus-visible) .track { transform: none; }
+.clientTile { display: flex; flex: none; align-items: center; justify-content: center; width: 250px; height: 80px; background: var(--paper); }
+.clientTile[href] { padding-inline: 24px; }
+.clientLogo { position: relative; display: block; max-width: 100%; }
+.clientLogo img { width: 100%; height: 100%; transition: opacity .3s ease; }
+.clientLogo img + img { position: absolute; inset: 0; opacity: 0; }
+.clientTile:is(:hover, :focus-visible) img:first-child { opacity: 0; }
+.clientTile:is(:hover, :focus-visible) img:last-child { opacity: 1; }
+
+@media (max-width: 781px) {
+  .clientStrip { --tile-gap: 8px; }
+  .clientTile { width: 175px; height: 56px; }
+  .clientTile[href] { padding-inline: 16px; }
+  .clientLogo { transform: scale(.8); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clientLogo img { transition: none; }
+}

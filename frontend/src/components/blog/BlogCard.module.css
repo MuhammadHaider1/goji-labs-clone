@@ -1,0 +1,49 @@
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--section-gap) 40px; }
+.card { width: 100%; max-width: 373px; overflow-wrap: anywhere; }
+.card figure { margin-bottom: 12px; border: 1px solid var(--line); background: var(--paper); }
+.card figure a { display: block; overflow: hidden; }
+.card figure img { width: 100%; height: 229px; object-fit: cover; transition: transform .5s; }
+.card figure a:is(:hover, :focus-visible) img { transform: scale(1.05); }
+.meta { display: flex; align-items: flex-start; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; color: var(--nav-muted); }
+.meta time { flex-shrink: 0; }
+.badges, .extraBadges > div { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: flex-end; gap: 8px 4px; }
+.badges { flex: 1 1 min-content; min-width: var(--category-badges-min-width, min(100%, 150px)); margin-left: auto; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: 2px 8px;
+  border: 1px solid #edecec;
+  color: var(--dark-line);
+  font: 500 14px/1.29 var(--display);
+  letter-spacing: .14px;
+  text-align: center;
+}
+.badge:hover, .card h3 a:hover { color: var(--nav-accent); }
+.extraBadges { display: contents; }
+.extraBadges summary { order: 1; cursor: pointer; list-style: none; }
+.extraBadges summary::-webkit-details-marker { display: none; }
+.extraBadges summary span + span, .extraBadges[open] summary span:first-child { display: none; }
+.extraBadges[open] summary span + span { display: inline; }
+.extraBadges:not([open]) > div { display: none; }
+.card h3 { margin: 8px 0 24px; color: var(--hero-text); font-size: 20px; letter-spacing: .4px; }
+.card p { margin-bottom: 1em; color: var(--nav-muted); }
+
+@media (max-width: 999px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 781px) {
+  .grid { column-gap: 32px; }
+  .card figure { margin-bottom: 6px; }
+  .meta { column-gap: 32px; font-size: 14px; }
+  .badge { padding-inline: 4px; }
+  .card h3 { margin: 4px 0 16px; font-size: 16px; }
+}
+@media (max-width: 599px) {
+  .grid { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card figure img { transition: none; }
+  .card figure a:is(:hover, :focus-visible) img { transform: none; }
+}

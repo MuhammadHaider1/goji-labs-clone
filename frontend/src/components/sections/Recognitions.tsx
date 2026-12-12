@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { recognitionBadges } from "@/data/recognitionBadges";
-import Marquee from "./Marquee";
+import Marquee from "@/components/ui/Marquee";
 import directory from "./DirectoryPage.module.css";
 import styles from "./Recognitions.module.css";
 

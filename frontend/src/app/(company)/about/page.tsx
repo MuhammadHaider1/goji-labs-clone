@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import ContentPage from "@/components/layout/ContentPage";
-import Arrow from "@/components/sections/Arrow";
+import Arrow from "@/components/ui/Arrow";
 import { StatFigures } from "@/components/sections/ImpactNumbers";
 import { bookingCta } from "@/data/gojiData";
 import AboutArtwork from "./AboutArtwork";

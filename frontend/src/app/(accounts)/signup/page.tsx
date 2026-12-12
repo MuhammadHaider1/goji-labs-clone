@@ -1,13 +1,14 @@
 import Link from "next/link";
 import AccountScreen from "../_components/AccountScreen";
-import AuthForm from "../_components/AuthForm";
+import AuthForm, { GoogleSignIn } from "../_components/AuthForm";
 import { AccountField, EmailField } from "../_components/Fields";
 
 export const metadata = { title: "Create an account" };
 
 export default function SignupPage() {
   return (
-    <AccountScreen title="Create an account" description="Use a password unique to this replica. We’ll email you a six-digit verification code.">
+    <AccountScreen title="Create an account" description="Continue with Google or sign up with email. For email signup, we’ll send you a six-digit verification code.">
+      <GoogleSignIn />
       <AuthForm operation="signup" label="Create account">
         <AccountField label="Name" name="name" autoComplete="name" maxLength={100} />
         <EmailField />

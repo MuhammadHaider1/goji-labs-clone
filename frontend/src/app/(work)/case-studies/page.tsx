@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import ContentPage from "@/components/layout/ContentPage";
-import { LetsTalk } from "@/components/sections/HomeFooter";
+import { LetsTalk } from "@/components/layout/SiteFooter";
 import CaseStudyArchive from "./_components/CaseStudyArchive";
 import { readFilters, searchStudyText } from "@/data/work/caseStudyArchive";
-import home from "@/components/sections/HomeSections.module.css";
+import layout from "@/components/layout/ContentPage.module.css";
 import styles from "./_components/CaseStudyArchive.module.css";
 
 export const metadata: Metadata = {
@@ -17,7 +17,7 @@ export default async function CaseStudiesPage({ searchParams }: PageProps<"/case
   return (
     <ContentPage>
       <div className={styles.archive}>
-        <div className={home.wide}>
+        <div className={layout.wide}>
           <h1 className={styles.heading}>Proof,<br />Not Promises<span>.</span></h1>
           <CaseStudyArchive initialFilters={filters} initialMatches={textMatches} key={JSON.stringify(filters)} />
         </div>

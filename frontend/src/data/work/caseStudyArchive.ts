@@ -1,7 +1,7 @@
 import industryLabels from "../industryLabels.json";
 import catalog from "./caseStudyArchive.json";
 
-export const archiveStudies = catalog.studies;
+const archiveStudies = catalog.studies;
 export type ArchiveStudy = (typeof archiveStudies)[number];
 export type Facet = "industry" | "service";
 export type ArchiveFilters = Record<Facet | "search", string>;

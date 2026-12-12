@@ -11,7 +11,7 @@ export default function Newsletter() {
             <p>Clarity, strategy, &amp; real product insights. No fluff.. just what you need to build it right.</p>
           </div>
           <div className={styles.signup}>
-            <EmailForm subject="Newsletter signup" submitLabel="Sign me up!" confirmation="Your newsletter signup request was submitted.">
+            <EmailForm kind="newsletter" submitLabel="Sign me up!" confirmation="Your newsletter signup request was submitted.">
               <ContactFields />
             </EmailForm>
           </div>

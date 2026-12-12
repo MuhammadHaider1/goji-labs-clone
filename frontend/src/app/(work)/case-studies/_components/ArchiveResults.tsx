@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Fragment, useEffect, useRef, useState, type PointerEvent } from "react";
 import type { ArchiveStudy } from "@/data/work/caseStudyArchive";
-import useCaseStudyPreview from "@/components/sections/useCaseStudyPreview";
+import useCaseStudyPreview from "@/hooks/useCaseStudyPreview";
 import type { ArchiveView } from "./CaseStudyArchive";
 import styles from "./CaseStudyArchive.module.css";
 

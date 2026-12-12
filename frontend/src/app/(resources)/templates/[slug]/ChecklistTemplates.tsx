@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { LetsTalk } from "@/components/sections/HomeFooter";
+import { templateTitles } from "@goji/backend/form-options";
+import { LetsTalk } from "@/components/layout/SiteFooter";
 import type { Template } from "../templates";
 import { Action, FeatureGrid, RequestForm, Section, SplitHero } from "./TemplateSections";
 import styles from "./Article.module.css";
@@ -49,7 +50,7 @@ export function DesignRubric({ template }: { template: Template }) {
           { value: "70%", title: "of employee engagement is linked directly to their manager", copy: "The research points to the role of the manager’s behavior, leadership style, communication, and feedback.", credit: "Gallup’s State of the American Workplace report" },
         ]} />
       </Section>
-      <RequestForm id="rubric-form" title="Get Your Free Design Evaluation Rubric" linkedIn
+      <RequestForm id="rubric-form" title={templateTitles.rubric} linkedIn
         artwork={<Image src="/templates/lead-rubric-form.webp" alt="" width={450} height={637} unoptimized />} />
       <LetsTalk />
     </>
@@ -110,7 +111,7 @@ export function DueDiligence() {
           { value: "25%", title: "higher customer lifetime value is realized by companies with optimized user experiences and data-driven strategies." },
         ]} />
       </Section>
-      <RequestForm id="ddd-form" title="Download the PE Playbook & Checklist" linkedIn
+      <RequestForm id="ddd-form" title={templateTitles.diligence} linkedIn
         artwork={<Image src="/templates/lead-checklist-book-form.webp" alt="" width={470} height={551} unoptimized />} />
       <LetsTalk />
     </>

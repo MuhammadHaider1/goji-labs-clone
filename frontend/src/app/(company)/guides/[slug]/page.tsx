@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Arrow from "@/components/sections/Arrow";
+import Arrow from "@/components/ui/Arrow";
 import DirectoryPage from "@/components/sections/DirectoryPage";
 import directory from "@/components/sections/DirectoryPage.module.css";
 import Newsletter from "../../_components/Newsletter";

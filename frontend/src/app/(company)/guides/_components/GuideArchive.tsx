@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import DirectoryPage from "@/components/sections/DirectoryPage";
-import { LetsTalk } from "@/components/sections/HomeFooter";
-import LoopingVideo from "@/components/sections/LoopingVideo";
+import { LetsTalk } from "@/components/layout/SiteFooter";
+import LoopingVideo from "@/components/ui/LoopingVideo";
 import directory from "@/components/sections/DirectoryPage.module.css";
 import CategoryFilters from "../../_components/CategoryFilters";
 import Newsletter from "../../_components/Newsletter";
-import { archiveHref, categoryLabels, guidesForCategory } from "../guides";
+import { archiveHref } from "@/lib/archiveHref";
+import { categoryLabels, guidesForCategory } from "../guides";
 import GuideResults from "./GuideResults";
 import styles from "../Guides.module.css";
 
@@ -15,7 +16,7 @@ export const guideMetadata: Metadata = {
 };
 
 const choices = Object.entries({ "": "All", ...categoryLabels }).map(([slug, label]) => ({
-  slug, label, href: `${archiveHref(slug)}#guides-filters`,
+  slug, label, href: `${archiveHref("/guides", slug)}#guides-filters`,
 }));
 const heroVideo = { src: "/guides/hero.mp4", poster: "/guides/hero-poster.webp", width: 1100, height: 610 };
 

@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
+import type { TemplateTitle } from "@goji/backend/form-options";
 import Image from "next/image";
 import Link from "next/link";
 import EmailForm, { ContactFields } from "@/components/forms/EmailForm";
-import Arrow from "@/components/sections/Arrow";
+import Arrow from "@/components/ui/Arrow";
 import directory from "@/components/sections/DirectoryPage.module.css";
 import styles from "./Article.module.css";
 
@@ -52,7 +53,7 @@ export function FeatureGrid({ items, columns = items.length }: { items: Feature[
   );
 }
 
-type RequestFormProps = { id: string; title: string; emailLabel?: string; linkedIn?: boolean; artwork?: ReactNode };
+type RequestFormProps = { id: string; title: TemplateTitle; emailLabel?: string; linkedIn?: boolean; artwork?: ReactNode };
 
 export function RequestForm({ id, title, emailLabel, linkedIn, artwork }: RequestFormProps) {
   return (
@@ -60,7 +61,7 @@ export function RequestForm({ id, title, emailLabel, linkedIn, artwork }: Reques
       <div className={`${directory.inner} ${artwork ? styles.withPreview : styles.centered}`}>
         <div className={styles.formCopy}>
           <h2 id={`${id}-title`}>{title}</h2>
-          <EmailForm subject={`Template request: ${title}`} submitLabel="Request a copy" confirmation="Your template request was submitted.">
+          <EmailForm kind="template" template={title} submitLabel="Request a copy" confirmation="Your template request was submitted.">
             <ContactFields emailLabel={emailLabel} phone />
             {linkedIn && <label>LinkedIn Profile (optional)<input name="LinkedIn Profile" maxLength={500} /></label>}
           </EmailForm>

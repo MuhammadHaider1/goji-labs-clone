@@ -1,0 +1,29 @@
+.study { display: block; }
+.studyMedia { position: relative; aspect-ratio: 1; overflow: hidden; }
+.study[data-wide] .studyMedia { aspect-ratio: 3 / 2; }
+.studyMedia :is(video, picture, canvas, img) { position: absolute; inset: 0; display: block; height: 100%; width: 100%; }
+.studyMedia video, .studyMedia img { object-fit: cover; }
+.studyMedia picture { transition: opacity .5s var(--ease-out) .2s; }
+.studyMedia[data-playing] picture { opacity: 0; }
+.studyMedia canvas { pointer-events: none; }
+.studyName { margin-top: 16px; color: var(--dark-line); font-size: 20px; }
+.studyDescription { max-width: 550px; margin-top: 8px; font: 500 clamp(20px, calc(18.544px + .455vw), 24px)/1.4 var(--display); color: #000; }
+.staticMetrics { display: none; }
+
+@media (max-width: 781px) {
+  .studyName { font-size: 16px; }
+}
+@media (max-width: 550px) {
+  .study .studyMedia, .study[data-wide] .studyMedia { aspect-ratio: 310 / 420; }
+  .staticMetrics > span + span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studyMedia picture { transition: none; }
+  .staticMetrics { position: absolute; inset: auto 0 0; gap: 1px; }
+  .study:is(:hover, :focus-visible) .staticMetrics { display: flex; }
+  .staticMetrics > span { display: grid; gap: 4px; padding: 8px 16px; background: #000; color: #fff; font-size: 14px; }
+  .staticMetrics strong { font: 500 24px/1.2 var(--display); }
+}
+@media (prefers-reduced-motion: reduce) and (hover: none) {
+  .staticMetrics { display: flex; }
+}

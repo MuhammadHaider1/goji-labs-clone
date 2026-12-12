@@ -1,0 +1,11 @@
+.marquee { overflow: clip; }
+.track { display: flex; width: max-content; animation: travel var(--travel-time) linear infinite; animation-direction: var(--marquee-direction, normal); }
+.sequence { display: flex; flex: none; min-width: 100vw; justify-content: space-around; align-items: var(--marquee-align, stretch); gap: var(--tile-gap); padding-inline-end: var(--tile-gap); }
+.marquee:hover .track, .marquee:focus-within .track { animation-play-state: paused; }
+@keyframes travel { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; }
+  .marquee { overflow-x: auto; scrollbar-width: none; }
+  .sequence[aria-hidden] { display: none; }
+}

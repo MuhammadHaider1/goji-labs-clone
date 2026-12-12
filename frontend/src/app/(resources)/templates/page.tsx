@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Arrow from "@/components/sections/Arrow";
+import Arrow from "@/components/ui/Arrow";
 import DirectoryPage from "@/components/sections/DirectoryPage";
 import directory from "@/components/sections/DirectoryPage.module.css";
-import { LetsTalk } from "@/components/sections/HomeFooter";
+import { LetsTalk } from "@/components/layout/SiteFooter";
 import { templates } from "./templates";
 import styles from "./Templates.module.css";
 

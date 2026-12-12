@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import LoopingTrack from "@/components/sections/LoopingTrack";
+import LoopingTrack from "@/components/ui/LoopingTrack";
 import styles from "./TeamGallery.module.css";
 
 const photos = [

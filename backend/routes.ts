@@ -8,6 +8,7 @@ const newPassword = password.min(8, "Use a password of at least 8 characters.");
 const submission = z.discriminatedUnion("action", [
   z.object({ action: z.literal("signup"), name: z.string().trim().min(1, "Enter your name.").max(100), email, password: newPassword }),
   z.object({ action: z.literal("login"), email, password }),
+  z.object({ action: z.literal("google") }),
   z.object({ action: z.literal("verify-email"), email, code: z.string().regex(/^\d{6}$/, "Enter the six-digit verification code.") }),
   z.object({ action: z.literal("resend"), email }),
   z.object({ action: z.literal("forgot-password"), email }),
@@ -35,9 +36,19 @@ function authError(error: { status: number; code?: string }, fallback: string) {
   return message(fallback, 400);
 }
 
-export async function GET(_request: Request, context: Context) {
-  if ((await context.params).path.join("/") !== "session") return message("Unknown account operation.", 404);
+export async function GET(request: Request, context: Context) {
+  const path = (await context.params).path.join("/");
   try {
+    if (path === "google/callback") {
+      // Neon's middleware removes the verifier after exchanging it for a session.
+      const exchangeFailed = new URL(request.url).searchParams.has("neon_auth_session_verifier");
+      const signedIn = !exchangeFailed && await currentAccount();
+      return new Response(null, {
+        status: 303,
+        headers: { ...privateHeaders, "Referrer-Policy": "no-referrer", Location: signedIn ? "/account" : "/login?google=error" },
+      });
+    }
+    if (path !== "session") return message("Unknown account operation.", 404);
     return Response.json({ signedIn: Boolean(await currentAccount()) }, { headers: privateHeaders });
   } catch {
     return message(unavailable, 503);
@@ -70,6 +81,17 @@ export async function POST(request: Request, context: Context) {
         if (error?.code === "email_not_confirmed") return navigate("/verify-email");
         if (error) return authError(error, "Incorrect email or password.");
         return navigate(data?.user.emailVerified ? "/account" : "/verify-email");
+      }
+      case "google": {
+        const { data, error } = await auth.signIn.social({
+          provider: "google",
+          callbackURL: new URL("/api/auth/google/callback", config.origin).href,
+          errorCallbackURL: new URL("/login?google=error", config.origin).href,
+          disableRedirect: true,
+        });
+        if (error) return authError(error, "Couldn’t start Google sign-in. Try again or continue with email.");
+        if (!data?.url) return message(unavailable, 503);
+        return navigate(data.url);
       }
       case "resend": {
         const { error } = await auth.sendVerificationEmail({ email: input.email });

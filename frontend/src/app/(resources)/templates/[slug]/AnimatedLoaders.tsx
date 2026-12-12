@@ -1,5 +1,6 @@
 import Image from "next/image";
-import LoopingVideo from "@/components/sections/LoopingVideo";
+import { templateTitles } from "@goji/backend/form-options";
+import LoopingVideo from "@/components/ui/LoopingVideo";
 import type { Template } from "../templates";
 import { Action, FeatureGrid, RequestForm, Section, SplitHero } from "./TemplateSections";
 import styles from "./Article.module.css";
@@ -59,7 +60,7 @@ export default function AnimatedLoaders({ template }: { template: Template }) {
           ))}
         </div>
       </Section>
-      <RequestForm id="form-download-loaders" title="Download Animated Loaders" emailLabel="Work Email" />
+      <RequestForm id="form-download-loaders" title={templateTitles.loaders} emailLabel="Work Email" />
     </>
   );
 }

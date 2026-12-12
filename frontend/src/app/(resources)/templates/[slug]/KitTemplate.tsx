@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { LetsTalk } from "@/components/sections/HomeFooter";
+import { templateTitles } from "@goji/backend/form-options";
+import { LetsTalk } from "@/components/layout/SiteFooter";
 import type { Template } from "../templates";
 import { Action, FeatureGrid, RequestForm, Section } from "./TemplateSections";
 import styles from "./Article.module.css";
@@ -10,7 +11,7 @@ const loFi = {
   included: ["Component properties, states, and variants for all input components!", "Lo-fi versions of many common iOS components!", "It’s 100% FREE"],
   section: "Speed Up Your Design",
   description: "In this kit, you’ll find simple color styles, a robust type scale, and many components that’ll help you hit the ground running. There are also examples and instructions on how to use the styles as well as example screens using the components for inspiration.",
-  formTitle: "Get Your Mobile Lo-Fi UI Kit",
+  formTitle: templateTitles.mobileKit,
 };
 
 const requirements = {
@@ -19,7 +20,7 @@ const requirements = {
   included: ["Outline your product’s goals & problems", "Challenge critical assumptions & define success metrics", "Reduce risk and drive growth through revenue"],
   section: "Don’t Let Your Product Vision Fall Short",
   description: "Simplify your product strategy communication with Goji Labs’ fillable product requirements document template. Clearly outline problems, solutions, & expected impact for efficient alignment & development. With our template, you can easily communicate your product strategy to your design and development team, and ensure that everyone is on the same page.",
-  formTitle: "Download the Product Requirements Document (PRD)",
+  formTitle: templateTitles.requirements,
 };
 
 export default function KitTemplate({ template }: { template: Template }) {

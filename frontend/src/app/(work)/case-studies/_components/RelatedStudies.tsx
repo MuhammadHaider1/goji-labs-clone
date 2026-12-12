@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { relatedStudies } from "@/data/work/caseStudyDetails";
-import Arrow from "@/components/sections/Arrow";
+import Arrow from "@/components/ui/Arrow";
 import styles from "./CaseStudyDetail.module.css";
 
 export default function RelatedStudies({ links }: { links: string[] }) {

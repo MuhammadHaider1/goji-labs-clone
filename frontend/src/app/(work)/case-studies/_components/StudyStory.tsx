@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { RichText, StudyArt, StudyChapter, StudySection } from "@/data/work/caseStudyDetails";
-import LoopingVideo from "@/components/sections/LoopingVideo";
+import LoopingVideo from "@/components/ui/LoopingVideo";
 import styles from "./CaseStudyDetail.module.css";
 
 export function ProjectArt({ art, label, eager }: { art: StudyArt; label: string; eager?: boolean }) {

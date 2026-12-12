@@ -1,7 +1,7 @@
 import Link from "next/link";
-import Arrow from "@/components/sections/Arrow";
+import Arrow from "@/components/ui/Arrow";
 import DirectoryPage, { DirectoryCard, DirectoryHero, DirectoryReel } from "@/components/sections/DirectoryPage";
-import { PartnerReviews } from "@/components/sections/HomeSections";
+import PartnerReviews from "@/components/sections/PartnerReviews";
 import { serviceDirectories, servicesOverview, type ServiceCategory, type ServiceOffering } from "@/data/serviceCategories";
 import directory from "@/components/sections/DirectoryPage.module.css";
 import styles from "./ServiceCategoryPage.module.css";
