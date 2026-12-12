@@ -1,5 +1,5 @@
 import BlogArchive from "./_components/BlogArchive";
-import { blogMetadata } from "./blog";
+import { blogMetadata } from "@/data/blog/posts";
 
 export const metadata = blogMetadata;
 

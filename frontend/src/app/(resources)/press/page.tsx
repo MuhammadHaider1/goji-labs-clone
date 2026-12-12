@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import BlogCard from "@/app/(company)/blog/_components/BlogCard";
-import blog from "@/app/(company)/blog/_components/Blog.module.css";
-import { getBlogPosts } from "@/app/(company)/blog/blog";
-import BookingForm from "@/app/(contact)/book-a-call/BookingForm";
-import { phoneCountries } from "@/app/(contact)/book-a-call/phoneCountries";
+import BlogCard from "@/components/blog/BlogCard";
+import blog from "@/components/blog/BlogCard.module.css";
+import { getBlogPosts } from "@/data/blog/posts";
+import BookingForm from "@/components/forms/booking/BookingForm";
+import { phoneCountries } from "@/components/forms/booking/phoneCountries";
 import DirectoryPage from "@/components/sections/DirectoryPage";
 import directory from "@/components/sections/DirectoryPage.module.css";
 import Recognitions from "@/components/sections/Recognitions";

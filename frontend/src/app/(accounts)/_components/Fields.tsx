@@ -1,18 +1,18 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
-import booking from "@/app/(contact)/book-a-call/booking.module.css";
+import formStyles from "@/components/forms/SplitFormPage.module.css";
 import styles from "../accounts.module.css";
 
 type FieldProps = ComponentProps<"input"> & { name: string; label: string; children?: ReactNode };
 
 export function AccountField({ name, label, children, ...input }: FieldProps) {
   return (
-    <div className={booking.field}>
+    <div className={formStyles.field}>
       <div className={styles.fieldHeading}>
         <label htmlFor={name}>{label}</label>
         {children}
       </div>
-      <div className={booking.control}><input {...input} id={name} name={name} required /></div>
+      <div className={formStyles.control}><input {...input} id={name} name={name} required /></div>
     </div>
   );
 }

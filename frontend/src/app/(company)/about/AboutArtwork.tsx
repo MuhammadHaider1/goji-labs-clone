@@ -1,6 +1,6 @@
 "use client";
 
-import useRiveCanvas from "../_components/useRiveCanvas";
+import useRiveCanvas from "@/hooks/useRiveCanvas";
 import styles from "./About.module.css";
 
 export default function AboutArtwork({ name }: { name: "cube-grid" | "team-map" }) {

@@ -1,0 +1,37 @@
+.page {
+  --home-gutter: 40px;
+  --section-space: 80px;
+  --section-gap: 56px;
+  --paper: #f7f7f7;
+  --silver: #c7c4c4;
+  --line: #e3e1e1;
+  --dark-line: #514f4f;
+  --metal: linear-gradient(76deg, #8b8b89, #dbdbd9);
+  --hairline: linear-gradient(90deg, transparent, #4b4b4b 49%, transparent);
+  --display: var(--hero-display-font);
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  color: #000;
+  font: 400 18px/1.4 var(--hero-font);
+}
+
+.page :where(h2, h3) {
+  font-family: var(--display);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.page :where(h2) { font-size: 48px; letter-spacing: .96px; }
+.page :where(h2, [id="partner-reviews"]) { scroll-margin-top: 90px; }
+.wide { width: min(calc(100% - 2 * var(--home-gutter)), 1920px); margin-inline: auto; }
+.headingRow { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .page [data-reveal="pending"]:not(:focus-within) { opacity: 0; translate: 0 30px; }
+  .page [data-reveal="visible"] { transition: opacity .9s var(--ease-out), translate .9s var(--ease-out); }
+}
+
+@media (max-width: 781px) {
+  .page { --home-gutter: 16px; --section-space: 40px; --section-gap: 40px; font-size: 16px; }
+  .page :where(h2) { font-size: 28px; }
+  .headingRow { gap: 24px; flex-wrap: wrap; }
+}

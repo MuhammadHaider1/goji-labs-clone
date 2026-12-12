@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Arrow from "@/components/sections/Arrow";
+import Arrow from "@/components/ui/Arrow";
 import DirectoryPage, { DirectoryHero } from "@/components/sections/DirectoryPage";
-import { LetsTalk } from "@/components/sections/HomeFooter";
-import LoopingVideo from "@/components/sections/LoopingVideo";
+import { LetsTalk } from "@/components/layout/SiteFooter";
+import LoopingVideo from "@/components/ui/LoopingVideo";
 import Recognitions from "@/components/sections/Recognitions";
 import useCases from "./useCases.json";
 import directory from "@/components/sections/DirectoryPage.module.css";

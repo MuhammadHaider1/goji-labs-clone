@@ -1,9 +1,10 @@
 "use client";
 
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
-import Arrow from "@/components/sections/Arrow";
+import { formSubjects, type TemplateTitle } from "@goji/backend/form-options";
+import Arrow from "@/components/ui/Arrow";
 import { contactEmail } from "@/data/gojiData";
-import { emailFormAction, sendFormEmail } from "@/lib/formEmail";
+import useFormSubmission from "@/hooks/useFormSubmission";
 import styles from "./EmailForm.module.css";
 
 export function ContactFields({ emailLabel = "Email", phone = false }: { emailLabel?: string; phone?: boolean }) {
@@ -21,26 +22,23 @@ export function ContactFields({ emailLabel = "Email", phone = false }: { emailLa
   );
 }
 
-type Props = { subject: string; submitLabel: string; confirmation: ReactNode; children: ReactNode };
+type Props = { submitLabel: string; confirmation: ReactNode; children: ReactNode } & (
+  { kind: "template"; template: TemplateTitle } | { kind: "newsletter" | "availability" | "quiz"; template?: never }
+);
 
-export default function EmailForm({ subject, submitLabel, confirmation, children }: Props) {
+export default function EmailForm({ kind, template, submitLabel, confirmation, children }: Props) {
   const submitting = useRef(false);
+  const delivery = useFormSubmission();
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (submitting.current) return;
-    const data = new FormData(event.currentTarget);
     submitting.current = true;
+    const sent = delivery.send(event.currentTarget);
     setStatus("sending");
-    try {
-      await sendFormEmail(data);
-      setStatus("success");
-    } catch {
-      setStatus("error");
-    } finally {
-      submitting.current = false;
-    }
+    setStatus(await sent ? "success" : "error");
+    submitting.current = false;
   }
 
   if (status === "success") {
@@ -48,12 +46,11 @@ export default function EmailForm({ subject, submitLabel, confirmation, children
   }
 
   return (
-    <form className={styles.form} action={emailFormAction} method="post" onSubmit={submit} aria-label={subject} aria-busy={status === "sending"}>
-      <input type="hidden" name="_subject" value={subject} />
-      <input type="hidden" name="_template" value="table" />
+    <form className={styles.form} action={`/api/forms/${kind}`} method="post" onSubmit={submit} aria-label={template ? `Template request: ${template}` : formSubjects[kind]} aria-busy={status === "sending"}>
+      {template && <input type="hidden" name="Template" value={template} />}
       <fieldset className={styles.fields} disabled={status === "sending"}>{children}</fieldset>
-      <p className={styles.note}>This form emails your submission to <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</p>
-      {status === "error" && <p className={styles.note} role="alert">We couldn’t confirm your submission. Please try again or <a href={`mailto:${contactEmail}`}>email your request directly</a>.</p>}
+      <p className={styles.note}>We save your submission and email it to <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</p>
+      {status === "error" && <p className={styles.note} role="alert">{delivery.error} You can also <a href={`mailto:${contactEmail}`}>email your request directly</a>.</p>}
       <button type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : submitLabel} <Arrow /></button>
     </form>
   );

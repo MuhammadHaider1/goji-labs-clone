@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import DirectoryPage, { DirectoryCard, DirectoryHero, DirectoryReel } from "@/components/sections/DirectoryPage";
-import { LetsTalk } from "@/components/sections/HomeFooter";
+import { LetsTalk } from "@/components/layout/SiteFooter";
 import Recognitions from "@/components/sections/Recognitions";
 import { industries } from "./industries";
-import home from "@/components/sections/HomeSections.module.css";
+import layout from "@/components/layout/ContentPage.module.css";
 import styles from "./Industries.module.css";
 
 export const metadata: Metadata = {
@@ -23,7 +23,7 @@ export default function IndustriesPage() {
 
       <DirectoryReel className={styles.reel} video={reel} label="Goji Labs clients and case study highlights" />
 
-      <section aria-label="Industries" className={`${home.wide} ${styles.directory}`}>
+      <section aria-label="Industries" className={`${layout.wide} ${styles.directory}`}>
         <ul id="industries-list" className={styles.grid}>
           {industries.map((industry) => (
             <li key={industry.href}><DirectoryCard item={industry} tile /></li>

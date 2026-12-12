@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import styles from "./HomeSections.module.css";
+import layout from "@/components/layout/ContentPage.module.css";
+import styles from "./ImpactNumbers.module.css";
 
 const countDurationMs = 2000;
 const tickMs = 10;
@@ -83,7 +84,7 @@ export function StatFigures({ figures, className }: { figures: readonly Figure[]
 export default function ImpactNumbers() {
   return (
     <section className={styles.impact} aria-label="Goji Labs in numbers">
-      <div className={styles.wide}>
+      <div className={layout.wide}>
         <p className={styles.introduction} data-reveal="">Our senior, forward-deployed pods embed within your team to drive innovation at speed.</p>
         <StatFigures figures={figures} className={styles.figures} />
       </div>

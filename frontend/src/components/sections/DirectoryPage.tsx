@@ -2,9 +2,9 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import type { NavLink } from "@/data/gojiData";
 import ContentPage from "@/components/layout/ContentPage";
-import Arrow from "./Arrow";
+import Arrow from "@/components/ui/Arrow";
+import LoopingVideo from "@/components/ui/LoopingVideo";
 import ClientStrip from "./ClientStrip";
-import LoopingVideo from "./LoopingVideo";
 import styles from "./DirectoryPage.module.css";
 
 export default function DirectoryPage({ children }: { children: ReactNode }) {

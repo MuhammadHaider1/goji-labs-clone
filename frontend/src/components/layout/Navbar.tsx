@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ComponentProps, type Dispatch, type SetStateAction } from "react";
 import { navigation, type NavGroup, type NavItem, type NavLink } from "@/data/gojiData";
-import useSplitFormPage from "./useSplitFormPage";
+import useSplitFormPage from "@/hooks/useSplitFormPage";
 import styles from "./Navbar.module.css";
 
 const desktopQuery = "(min-width: 783px)";

@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { archiveHref, pageSize, type Guide } from "../guides";
+import { archiveHref } from "@/lib/archiveHref";
+import { pageSize, type Guide } from "../guides";
 import GuideCard from "./GuideCard";
 import styles from "../Guides.module.css";
 
@@ -27,7 +28,7 @@ export default function GuideResults({ guides, category, page }: Props) {
       <ul id="guides-list" ref={list} className={`${styles.grid} ${hasMore ? styles.preview : ""}`}>
         {guides.slice(start, end).map((guide) => <GuideCard key={guide.slug} guide={guide} />)}
       </ul>
-      {hasMore && <Link className={styles.more} href={`${archiveHref(category, lastPage + 1)}#guides-filters`}
+      {hasMore && <Link className={styles.more} href={`${archiveHref("/guides", category, lastPage + 1)}#guides-filters`}
         prefetch={false} aria-controls="guides-list" onNavigate={(event) => {
           event.preventDefault();
           setLastPage(lastPage + 1);

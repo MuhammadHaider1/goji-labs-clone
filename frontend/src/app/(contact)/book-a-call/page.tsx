@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import BookingForm from "./BookingForm";
-import SplitFormPage from "./SplitFormPage";
-import { phoneCountries } from "./phoneCountries";
+import BookingForm from "@/components/forms/booking/BookingForm";
+import { phoneCountries } from "@/components/forms/booking/phoneCountries";
+import SplitFormPage from "@/components/forms/SplitFormPage";
 
 export const metadata: Metadata = {
   title: "Book a Product Strategy Call",

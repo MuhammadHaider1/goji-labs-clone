@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BlogArchive from "../_components/BlogArchive";
-import { blogMetadata, categoryLabels } from "../blog";
+import { blogMetadata, categoryLabels } from "@/data/blog/posts";
 
 type Props = PageProps<"/blog/[...archive]">;
 

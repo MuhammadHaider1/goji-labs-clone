@@ -1,0 +1,30 @@
+.impact { padding: 120px 0 104px; background-color: #000; color: var(--paper); }
+.introduction {
+  max-width: 900px;
+  margin-inline: auto;
+  color: var(--silver);
+  font: 500 clamp(20px, 1.95vw, 40px)/1.5 var(--display);
+  letter-spacing: .24px;
+  text-align: center;
+}
+.figures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: var(--section-gap); }
+.figures > div { position: relative; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 16px; padding: 32px 4px; text-align: center; }
+.figures > div + div::before { position: absolute; inset: 0 auto 0 -8px; width: 1px; content: ""; background: linear-gradient(#4b4b4b00, #4b4b4b 49.04%, #4b4b4b00); }
+.figures dd {
+  background: var(--metal);
+  background-clip: text;
+  color: transparent;
+  font: 500 clamp(44px, calc(36.8px + 2.25vw), 80px)/1.2 var(--display);
+}
+.figures b { color: var(--nav-accent); font-weight: inherit; }
+.figures dt { color: #827f7f; font-weight: 500; text-transform: capitalize; }
+
+@media (max-width: 1024px) {
+  .figures { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 781px) {
+  .impact { padding-block: 96px 80px; }
+  .figures, .figures > div { gap: 8px; }
+  .figures > div { padding: 24px 2px; }
+  .figures > div:nth-child(odd)::before { display: none; }
+}

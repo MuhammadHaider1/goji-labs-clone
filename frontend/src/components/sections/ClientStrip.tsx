@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { clientLogos } from "@/data/homeContent";
-import styles from "./HomeSections.module.css";
+import styles from "./ClientStrip.module.css";
 
 const pixelsPerFrame = 0.3;
 
@@ -66,7 +66,7 @@ export default function ClientStrip() {
   }, []);
 
   return (
-    <div className={`${styles.marquee} ${styles.clientStrip}`}>
+    <div className={styles.clientStrip}>
       <div className={styles.track} ref={trackRef}>
         {Array.from({ length: copies }, (_, index) => (
           <div key={index} className={styles.sequence} aria-hidden={index > 0 || undefined}>

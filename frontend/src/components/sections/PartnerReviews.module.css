@@ -1,0 +1,29 @@
+.partners { padding-block: var(--section-space); overflow: clip; background: var(--paper); color: var(--hero-text); }
+.rating { display: flex; flex: none; align-items: center; justify-content: center; gap: 13px; width: 202px; height: 62px; margin-left: auto; border: 1px solid var(--line); color: #4a5255; font: 10px/1.2 Arial, sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+.rating img { margin-top: 5px; }
+.rating > span + span { font-size: 13px; letter-spacing: .9px; }
+.stars { display: flex; gap: 1px; margin-bottom: 7px; color: #e62415; }
+
+.review { display: flex; flex-direction: column; gap: 24px; height: 100%; padding: 24px 24px 0; border: 1px solid var(--line); color: #000; transition: transform .5s var(--ease-out), border-color .3s, box-shadow .4s; }
+.review:hover { border-color: rgb(218 55 80 / 40%); box-shadow: 0 18px 44px rgb(0 5 5 / 7%); transform: translateY(-6px); }
+.partnerLogo { height: 38px; width: auto; max-width: 200px; align-self: flex-start; object-fit: contain; }
+.review blockquote { font-size: clamp(14px, 1.04vw, 20px); }
+.review figcaption { display: flex; align-items: flex-end; gap: 16px; margin-top: auto; font-size: 14px; }
+.review figcaption img { width: 50px; height: 50px; object-fit: cover; border-radius: 50%; }
+.review figcaption span span { display: block; color: #696767; }
+.review a { display: flex; align-items: center; justify-content: space-between; margin-inline: -24px; padding: 20px 24px; background: #edecec; font: 500 14px/1 var(--display); }
+.review a:hover { color: var(--nav-accent); }
+.review a svg { width: 14px; height: 14px; }
+
+@media (max-width: 781px) {
+  .review { gap: 16px; padding: 16px 16px 0; }
+  .review figcaption { gap: 8px; }
+  .review a { margin-inline: -16px; padding-inline: 12px 16px; }
+}
+@media (max-width: 480px) {
+  .partners h2 { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .review { transition: none; }
+  .review:hover { transform: none; }
+}

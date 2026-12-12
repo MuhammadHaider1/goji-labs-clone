@@ -1,10 +1,9 @@
 import content from "./caseStudyDetails.json";
-import type { VideoAsset } from "@/components/sections/LoopingVideo";
+import type { VideoAsset } from "@/components/ui/LoopingVideo";
 
 type StudyLink = { label: string; href: string };
-export type StudyImage = { src: string; width: number; height: number; alt?: string };
-export type StudyVideo = VideoAsset;
-export type StudyArt = { image: StudyImage } | { video: StudyVideo };
+type StudyImage = { src: string; width: number; height: number; alt?: string };
+export type StudyArt = { image: StudyImage } | { video: VideoAsset };
 
 export type RichText = string | (string | { bold: string } | (StudyLink & { newTab?: boolean }))[];
 type TextBlock = { paragraph: RichText } | { steps: RichText[] };

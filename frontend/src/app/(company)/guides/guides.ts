@@ -18,8 +18,3 @@ export const categoryLabels: Readonly<Record<string, string>> = {
 export function guidesForCategory(category: string) {
   return category ? archive.filter((guide) => guide.categories.includes(category)) : archive;
 }
-
-export function archiveHref(category: string, page = 1) {
-  const base = category ? `/guides/category/${category}` : "/guides";
-  return page > 1 ? `${base}/page/${page}` : base;
-}

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Arrow from "@/components/sections/Arrow";
+import Arrow from "@/components/ui/Arrow";
 import DirectoryPage from "@/components/sections/DirectoryPage";
-import { LetsTalk } from "@/components/sections/HomeFooter";
+import { LetsTalk } from "@/components/layout/SiteFooter";
 import Recognitions from "@/components/sections/Recognitions";
 import directory from "@/components/sections/DirectoryPage.module.css";
 import CareersArtwork from "./CareersArtwork";

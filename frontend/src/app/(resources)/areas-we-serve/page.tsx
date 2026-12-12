@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Arrow from "@/components/sections/Arrow";
+import Arrow from "@/components/ui/Arrow";
 import DirectoryPage from "@/components/sections/DirectoryPage";
-import LoopingVideo from "@/components/sections/LoopingVideo";
-import Marquee from "@/components/sections/Marquee";
+import LoopingVideo from "@/components/ui/LoopingVideo";
+import Marquee from "@/components/ui/Marquee";
 import { bookingCta } from "@/data/gojiData";
 import directory from "@/components/sections/DirectoryPage.module.css";
 import { cities, cityRows, strengths } from "./locations";

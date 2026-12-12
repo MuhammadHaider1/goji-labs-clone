@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import useRiveCanvas, { type ConnectInputs } from "../_components/useRiveCanvas";
+import useRiveCanvas, { type ConnectInputs } from "@/hooks/useRiveCanvas";
 import styles from "./Careers.module.css";
 
 const followScroll: ConnectInputs = (inputs, canvas) => {

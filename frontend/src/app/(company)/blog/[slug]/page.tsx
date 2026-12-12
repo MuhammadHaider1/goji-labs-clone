@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CategoryBadge } from "../_components/BlogCard";
+import { CategoryBadge } from "@/components/blog/BlogCard";
 import ContentPage from "@/components/layout/ContentPage";
-import Arrow from "@/components/sections/Arrow";
-import { LetsTalk } from "@/components/sections/HomeFooter";
-import { blogPostParams, formatPostDate, getBlogPost } from "../blog";
-import bodies from "../blogArticles.json";
+import Arrow from "@/components/ui/Arrow";
+import { LetsTalk } from "@/components/layout/SiteFooter";
+import { blogPostParams, formatPostDate, getBlogPost } from "@/data/blog/posts";
+import bodies from "@/data/blog/blogArticles.json";
 import styles from "./Article.module.css";
 
 export const dynamicParams = false;

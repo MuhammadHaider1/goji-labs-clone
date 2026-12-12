@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import GuideArchive, { guideMetadata } from "../_components/GuideArchive";
-import { archiveHref, categoryLabels, guidesForCategory, pageSize } from "../guides";
+import { archiveHref } from "@/lib/archiveHref";
+import { categoryLabels, guidesForCategory, pageSize } from "../guides";
 
 type Props = PageProps<"/guides/[...archive]">;
 export const dynamicParams = false;
 
 const archives = ["", ...Object.keys(categoryLabels)].flatMap((category) => {
   const count = Math.ceil(guidesForCategory(category).length / pageSize);
-  return Array.from({ length: count }, (_, index) => ({ category, page: index + 1, href: archiveHref(category, index + 1) }));
+  return Array.from({ length: count }, (_, index) => ({ category, page: index + 1, href: archiveHref("/guides", category, index + 1) }));
 }).filter(({ href }) => href !== "/guides");
 
 export function generateStaticParams() {
