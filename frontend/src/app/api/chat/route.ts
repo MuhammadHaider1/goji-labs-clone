@@ -1,7 +1,7 @@
 import { checkQuota, requestIp, visitorHash } from "@goji/backend/chat-storage";
 import { errorMessage, privateHeaders, sameOrigin } from "@/lib/chat/http";
 import { aiConfig, generateAiAnswer } from "@/lib/chat/provider";
-import { assistantContext, isDeterministicQuestion, siteAnswer } from "@/lib/chat/reply";
+import { assistantContext, hasAuthoritativeAnswer, isDeterministicQuestion, siteAnswer } from "@/lib/chat/reply";
 import { parseMessages } from "@/lib/chat/validate";
 import type { ChatAnswer } from "@/lib/chat/types";
 
@@ -18,8 +18,9 @@ export async function POST(request: Request) {
   const deterministic = siteAnswer(question);
 
   // AI is optional. Without a key, or when a visitor hits the free-tier cap,
-  // Phil still answers from the site's published content.
-  if (!deterministic.handoff && !isDeterministicQuestion(question) && aiConfig()) {
+  // Phil still answers from the site's published content. Authoritative matches
+  // skip the model so the free daily allowance is spent on open-ended questions.
+  if (!deterministic.handoff && !isDeterministicQuestion(question) && !hasAuthoritativeAnswer(question) && aiConfig()) {
     const quota = await checkQuota(visitorHash(requestIp(request.headers)), "ai");
     if (quota.allowed) {
       const grounding = assistantContext(question);

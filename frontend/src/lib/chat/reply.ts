@@ -252,6 +252,15 @@ export function siteAnswer(question: string): ChatAnswer {
  */
 export function assistantContext(question: string, limit = 7) {
   const results = searchKnowledge(question, { limit }).filter(isConfidentMatch);
+  // Blog excerpts are thin. Pull in the best FAQ and service pages too, so the
+  // model can answer with Goji's own descriptions rather than guessing.
+  for (const kind of ["faq", "service"] as const) {
+    for (const match of searchKnowledge(question, { kind, limit: 2 }).filter(isConfidentMatch)) {
+      if (results.length >= limit + 3) break;
+      if (results.some((result) => result.doc.href === match.doc.href)) continue;
+      results.push(match);
+    }
+  }
   const context = results.length
     ? results.map(({ doc }, index) => `[${index + 1}] ${doc.title} (${doc.href})\n${shorten(doc.text, 900)}`).join("\n\n")
     : "No matching published pages were found.";
@@ -260,6 +269,18 @@ export function assistantContext(question: string, limit = 7) {
     ? top.map(({ doc }) => linkFor(doc))
     : [{ href: "/services", label: "Browse services" }, { href: "/case-studies", label: "Browse case studies" }];
   return { context, links, followUps: relatedFollowUps(results[0]?.doc) };
+}
+
+/**
+ * FAQs, services, case studies and pages are Goji's own authoritative copy. When
+ * one of them matches confidently, its wording beats a paraphrase, and skipping
+ * the model saves the free daily allowance for questions the index only covers
+ * with a blog excerpt.
+ */
+export function hasAuthoritativeAnswer(question: string) {
+  return (["faq", "service", "case-study", "page"] as const).some(
+    (kind) => isConfidentMatch(searchKnowledge(question, { kind, limit: 1 })[0]),
+  );
 }
 
 export function transcriptFrom(messages: ChatTurn[], limit = 12000) {
