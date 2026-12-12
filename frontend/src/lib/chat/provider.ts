@@ -25,16 +25,6 @@ export function aiConfig(): ProviderConfig | null {
   const custom = genericConfig();
   if (custom) return custom;
 
-  const gemini = process.env.GOOGLE_API_KEY?.trim() || process.env.GEMINI_API_KEY?.trim();
-  if (gemini) {
-    return {
-      apiKey: gemini,
-      baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai",
-      model: process.env.CHAT_AI_MODEL?.trim() || "gemini-flash-lite-latest",
-      label: "gemini",
-    };
-  }
-
   const groq = process.env.GROQ_API_KEY?.trim();
   if (groq) {
     return {
@@ -42,6 +32,16 @@ export function aiConfig(): ProviderConfig | null {
       baseUrl: "https://api.groq.com/openai/v1",
       model: process.env.CHAT_AI_MODEL?.trim() || "openai/gpt-oss-20b",
       label: "groq",
+    };
+  }
+
+  const gemini = process.env.GOOGLE_API_KEY?.trim() || process.env.GEMINI_API_KEY?.trim();
+  if (gemini) {
+    return {
+      apiKey: gemini,
+      baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai",
+      model: process.env.CHAT_AI_MODEL?.trim() || "gemini-flash-lite-latest",
+      label: "gemini",
     };
   }
 
@@ -74,12 +74,16 @@ Rules:
  * Free models are rate-limited upstream more often than paid ones. A single
  * fallback keeps the assistant conversational without buying credits.
  */
+const fallbackModels: Record<string, string> = {
+  groq: "openai/gpt-oss-120b",
+  openrouter: "nvidia/nemotron-3-ultra-550b-a55b:free",
+};
+
 function modelCandidates(config: ProviderConfig) {
   const configured = process.env.CHAT_AI_FALLBACK_MODEL?.trim();
   if (configured && configured !== config.model) return [config.model, configured];
-  if (config.label === "openrouter" && config.model !== "nvidia/nemotron-3-ultra-550b-a55b:free") {
-    return [config.model, "nvidia/nemotron-3-ultra-550b-a55b:free"];
-  }
+  const fallback = fallbackModels[config.label];
+  if (fallback && fallback !== config.model) return [config.model, fallback];
   return [config.model];
 }
 
@@ -92,6 +96,9 @@ async function askModel(config: ProviderConfig, model: string, messages: Message
       headers: {
         Authorization: `Bearer ${config.apiKey}`,
         "Content-Type": "application/json",
+        Accept: "application/json",
+        "Accept-Language": "en-US,en;q=0.9",
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
         ...config.headers,
       },
       body: JSON.stringify({

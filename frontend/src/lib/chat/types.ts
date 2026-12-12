@@ -4,8 +4,12 @@ export type ChatLink = { href: string; label: string };
 
 export type ChatAnswerSource = "ai" | "site";
 
+export type ChatDocKind = "faq" | "service" | "case-study" | "blog" | "page";
+
 export type ChatAnswer = {
   text: string;
+  /** Which part of the site the answer came from, used to decide if AI adds value. */
+  docKind?: ChatDocKind;
   links?: ChatLink[];
   followUps?: string[];
   /** The visitor asked for a person. The widget then offers a consented handoff. */

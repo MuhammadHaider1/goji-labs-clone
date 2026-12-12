@@ -54,6 +54,7 @@ function answerFrom(result: SearchResult, prefix = ""): ChatAnswer {
     text: `${prefix}${text}`.trim(),
     links: [linkFor(doc)],
     followUps: relatedFollowUps(doc),
+    docKind: doc.kind,
     source: "site",
   };
 }
@@ -135,6 +136,7 @@ function pricingAnswer(question: string): ChatAnswer {
     return {
       text: `${shorten(faq[0].doc.text, 460)} Every project is scoped individually, so the team will confirm a range after a short call.`,
       links: [linkFor(faq[0].doc), { href: "/book-a-call", label: "Book a call to discuss scope" }],
+      docKind: "faq",
       followUps: ["How do I start a project?", "What services do you offer?", "Talk to a person"],
       source: "site",
     };
@@ -201,6 +203,7 @@ export function siteAnswer(question: string): ChatAnswer {
       return {
         text: `${shorten(faq.doc.text, 420)} You can also email the team at ${contactEmail}.`,
         links: [linkFor(faq.doc), { href: "/book-a-call", label: "Book a call" }],
+        docKind: "faq",
         followUps: ["What services do you offer?", "How do I start a project?", "Talk to a person"],
         source: "site",
       };
@@ -269,18 +272,6 @@ export function assistantContext(question: string, limit = 7) {
     ? top.map(({ doc }) => linkFor(doc))
     : [{ href: "/services", label: "Browse services" }, { href: "/case-studies", label: "Browse case studies" }];
   return { context, links, followUps: relatedFollowUps(results[0]?.doc) };
-}
-
-/**
- * FAQs, services, case studies and pages are Goji's own authoritative copy. When
- * one of them matches confidently, its wording beats a paraphrase, and skipping
- * the model saves the free daily allowance for questions the index only covers
- * with a blog excerpt.
- */
-export function hasAuthoritativeAnswer(question: string) {
-  return (["faq", "service", "case-study", "page"] as const).some(
-    (kind) => isConfidentMatch(searchKnowledge(question, { kind, limit: 1 })[0]),
-  );
 }
 
 export function transcriptFrom(messages: ChatTurn[], limit = 12000) {
