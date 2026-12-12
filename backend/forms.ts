@@ -66,8 +66,22 @@ export async function sendTeamNotification(recipient: string, page: URL, subject
     body: JSON.stringify({ ...fields, _subject: subject, _template: "table" }),
     signal: AbortSignal.timeout(15000),
   }).catch(() => null);
-  const result = response?.ok ? await response.json().catch(() => null) : null;
-  if (String(result?.success) !== "true") throw new NotificationError();
+  const body = response ? await response.text().catch(() => "") : "";
+  let result: { success?: unknown } | null = null;
+  try {
+    result = body ? JSON.parse(body) : null;
+  } catch {
+    result = null;
+  }
+  if (String(result?.success) !== "true") {
+    // Keep the response short and free of the submitted fields.
+    console.error("Team notification failed", {
+      status: response?.status ?? "network",
+      body: body.replace(/\s+/g, " ").slice(0, 240),
+      subject,
+    });
+    throw new NotificationError();
+  }
 }
 
 function redirectTo(location: string) {
