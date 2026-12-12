@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { requireAccount } from "@goji/backend/auth";
+import { authConfig, requireAccount } from "@goji/backend/auth";
 import AccountScreen from "../../_components/AccountScreen";
 import AuthForm from "../../_components/AuthForm";
 import { CurrentPasswordField, NewPasswordFields } from "../../_components/Fields";
@@ -10,7 +10,7 @@ export default async function SecurityPage() {
   await requireAccount();
   return (
     <AccountScreen title="Change password" description="To change your email login password, confirm your current password. Changing it will sign you out on other devices.">
-      <p>If you sign in only with Google, manage your password in your <a href="https://myaccount.google.com/security">Google Account</a>.</p>
+      {authConfig()?.googleEnabled && <p>If you sign in only with Google, manage your password in your <a href="https://myaccount.google.com/security">Google Account</a>.</p>}
       <AuthForm operation="change-password" label="Change password">
         <CurrentPasswordField name="currentPassword" label="Current password" />
         <NewPasswordFields />

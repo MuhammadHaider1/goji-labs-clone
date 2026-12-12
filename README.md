@@ -35,13 +35,15 @@ Booking requests (including the Press page), discovery-call availability, newsle
    ```
 
 3. In `frontend/.env.local` (see [`frontend/.env.example`](frontend/.env.example)), set `NEON_AUTH_BASE_URL` to that branch's **Auth URL** (not the SQL connection string), generate `NEON_AUTH_COOKIE_SECRET` with `openssl rand -hex 32`, and set `AUTH_APP_ORIGIN` to the exact application origin. Restart the app. All three settings are server-only.
-4. The navbar now links to `/login` or `/account` on desktop and mobile. Login and signup offer **Continue with Google**. Email signup sends a six-digit code; `/verify-email` can resend it. `/forgot-password` sends a single-use link to `/reset-password`. `/account/security` requires the current password and signs out other sessions. Booking stays public at `/book-a-call`.
+4. The navbar now links to `/login` or `/account` on desktop and mobile. Email signup sends a six-digit code; `/verify-email` can resend it. `/forgot-password` sends a single-use link to `/reset-password`. `/account/security` requires the current password and signs out other sessions. Booking stays public at `/book-a-call`.
 
 ### Preview and production
 
 The [live demo](https://gojilabsreplica.vercel.app/login) uses Neon's shared, rate-limited email sender for signup codes and password resets. Account emails come from Neon, not the booking form's FormSubmit service.
 
 For Google sign-in, Neon's shared Google OAuth client is for team testing in development and Preview. For public sign-in, create a Google OAuth **Web application**, register `{NEON_AUTH_BASE_URL}/callback/google` as its redirect URI, and configure its client ID and secret on the live Neon branch. Keep the credentials in Neon. Google returns to Neon, which sends the browser back to the site's `/api/auth/google/callback` to finish opening **My account**. [Neon Google OAuth setup](https://neon.com/docs/auth/guides/setup-oauth#replace-shared-google-keys).
+
+Once the branch's provider is ready, set `AUTH_GOOGLE_ENABLED=true` in the matching app environment and redeploy. This enables **Continue with Google** on both forms and the Google sign-in endpoint. Without this setting, login and signup use email only.
 
 Use separate Neon branches, origins and cookie secrets in each Vercel environment. Register a **stable branch alias** for Preview and use only test accounts there. Configure the deployed branch with its exact HTTPS origin and disable localhost. For a public launch beyond the demo, configure and test a verified SMTP sender under **Settings → Better Auth**. [Neon production checklist](https://neon.com/docs/auth/production-checklist).
 
