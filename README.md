@@ -29,10 +29,10 @@ Phil answers from an index built from the site's services, case studies, blog ti
 | --- | --- | --- |
 | `GOOGLE_API_KEY` or `GEMINI_API_KEY` | Google Gemini (AI Studio free tier, no billing account) | `gemini-flash-lite-latest` |
 | `GROQ_API_KEY` | Groq free tier | `openai/gpt-oss-20b` |
-| `OPENROUTER_API_KEY` | OpenRouter `:free` models | `nvidia/nemotron-3-ultra-550b-a55b:free` |
+| `OPENROUTER_API_KEY` | OpenRouter `:free` models | `nvidia/nemotron-3.5-super-vl:free`, then `nvidia/nemotron-3-ultra-550b-a55b:free` |
 | `CHAT_AI_API_KEY`, `CHAT_AI_BASE_URL`, `CHAT_AI_MODEL` | Any OpenAI-compatible endpoint | must be set together |
 
-Free models rotate. If the default model is rate-limited or removed, set `CHAT_AI_MODEL` to another `:free` model from OpenRouter. No provider is required, and no paid credits are purchased.
+Free models rotate and are sometimes rate-limited upstream. Phil retries once on `CHAT_AI_FALLBACK_MODEL` (default `nvidia/nemotron-3-ultra-550b-a55b:free`). If both fail, or the model returns nothing, Phil answers from the site index. No provider is required, and no paid credits are purchased.
 
 `CHAT_AI_MODEL` overrides the default model. If the model errors, hits its daily free limit, or is unset, Phil falls back to the site index. Run [`backend/migrations/002_chat_usage.sql`](backend/migrations/002_chat_usage.sql) for the rate-limit table; limits are 25 AI answers per visitor per hour, 80 per day, and `CHAT_DAILY_AI_LIMIT` site-wide per day (250 by default). A free OpenRouter account allows about 50 free-model requests per day, so production sets `CHAT_DAILY_AI_LIMIT=25` and keeps the deterministic site index as the fallback. Only a salted hash of the network address is stored, never the message.
 

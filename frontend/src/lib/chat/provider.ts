@@ -50,7 +50,7 @@ export function aiConfig(): ProviderConfig | null {
     return {
       apiKey: openrouter,
       baseUrl: "https://openrouter.ai/api/v1",
-      model: process.env.CHAT_AI_MODEL?.trim() || "nvidia/nemotron-3-ultra-550b-a55b:free",
+      model: process.env.CHAT_AI_MODEL?.trim() || "nvidia/nemotron-3.5-super-vl:free",
       label: "openrouter",
       headers: { "HTTP-Referer": process.env.AUTH_APP_ORIGIN ?? "https://gojilabsreplica.vercel.app", "X-Title": "Goji Labs Phil" },
     };
@@ -77,8 +77,8 @@ Rules:
 function modelCandidates(config: ProviderConfig) {
   const configured = process.env.CHAT_AI_FALLBACK_MODEL?.trim();
   if (configured && configured !== config.model) return [config.model, configured];
-  if (config.label === "openrouter" && config.model !== "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free") {
-    return [config.model, "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"];
+  if (config.label === "openrouter" && config.model !== "nvidia/nemotron-3-ultra-550b-a55b:free") {
+    return [config.model, "nvidia/nemotron-3-ultra-550b-a55b:free"];
   }
   return [config.model];
 }
