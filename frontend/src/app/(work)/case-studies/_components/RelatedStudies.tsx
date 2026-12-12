@@ -13,7 +13,9 @@ export default function RelatedStudies({ links }: { links: string[] }) {
           <Link className={styles.outlineButton} href="/case-studies">See all Case Studies <Arrow /></Link>
         </div>
         {links.map((href) => {
-          const { label, logo, category, title, summary, metrics, image, mobileImage } = relatedStudies[href];
+          const study = relatedStudies[href];
+          if (!study) return null;
+          const { label, logo, category, title, summary, metrics, image, mobileImage } = study;
           return (
             <article className={styles.related} key={href}>
               <Link href={href} target="_blank" rel="noopener noreferrer" prefetch={false} aria-label={`Read ${label} Case Study`}>

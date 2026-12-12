@@ -78,7 +78,7 @@ export default function StudyStory({ section, project }: { section: StudySection
         <ul>
           {section.results.map(({ title, description, value }) => (
             <li key={title}>
-              <div><h3>{title}</h3><p>{description}</p></div>
+              <div><h3>{title}</h3>{description && <p>{description}</p>}</div>
               <span>{value}</span>
             </li>
           ))}

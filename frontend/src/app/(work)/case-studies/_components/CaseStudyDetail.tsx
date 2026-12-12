@@ -44,6 +44,7 @@ function StudyHero({ study }: { study: StudyDetail }) {
 
 function ProjectReview({ study }: { study: StudyDetail }) {
   const { logo, review } = study;
+  if (!review) return null;
   return (
     <section className={styles.section} data-shaded>
       <div className={styles.inner}>

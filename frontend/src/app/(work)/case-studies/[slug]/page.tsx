@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import PlaceholderPage from "@/components/layout/PlaceholderPage";
 import catalog from "@/data/work/caseStudyArchive.json";
 import { studyDetails } from "@/data/work/caseStudyDetails";
 import CaseStudyDetail from "../_components/CaseStudyDetail";
@@ -28,5 +27,6 @@ export async function generateMetadata({ params }: PageProps<"/case-studies/[slu
 
 export default async function StudyPage({ params }: PageProps<"/case-studies/[slug]">) {
   const { detail } = getStudy((await params).slug);
-  return detail ? <CaseStudyDetail study={detail} /> : <PlaceholderPage />;
+  if (!detail) notFound();
+  return <CaseStudyDetail study={detail} />;
 }

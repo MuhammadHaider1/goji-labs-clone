@@ -16,7 +16,7 @@ type Banner = {
   bordered?: boolean;
   centered?: boolean;
 };
-type Result = { title: string; description: string; value: string };
+type Result = { title: string; description?: string; value: string };
 export type StudySection = { chapter: StudyChapter } | { banner: Banner } | { gallery: StudyImage[][] } | { results: Result[] };
 
 export type StudyDetail = {
@@ -30,7 +30,7 @@ export type StudyDetail = {
   tags: { title: string; links: StudyLink[] }[];
   website?: string;
   sections: StudySection[];
-  review: { name: string; role?: string; portrait?: StudyImage; quote: string };
+  review?: { name: string; role?: string; portrait?: StudyImage; quote: string };
   related: string[];
 };
 
