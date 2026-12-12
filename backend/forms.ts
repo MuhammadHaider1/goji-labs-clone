@@ -59,7 +59,7 @@ async function readBody(request: Request) {
   }
 }
 
-async function notifyTeam(recipient: string, page: URL, subject: string, fields: Record<string, string | undefined>) {
+export async function sendTeamNotification(recipient: string, page: URL, subject: string, fields: Record<string, string | undefined>) {
   const response = await fetch(`https://formsubmit.co/ajax/${recipient}`, {
     method: "POST",
     headers: { Accept: "application/json", "Content-Type": "application/json", Origin: page.origin, Referer: page.href },
@@ -108,7 +108,7 @@ export async function submitForm(request: Request, kind: string, recipient: stri
   const subject = "Template" in fields ? `Template request: ${fields.Template}` : formSubjects[formKind];
   try {
     const page = new URL(origin + (sourcePath ?? "/"));
-    const result = await saveSubmission({ id, kind: formKind, fields, sourcePath }, () => notifyTeam(recipient, page, subject, fields));
+    const result = await saveSubmission({ id, kind: formKind, fields, sourcePath }, () => sendTeamNotification(recipient, page, subject, fields));
     if (result === "conflict") return message("That submission ID was already used for different fields.", 409);
     if (result === "in-progress") return message("Your submission is saved and its email is being sent. Please try again shortly.", 409);
   } catch (error) {

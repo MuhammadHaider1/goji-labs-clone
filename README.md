@@ -19,7 +19,23 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Store public form submissions
 
-Booking requests (including the Press page), discovery-call availability, newsletter signups, template requests, Product Compass answers and visitor chat messages are saved in Postgres before FormSubmit emails the team. The recipient is `contactEmail` in [`frontend/src/data/gojiData.ts`](frontend/src/data/gojiData.ts).
+Booking requests (including the Press page), discovery-call availability, newsletter signups, template requests and Product Compass answers are saved in Postgres before FormSubmit emails the team. The recipient is `contactEmail` in [`frontend/src/data/gojiData.ts`](frontend/src/data/gojiData.ts).
+
+### Phil, the site assistant
+
+Phil answers from an index built from the site's services, case studies, blog titles and excerpts, pages and 98 FAQs. Without any AI key he still answers from that index. To use a free-tier model, set one of these server-only keys in Vercel (and `frontend/.env.local` for local testing):
+
+| Variable | Provider | Default model |
+| --- | --- | --- |
+| `GOOGLE_API_KEY` or `GEMINI_API_KEY` | Google Gemini (AI Studio free tier, no billing account) | `gemini-flash-lite-latest` |
+| `GROQ_API_KEY` | Groq free tier | `openai/gpt-oss-20b` |
+| `OPENROUTER_API_KEY` | OpenRouter `:free` models | `meta-llama/llama-3.3-70b-instruct:free` |
+| `CHAT_AI_API_KEY`, `CHAT_AI_BASE_URL`, `CHAT_AI_MODEL` | Any OpenAI-compatible endpoint | must be set together |
+
+`CHAT_AI_MODEL` overrides the default model. No provider is required, and no paid credits are purchased. If the model errors, hits its daily free limit, or is unset, Phil falls back to the site index. Run [`backend/migrations/002_chat_usage.sql`](backend/migrations/002_chat_usage.sql) for the rate-limit table; limits are 25 AI answers per visitor per hour, 80 per day, and 250 AI answers site-wide per day (`CHAT_DAILY_AI_LIMIT`). Only a salted hash of the network address is stored, never the message.
+
+Messages are not emailed during normal chat. The team is emailed only when a visitor chooses **Talk to a person**, enters an email address, and confirms. That conversation is saved in `site_forms.submissions` as a `chat` row and sent through FormSubmit.
+
 
 1. Run [`backend/migrations/001_form_submissions.sql`](backend/migrations/001_form_submissions.sql) once on each target database. Select the branch in the Neon SQL Editor, or use a direct connection: `psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -f backend/migrations/001_form_submissions.sql`.
 2. Set the server-only `DATABASE_URL` in `frontend/.env.local` for local development and separately in each Vercel environment. Use that environment’s **pooled Postgres URL**. A separate runtime role needs `USAGE` on schema `site_forms` and `SELECT`, `INSERT`, `UPDATE` on `site_forms.submissions`.

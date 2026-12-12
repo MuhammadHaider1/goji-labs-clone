@@ -4,6 +4,8 @@
   "private": true,
   "exports": {
     "./auth": "./auth.ts",
+    "./chat": "./chat.ts",
+    "./chat-storage": "./chat-storage.ts",
     "./form-options": "./form-options.ts",
     "./forms": "./forms.ts",
     "./product-compass": "./product-compass.ts",
