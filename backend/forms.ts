@@ -62,7 +62,17 @@ async function readBody(request: Request) {
 export async function sendTeamNotification(recipient: string, page: URL, subject: string, fields: Record<string, string | undefined>) {
   const response = await fetch(`https://formsubmit.co/ajax/${recipient}`, {
     method: "POST",
-    headers: { Accept: "application/json", "Content-Type": "application/json", Origin: page.origin, Referer: page.href },
+    // FormSubmit sits behind Cloudflare, which challenges bare Node requests
+    // from data-center IPs. Browser-like headers keep notifications deliverable.
+    headers: {
+      Accept: "application/json",
+      "Accept-Language": "en-US,en;q=0.9",
+      "Content-Type": "application/json",
+      Origin: page.origin,
+      Referer: page.href,
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "X-Requested-With": "XMLHttpRequest",
+    },
     body: JSON.stringify({ ...fields, _subject: subject, _template: "table" }),
     signal: AbortSignal.timeout(15000),
   }).catch(() => null);
