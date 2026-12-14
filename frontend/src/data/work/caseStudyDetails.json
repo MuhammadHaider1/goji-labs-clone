@@ -11,14 +11,6 @@
         "width": 246,
         "height": 209
       },
-      "heroArt": {
-        "video": {
-          "src": "/case-studies/details/K-iD_Anim-2025-1.mp4",
-          "width": 1100,
-          "height": 1000,
-          "poster": "/case-studies/details/K-iD_Anim-2025-1.webp"
-        }
-      },
       "tags": [
         {
           "title": "Industry",
@@ -91,7 +83,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -239,7 +232,15 @@
       "related": [
         "/case-studies/nyc-utility-provider-mobile-app-rebuild",
         "/case-studies/idex-corporation-risk-management-utilities-platform"
-      ]
+      ],
+      "heroArt": {
+        "video": {
+          "src": "/case-studies/details/K-iD_Anim-2025-1.mp4",
+          "width": 1100,
+          "height": 1000,
+          "poster": "/case-studies/details/K-iD_Anim-2025-1.webp"
+        }
+      }
     },
     "/case-studies/valara-rental-management-software": {
       "label": "Valara",
@@ -320,7 +321,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -399,7 +401,7 @@
                   "paragraph": "After launch, Valara successfully replaced multiple operational tools with a single system of record for the founding rental business. Despite the complexity of transitioning an active fleet operation, onboarding was completed smoothly, and the team quickly gained full visibility into schedules, assets, staff, and revenue from a single login. Operational efficiency improved immediately by reducing manual reconciliation and eliminating redundant workflows."
                 },
                 {
-                  "paragraph": "Valara then expanded beyond internal use and began onboarding additional rental companies. The platform adopted a revenue-share pricing model free to use upfront, with fees proportional to customer revenue making adoption accessible while aligning incentives. This approach accelerated adoption and positioned Valara as both a product and a scalable business. Today, the platform supports a growing ecosystem of rental operators with a flexible foundation built to evolve alongside market needs."
+                  "paragraph": "Valara then expanded beyond internal use and began onboarding additional rental companies. The platform adopted a revenue-share pricing model free to use upfront, with fees proportional to customer revenue making adoption accessible while aligning incentives. This approach accelerated adoption and positioned Valara as both a product and a scalable business, bringing in $10M of revenue it the first year. Today, the platform supports a growing ecosystem of rental operators with a flexible foundation built to evolve alongside market needs."
                 }
               ],
               [
@@ -420,9 +422,9 @@
         {
           "results": [
             {
-              "title": "New Revenue in First 9 Months",
-              "description": "The platform generated $5M in new revenue within its first nine months.",
-              "value": "$5M"
+              "title": "New Revenue in First Year",
+              "description": "The platform generated $10M in new revenue within its first year.",
+              "value": "$10M"
             },
             {
               "title": "Increase in Host Revenue",
@@ -463,14 +465,6 @@
       "description": "See how Goji Labs built a gamified mobile app that helped a tech-forward auto insurer reward safe driving and lift quote-to-policy conversion 38%.",
       "headline": "Making Insurance Engagement Exciting Through Gamification.",
       "intro": "Our client is a disruptor in the auto insurance industry, using technology and innovation to provide fairer, more personalized coverage. To build stronger engagement with customers, the company wanted an app that combined gamification with its unique insurance model.",
-      "heroArt": {
-        "video": {
-          "src": "/case-studies/details/csr_anim-2026-2.mp4",
-          "width": 1400,
-          "height": 1200,
-          "poster": "/case-studies/details/csr_anim-2026-2.webp"
-        }
-      },
       "tags": [
         {
           "title": "Industry",
@@ -545,7 +539,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -705,7 +700,15 @@
       "related": [
         "/case-studies/nyc-utility-provider-mobile-app-rebuild",
         "/case-studies/idex-corporation-risk-management-utilities-platform"
-      ]
+      ],
+      "heroArt": {
+        "video": {
+          "src": "/case-studies/details/csr_anim-2026-2.mp4",
+          "width": 1400,
+          "height": 1200,
+          "poster": "/case-studies/details/csr_anim-2026-2.webp"
+        }
+      }
     },
     "/case-studies/castability-actor-performance-app": {
       "label": "Castability",
@@ -793,7 +796,8 @@
                 "width": 2400,
                 "height": 880
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -934,14 +938,6 @@
         "width": 544,
         "height": 176
       },
-      "heroArt": {
-        "video": {
-          "src": "/case-studies/details/Katzkin_Anim-2025-2.mp4",
-          "width": 1200,
-          "height": 1000,
-          "poster": "/case-studies/details/Katzkin_Anim-2025-2.webp"
-        }
-      },
       "tags": [
         {
           "title": "Industry",
@@ -1018,7 +1014,8 @@
                 "height": 670,
                 "poster": "/case-studies/details/Katzkin_2Section_2.webp"
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -1142,7 +1139,15 @@
       "related": [
         "/case-studies/ten-tenths-motor-club",
         "/case-studies/trofi-collectibles-community-marketplace"
-      ]
+      ],
+      "heroArt": {
+        "video": {
+          "src": "/case-studies/details/Katzkin_Anim-2025-2.mp4",
+          "width": 1200,
+          "height": 1000,
+          "poster": "/case-studies/details/Katzkin_Anim-2025-2.webp"
+        }
+      }
     },
     "/case-studies/fitness-pact-goal-commitment-app": {
       "label": "Fitness Pact",
@@ -1228,7 +1233,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -1423,14 +1429,6 @@
         "width": 256,
         "height": 256
       },
-      "heroArt": {
-        "video": {
-          "src": "/case-studies/details/IntterraGroup_Anim-2025-1.mp4",
-          "width": 1100,
-          "height": 1200,
-          "poster": "/case-studies/details/IntterraGroup_Anim-2025-1.webp"
-        }
-      },
       "tags": [
         {
           "title": "Industry",
@@ -1501,7 +1499,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -1544,7 +1543,6 @@
         {
           "chapter": {
             "title": "Technical Architecture & Implementation",
-            "compactColumns": true,
             "columns": [
               [
                 {
@@ -1556,7 +1554,8 @@
                   "paragraph": "To address performance constraints, we introduced optimizations that limited animations and data updates to what was visible within the user’s viewport, significantly reducing JavaScript thread load. Offline-first strategies were implemented using cached data and background synchronization, ensuring responders could retain situational awareness even in remote or infrastructure-damaged areas. Throughout development, we collaborated closely with Intterra’s backend partners, running structured agile sprints and validating progress through proof-of-concept deployments across multiple agencies."
                 }
               ]
-            ]
+            ],
+            "compactColumns": true
           }
         },
         {
@@ -1649,7 +1648,15 @@
       "related": [
         "/case-studies/mothership-parent-calendar-mobile-app",
         "/case-studies/idex-corporation-risk-management-utilities-platform"
-      ]
+      ],
+      "heroArt": {
+        "video": {
+          "src": "/case-studies/details/IntterraGroup_Anim-2025-1.mp4",
+          "width": 1100,
+          "height": 1200,
+          "poster": "/case-studies/details/IntterraGroup_Anim-2025-1.webp"
+        }
+      }
     },
     "/case-studies/kcrw-member-experience-platform": {
       "label": "KCRW",
@@ -1661,14 +1668,6 @@
         "src": "/case-studies/details/logo-kcrw.webp",
         "width": 360,
         "height": 256
-      },
-      "heroArt": {
-        "video": {
-          "src": "/case-studies/details/KCRW_Anim-2025-1-1.mp4",
-          "width": 1100,
-          "height": 1200,
-          "poster": "/case-studies/details/KCRW_Anim-2025-1-1.webp"
-        }
       },
       "tags": [
         {
@@ -1751,7 +1750,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -1906,7 +1906,15 @@
       "related": [
         "/case-studies/ngyns-gynecologic-search-platform",
         "/case-studies/mothership-parent-calendar-mobile-app"
-      ]
+      ],
+      "heroArt": {
+        "video": {
+          "src": "/case-studies/details/KCRW_Anim-2025-1-1.mp4",
+          "width": 1100,
+          "height": 1200,
+          "poster": "/case-studies/details/KCRW_Anim-2025-1-1.webp"
+        }
+      }
     },
     "/case-studies/wwf-nonprofit-donation-platform": {
       "label": "WWF",
@@ -1918,13 +1926,6 @@
         "src": "/home/clients/logo-wwf.webp",
         "width": 141,
         "height": 209
-      },
-      "heroArt": {
-        "image": {
-          "src": "/case-studies/details/wwf-hero.webp",
-          "width": 1000,
-          "height": 960
-        }
       },
       "tags": [
         {
@@ -1986,7 +1987,8 @@
                 "width": 2149,
                 "height": 1284
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -2098,7 +2100,14 @@
       "related": [
         "/case-studies/wingtap-digital-giving-platform",
         "/case-studies/kcrw-member-experience-platform"
-      ]
+      ],
+      "heroArt": {
+        "image": {
+          "src": "/case-studies/details/wwf-hero.webp",
+          "width": 1000,
+          "height": 960
+        }
+      }
     },
     "/case-studies/cleantech-group-website-redesign": {
       "label": "Cleantech Group",
@@ -2110,13 +2119,6 @@
         "src": "/case-studies/details/cleantechgroup-logo_v2.webp",
         "width": 673,
         "height": 192
-      },
-      "heroArt": {
-        "image": {
-          "src": "/case-studies/details/cleantech-cs-card.webp",
-          "width": 724,
-          "height": 517
-        }
       },
       "tags": [
         {
@@ -2191,7 +2193,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -2309,7 +2312,14 @@
       "related": [
         "/case-studies/mothership-parent-calendar-mobile-app",
         "/case-studies/nyc-utility-provider-mobile-app-rebuild"
-      ]
+      ],
+      "heroArt": {
+        "image": {
+          "src": "/case-studies/details/cleantech-cs-card.webp",
+          "width": 724,
+          "height": 517
+        }
+      }
     },
     "/case-studies/predictionstrike-sports-investment-platform": {
       "label": "PredictionStrike",
@@ -2402,7 +2412,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -2627,7 +2638,8 @@
                   "paragraph": "The challenge was to design a platform that felt as dynamic and trustworthy as ECP’s in-person experiences while being scalable enough to serve thousands of students and educators across geographies."
                 }
               ]
-            ]
+            ],
+            "narrowTitle": true
           }
         },
         {
@@ -2774,14 +2786,6 @@
         "width": 341,
         "height": 104
       },
-      "heroArt": {
-        "video": {
-          "src": "/case-studies/details/BYou_Anim-2025-1.mp4",
-          "width": 1100,
-          "height": 1100,
-          "poster": "/case-studies/details/BYou_Anim-2025-1.webp"
-        }
-      },
       "tags": [
         {
           "title": "Industry",
@@ -2848,7 +2852,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -2952,7 +2957,15 @@
       "related": [
         "/case-studies/ten-tenths-motor-club",
         "/case-studies/superfeel-ux-audit-ui-design"
-      ]
+      ],
+      "heroArt": {
+        "video": {
+          "src": "/case-studies/details/BYou_Anim-2025-1.mp4",
+          "width": 1100,
+          "height": 1100,
+          "poster": "/case-studies/details/BYou_Anim-2025-1.webp"
+        }
+      }
     },
     "/case-studies/gaido-authentic-travel-discovery-app": {
       "label": "Gaido",
@@ -2964,13 +2977,6 @@
         "src": "/home/partners/logo-gaido-270x104.webp",
         "width": 270,
         "height": 104
-      },
-      "heroArt": {
-        "image": {
-          "src": "/case-studies/details/gaido-hero-2.webp",
-          "width": 1000,
-          "height": 1062
-        }
       },
       "tags": [
         {
@@ -3050,7 +3056,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -3186,7 +3193,14 @@
       "related": [
         "/case-studies/mothership-parent-calendar-mobile-app",
         "/case-studies/drop-digital-wellbeing-social-screen-time-app"
-      ]
+      ],
+      "heroArt": {
+        "image": {
+          "src": "/case-studies/details/gaido-hero-2.webp",
+          "width": 1000,
+          "height": 1062
+        }
+      }
     },
     "/case-studies/hard-asset-alliance-precious-metals-platform": {
       "label": "Hard Assets Alliance",
@@ -3274,7 +3288,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -3508,7 +3523,8 @@
                 "width": 2087,
                 "height": 1370
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -3518,7 +3534,8 @@
               "width": 2880,
               "height": 1374
             },
-            "color": "#f7f7f7"
+            "color": "#f7f7f7",
+            "contain": true
           }
         },
         {
@@ -3570,15 +3587,20 @@
           }
         },
         {
-          "gallery": [
-            [
-              {
-                "src": "/case-studies/details/tgs-img4.webp",
-                "width": 2880,
-                "height": 972
-              }
-            ]
-          ]
+          "gallery": {
+            "layout": "columns",
+            "columns": [
+              [
+                {
+                  "src": "/case-studies/details/tgs-img4.webp",
+                  "width": 2880,
+                  "height": 972
+                }
+              ]
+            ],
+            "gap": 0,
+            "fullBleed": true
+          }
         },
         {
           "chapter": {
@@ -3639,14 +3661,6 @@
         "src": "/home/partners/logo-wayfarer_v2-525x104.webp",
         "width": 525,
         "height": 104
-      },
-      "heroArt": {
-        "video": {
-          "src": "/case-studies/details/Wayfarer-o1_v2.mp4",
-          "width": 1100,
-          "height": 1000,
-          "poster": "/case-studies/details/Wayfarer-o1_v2.webp"
-        }
       },
       "tags": [
         {
@@ -3716,7 +3730,8 @@
                   "paragraph": "The challenge was to design an app that worked seamlessly in-car, delivering stories and guidance without distracting users. It had to integrate location-based technology with engaging audio content, creating an experience that felt natural for drivers and passengers alike."
                 }
               ]
-            ]
+            ],
+            "narrowTitle": true
           }
         },
         {
@@ -3726,7 +3741,8 @@
               "width": 2612,
               "height": 1436
             },
-            "color": "#f7f7f7"
+            "color": "#f7f7f7",
+            "contain": true
           }
         },
         {
@@ -3819,7 +3835,16 @@
       "related": [
         "/case-studies/ten-tenths-motor-club",
         "/case-studies/plaza-social-food-discovery-app"
-      ]
+      ],
+      "heroArt": {
+        "video": {
+          "src": "/case-studies/details/Wayfarer-o1_v2.mp4",
+          "width": 1100,
+          "height": 1000,
+          "poster": "/case-studies/details/Wayfarer-o1_v2.webp"
+        }
+      },
+      "insetInfo": true
     },
     "/case-studies/kabata-ai-fitness-equipment": {
       "label": "Kabata",
@@ -3831,14 +3856,6 @@
         "src": "/home/partners/logo-kabata-547x104.webp",
         "width": 547,
         "height": 104
-      },
-      "heroArt": {
-        "video": {
-          "src": "/case-studies/details/Kabata-o1_v2.mp4",
-          "width": 1100,
-          "height": 1000,
-          "poster": "/case-studies/details/Kabata-o1_v2.webp"
-        }
       },
       "tags": [
         {
@@ -3917,7 +3934,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -4046,7 +4064,15 @@
       "related": [
         "/case-studies/ngyns-gynecologic-search-platform",
         "/case-studies/mothership-parent-calendar-mobile-app"
-      ]
+      ],
+      "heroArt": {
+        "video": {
+          "src": "/case-studies/details/Kabata-o1_v2.mp4",
+          "width": 1100,
+          "height": 1000,
+          "poster": "/case-studies/details/Kabata-o1_v2.webp"
+        }
+      }
     },
     "/case-studies/adak-athlete-community-platform-app": {
       "label": "ADAK",
@@ -4058,14 +4084,6 @@
         "src": "/home/partners/logo-adak-166x104.webp",
         "width": 166,
         "height": 104
-      },
-      "heroArt": {
-        "video": {
-          "src": "/case-studies/details/Adak-o1_v2.mp4",
-          "width": 1100,
-          "height": 1000,
-          "poster": "/case-studies/details/Adak-o1_v2.webp"
-        }
       },
       "tags": [
         {
@@ -4153,7 +4171,8 @@
                 "width": 2400,
                 "height": 1115
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -4205,27 +4224,34 @@
           }
         },
         {
-          "gallery": [
-            [
-              {
-                "src": "/case-studies/details/adak-img3-1.webp",
-                "width": 826,
-                "height": 828
-              },
-              {
-                "src": "/case-studies/details/adak-img3-2.webp",
-                "width": 824,
-                "height": 828
-              }
+          "gallery": {
+            "layout": "columns",
+            "columns": [
+              [
+                {
+                  "src": "/case-studies/details/adak-img3-1.webp",
+                  "width": 826,
+                  "height": 828
+                },
+                {
+                  "src": "/case-studies/details/adak-img3-2.webp",
+                  "width": 824,
+                  "height": 828
+                }
+              ],
+              [
+                {
+                  "src": "/case-studies/details/adak-img3-3.webp",
+                  "width": 1558,
+                  "height": 1720
+                }
+              ]
             ],
-            [
-              {
-                "src": "/case-studies/details/adak-img3-3.webp",
-                "width": 1558,
-                "height": 1720
-              }
-            ]
-          ]
+            "widths": [
+              33.7
+            ],
+            "gap": 32
+          }
         },
         {
           "chapter": {
@@ -4279,7 +4305,15 @@
       "related": [
         "/case-studies/ngyns-gynecologic-search-platform",
         "/case-studies/mothership-parent-calendar-mobile-app"
-      ]
+      ],
+      "heroArt": {
+        "video": {
+          "src": "/case-studies/details/Adak-o1_v2.mp4",
+          "width": 1100,
+          "height": 1000,
+          "poster": "/case-studies/details/Adak-o1_v2.webp"
+        }
+      }
     },
     "/case-studies/anymile-mitsubishi-drone-logistics-platform": {
       "label": "AnyMile by Mitsubishi",
@@ -4361,7 +4395,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -4508,13 +4543,6 @@
         "width": 345,
         "height": 177
       },
-      "heroArt": {
-        "image": {
-          "src": "/case-studies/details/word-hero.webp",
-          "width": 1000,
-          "height": 1008
-        }
-      },
       "tags": [
         {
           "title": "Industry",
@@ -4597,7 +4625,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -4730,7 +4759,14 @@
       "related": [
         "/case-studies/wingtap-digital-giving-platform",
         "/case-studies/ten-tenths-motor-club"
-      ]
+      ],
+      "heroArt": {
+        "image": {
+          "src": "/case-studies/details/word-hero.webp",
+          "width": 1000,
+          "height": 1008
+        }
+      }
     },
     "/case-studies/schoolhouse-moolah-classroom-economy-platform": {
       "label": "Schoolhouse Moolah",
@@ -4821,7 +4857,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -4955,13 +4992,6 @@
         "width": 1172,
         "height": 128
       },
-      "heroArt": {
-        "image": {
-          "src": "/case-studies/details/precision-approach-hero.webp",
-          "width": 1001,
-          "height": 1062
-        }
-      },
       "tags": [
         {
           "title": "Industry",
@@ -5041,7 +5071,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -5163,7 +5194,14 @@
       "related": [
         "/case-studies/ten-tenths-motor-club",
         "/case-studies/plaza-social-food-discovery-app"
-      ]
+      ],
+      "heroArt": {
+        "image": {
+          "src": "/case-studies/details/precision-approach-hero.webp",
+          "width": 1001,
+          "height": 1062
+        }
+      }
     },
     "/case-studies/lumistella-digital-ecosystem-redesign": {
       "label": "LumiStella",
@@ -5175,13 +5213,6 @@
         "src": "/case-studies/details/lumistella-logo.webp",
         "width": 351,
         "height": 192
-      },
-      "heroArt": {
-        "image": {
-          "src": "/case-studies/details/lumistella-hero.webp",
-          "width": 1000,
-          "height": 1000
-        }
       },
       "tags": [
         {
@@ -5253,7 +5284,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -5372,7 +5404,15 @@
       "related": [
         "/case-studies/nyc-utility-provider-mobile-app-rebuild",
         "/case-studies/idex-corporation-risk-management-utilities-platform"
-      ]
+      ],
+      "heroArt": {
+        "image": {
+          "src": "/case-studies/details/lumistella-hero.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      },
+      "trailingSpace": true
     },
     "/case-studies/mindr-workplace-community-app": {
       "label": "Mindr",
@@ -5384,13 +5424,6 @@
         "src": "/case-studies/details/logo-mindr.webp",
         "width": 649,
         "height": 141
-      },
-      "heroArt": {
-        "image": {
-          "src": "/case-studies/details/mindr-hero.webp",
-          "width": 1000,
-          "height": 1000
-        }
       },
       "tags": [
         {
@@ -5467,7 +5500,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -5569,7 +5603,14 @@
       "related": [
         "/case-studies/mothership-parent-calendar-mobile-app",
         "/case-studies/nyc-utility-provider-mobile-app-rebuild"
-      ]
+      ],
+      "heroArt": {
+        "image": {
+          "src": "/case-studies/details/mindr-hero.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      }
     },
     "/case-studies/huupe-smart-basketball-system": {
       "label": "Huupe",
@@ -5581,14 +5622,6 @@
         "src": "/case-studies/details/logo-huupe.webp",
         "width": 596,
         "height": 208
-      },
-      "heroArt": {
-        "video": {
-          "src": "/case-studies/details/Huupe-o1_v2.mp4",
-          "width": 1000,
-          "height": 1000,
-          "poster": "/case-studies/media/huupe-smart-basketball-system.webp"
-        }
       },
       "tags": [
         {
@@ -5670,7 +5703,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -5806,7 +5840,15 @@
       "related": [
         "/case-studies/ngyns-gynecologic-search-platform",
         "/case-studies/brightsteps-clinical-reports-web-platform"
-      ]
+      ],
+      "heroArt": {
+        "video": {
+          "src": "/case-studies/details/Huupe-o1_v2.mp4",
+          "width": 1000,
+          "height": 1000,
+          "poster": "/case-studies/media/huupe-smart-basketball-system.webp"
+        }
+      }
     },
     "/case-studies/ngyns-gynecologic-search-platform": {
       "label": "NGynS",
@@ -5818,14 +5860,6 @@
         "src": "/case-studies/details/logo-NGynS.webp",
         "width": 294,
         "height": 294
-      },
-      "heroArt": {
-        "video": {
-          "src": "/case-studies/details/ngyns-hero-video.mp4",
-          "width": 1000,
-          "height": 1000,
-          "poster": "/case-studies/media/ngyns-gynecologic-search-platform.webp"
-        }
       },
       "tags": [
         {
@@ -5893,7 +5927,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -5939,7 +5974,8 @@
                 "height": 1370
               }
             ]
-          ]
+          ],
+          "flushTop": true
         },
         {
           "chapter": {
@@ -5956,7 +5992,7 @@
                 }
               ]
             ],
-            "compactColumns": true
+            "narrowTitle": true
           }
         },
         {
@@ -5975,7 +6011,8 @@
                 "height": 768
               }
             ]
-          ]
+          ],
+          "flushTop": true
         },
         {
           "chapter": {
@@ -6034,7 +6071,15 @@
       "related": [
         "/case-studies/mothership-parent-calendar-mobile-app",
         "/case-studies/brightsteps-clinical-reports-web-platform"
-      ]
+      ],
+      "heroArt": {
+        "video": {
+          "src": "/case-studies/details/ngyns-hero-video.mp4",
+          "width": 1000,
+          "height": 1000,
+          "poster": "/case-studies/media/ngyns-gynecologic-search-platform.webp"
+        }
+      }
     },
     "/case-studies/mothership-parent-calendar-mobile-app": {
       "label": "Mothership",
@@ -6046,14 +6091,6 @@
         "src": "/case-studies/details/logo-mothership.webp",
         "width": 287,
         "height": 292
-      },
-      "heroArt": {
-        "video": {
-          "src": "/case-studies/details/mothership-hero-video.mp4",
-          "width": 1000,
-          "height": 1000,
-          "poster": "/case-studies/media/mothership-parent-calendar-mobile-app.png"
-        }
       },
       "tags": [
         {
@@ -6124,7 +6161,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -6170,7 +6208,8 @@
                 "height": 768
               }
             ]
-          ]
+          ],
+          "flushTop": true
         },
         {
           "chapter": {
@@ -6187,7 +6226,7 @@
                 }
               ]
             ],
-            "compactColumns": true
+            "narrowTitle": true
           }
         },
         {
@@ -6206,7 +6245,8 @@
                 "height": 1370
               }
             ]
-          ]
+          ],
+          "flushTop": true
         },
         {
           "chapter": {
@@ -6275,7 +6315,15 @@
       "related": [
         "/case-studies/ngyns-gynecologic-search-platform",
         "/case-studies/brightsteps-clinical-reports-web-platform"
-      ]
+      ],
+      "heroArt": {
+        "video": {
+          "src": "/case-studies/details/mothership-hero-video.mp4",
+          "width": 1000,
+          "height": 1000,
+          "poster": "/case-studies/media/mothership-parent-calendar-mobile-app.png"
+        }
+      }
     },
     "/case-studies/brightsteps-clinical-reports-web-platform": {
       "label": "Brightsteps",
@@ -6362,7 +6410,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -6408,7 +6457,8 @@
                 "height": 1600
               }
             ]
-          ]
+          ],
+          "flushTop": true
         },
         {
           "chapter": {
@@ -6424,8 +6474,7 @@
                   "paragraph": "Each user’s protocol format is learned once and reused. Templates, section instructions and writing samples are stored per user, so drafts stay consistent from case to case. The clinician stays in control of the final report, and the diagnosis and recommendations remain theirs. Next on the roadmap is AI-assisted editing inside the report itself."
                 }
               ]
-            ],
-            "compactColumns": true
+            ]
           }
         },
         {
@@ -6444,7 +6493,8 @@
                 "height": 768
               }
             ]
-          ]
+          ],
+          "flushTop": true
         },
         {
           "chapter": {
@@ -6511,13 +6561,6 @@
       "description": "See how a Goji Labs audit and strategy sprint turned a major east coast utility provider's decade-old mobile app into a fully scoped, phased rebuild plan.",
       "headline": "A Modern Mobile Platform for Millions of Utility Customers.",
       "intro": "Our client is one of the oldest and largest energy companies in the United States, delivering electric and gas service to millions of customers across the East Coast. Its highly rated mobile app had outgrown the architecture supporting it, so the company brought in Goji Labs to run a technical audit and product strategy sprint that turned a decade-old platform into a fully scoped, phased rebuild.",
-      "heroArt": {
-        "image": {
-          "src": "/case-studies/details/ConEdison-hero.webp",
-          "width": 1000,
-          "height": 1000
-        }
-      },
       "tags": [
         {
           "title": "Industry",
@@ -6581,7 +6624,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -6696,7 +6740,14 @@
       "related": [
         "/case-studies/idex-corporation-risk-management-utilities-platform",
         "/case-studies/pipeline-field-operations-platform"
-      ]
+      ],
+      "heroArt": {
+        "image": {
+          "src": "/case-studies/details/ConEdison-hero.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      }
     },
     "/case-studies/idex-corporation-risk-management-utilities-platform": {
       "label": "IDEX Corporation",
@@ -6787,7 +6838,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -6957,7 +7009,8 @@
               "width": 2880,
               "height": 1400
             },
-            "backgroundSize": "cover"
+            "backgroundSize": "cover",
+            "height": 700
           }
         },
         {
@@ -6984,7 +7037,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -7098,7 +7152,8 @@
               "width": 2880,
               "height": 1400
             },
-            "backgroundSize": "cover"
+            "backgroundSize": "cover",
+            "height": 700
           }
         }
       ],
@@ -7117,13 +7172,6 @@
         "src": "/case-studies/details/logo-drop.webp",
         "width": 580,
         "height": 256
-      },
-      "heroArt": {
-        "image": {
-          "src": "/case-studies/details/drop-hero.webp",
-          "width": 1000,
-          "height": 1000
-        }
       },
       "tags": [
         {
@@ -7196,7 +7244,8 @@
                 "width": 2400,
                 "height": 1200
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -7310,7 +7359,14 @@
       "related": [
         "/case-studies/ngyns-gynecologic-search-platform",
         "/case-studies/mothership-parent-calendar-mobile-app"
-      ]
+      ],
+      "heroArt": {
+        "image": {
+          "src": "/case-studies/details/drop-hero.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      }
     },
     "/case-studies/wingtap-digital-giving-platform": {
       "label": "Wingtap",
@@ -7322,13 +7378,6 @@
         "src": "/case-studies/details/logo-wingtap.webp",
         "width": 201,
         "height": 209
-      },
-      "heroArt": {
-        "image": {
-          "src": "/case-studies/details/wingtap-hero.webp",
-          "width": 1000,
-          "height": 1000
-        }
       },
       "tags": [
         {
@@ -7403,7 +7452,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -7530,7 +7580,14 @@
       "related": [
         "/case-studies/mothership-parent-calendar-mobile-app",
         "/case-studies/drop-digital-wellbeing-social-screen-time-app"
-      ]
+      ],
+      "heroArt": {
+        "image": {
+          "src": "/case-studies/details/wingtap-hero.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      }
     },
     "/case-studies/ten-tenths-motor-club": {
       "label": "Ten Tenths Motor Club",
@@ -7542,13 +7599,6 @@
         "src": "/case-studies/details/logo-ten-tenths-motor-club.webp",
         "width": 624,
         "height": 256
-      },
-      "heroArt": {
-        "image": {
-          "src": "/case-studies/details/ttmc-hero.webp",
-          "width": 1000,
-          "height": 1000
-        }
       },
       "tags": [
         {
@@ -7617,7 +7667,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -7641,22 +7692,37 @@
           }
         },
         {
-          "gallery": [
-            [
+          "gallery": {
+            "layout": "grid",
+            "columns": 2,
+            "gap": 32,
+            "gapMobile": 24,
+            "items": [
               {
-                "src": "/case-studies/details/ttmc-img3-2.webp",
-                "width": 1168,
-                "height": 800
+                "image": {
+                  "src": "/case-studies/details/ttmc-img3-1.webp",
+                  "width": 2400,
+                  "height": 800
+                },
+                "colSpan": 2
+              },
+              {
+                "image": {
+                  "src": "/case-studies/details/ttmc-img3-2.webp",
+                  "width": 1168,
+                  "height": 800
+                }
+              },
+              {
+                "image": {
+                  "src": "/case-studies/details/ttmc-img3-3.webp",
+                  "width": 1168,
+                  "height": 800
+                }
               }
             ],
-            [
-              {
-                "src": "/case-studies/details/ttmc-img3-3.webp",
-                "width": 1168,
-                "height": 800
-              }
-            ]
-          ]
+            "columnsMobile": 1
+          }
         },
         {
           "chapter": {
@@ -7723,7 +7789,14 @@
       "related": [
         "/case-studies/superfeel-ux-audit-ui-design",
         "/case-studies/plaza-social-food-discovery-app"
-      ]
+      ],
+      "heroArt": {
+        "image": {
+          "src": "/case-studies/details/ttmc-hero.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      }
     },
     "/case-studies/trofi-collectibles-community-marketplace": {
       "label": "Trofi",
@@ -7808,7 +7881,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -7952,13 +8026,6 @@
         "width": 1128,
         "height": 200
       },
-      "heroArt": {
-        "image": {
-          "src": "/case-studies/details/superfeel-hero.webp",
-          "width": 1000,
-          "height": 1000
-        }
-      },
       "tags": [
         {
           "title": "Industry",
@@ -8023,7 +8090,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -8132,7 +8200,14 @@
       "related": [
         "/case-studies/mothership-parent-calendar-mobile-app",
         "/case-studies/drop-digital-wellbeing-social-screen-time-app"
-      ]
+      ],
+      "heroArt": {
+        "image": {
+          "src": "/case-studies/details/superfeel-hero.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      }
     },
     "/case-studies/plaza-social-food-discovery-app": {
       "label": "Plaza",
@@ -8144,13 +8219,6 @@
         "src": "/case-studies/details/logo-plaza.webp",
         "width": 764,
         "height": 256
-      },
-      "heroArt": {
-        "image": {
-          "src": "/case-studies/details/plaza-hero.webp",
-          "width": 1000,
-          "height": 1000
-        }
       },
       "tags": [
         {
@@ -8217,7 +8285,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -8336,7 +8405,14 @@
       "related": [
         "/case-studies/mothership-parent-calendar-mobile-app",
         "/case-studies/drop-digital-wellbeing-social-screen-time-app"
-      ]
+      ],
+      "heroArt": {
+        "image": {
+          "src": "/case-studies/details/plaza-hero.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      }
     },
     "/case-studies/specswap-automotive-research-marketplace": {
       "label": "SpecSwap",
@@ -8348,13 +8424,6 @@
         "src": "/case-studies/details/logo-specswap.webp",
         "width": 1244,
         "height": 243
-      },
-      "heroArt": {
-        "image": {
-          "src": "/case-studies/details/specswap-hero.webp",
-          "width": 1000,
-          "height": 1000
-        }
       },
       "tags": [
         {
@@ -8419,7 +8488,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -8529,7 +8599,14 @@
       "related": [
         "/case-studies/ten-tenths-motor-club",
         "/case-studies/trofi-collectibles-community-marketplace"
-      ]
+      ],
+      "heroArt": {
+        "image": {
+          "src": "/case-studies/details/specswap-hero.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      }
     },
     "/case-studies/pitcheroo-screenwriting-marketplace": {
       "label": "Pitcheroo",
@@ -8541,13 +8618,6 @@
         "src": "/case-studies/details/logo-pitcheroo.webp",
         "width": 123,
         "height": 192
-      },
-      "heroArt": {
-        "image": {
-          "src": "/case-studies/details/pitcheroo-hero.webp",
-          "width": 1000,
-          "height": 1000
-        }
       },
       "tags": [
         {
@@ -8614,7 +8684,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -8731,7 +8802,14 @@
       "related": [
         "/case-studies/mothership-parent-calendar-mobile-app",
         "/case-studies/drop-digital-wellbeing-social-screen-time-app"
-      ]
+      ],
+      "heroArt": {
+        "image": {
+          "src": "/case-studies/details/pitcheroo-hero.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      }
     },
     "/case-studies/eyeson-pet-emergency-care-app": {
       "label": "EyesOn",
@@ -8743,14 +8821,6 @@
         "src": "/case-studies/details/logo-eyeson-2448x630.webp",
         "width": 2448,
         "height": 630
-      },
-      "heroArt": {
-        "video": {
-          "src": "/case-studies/details/EyesOn_Anim-2025-1.mp4",
-          "width": 1000,
-          "height": 1000,
-          "poster": "/case-studies/media/eyeson-pet-emergency-care-app.webp"
-        }
       },
       "tags": [
         {
@@ -8819,7 +8889,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -8952,7 +9023,15 @@
       "related": [
         "/case-studies/trofi-collectibles-community-marketplace",
         "/case-studies/specswap-automotive-research-marketplace"
-      ]
+      ],
+      "heroArt": {
+        "video": {
+          "src": "/case-studies/details/EyesOn_Anim-2025-1.mp4",
+          "width": 1000,
+          "height": 1000,
+          "poster": "/case-studies/media/eyeson-pet-emergency-care-app.webp"
+        }
+      }
     },
     "/case-studies/synergylive": {
       "label": "Synergy Live",
@@ -8964,13 +9043,6 @@
         "src": "/case-studies/details/logo-synergy-live.webp",
         "width": 1000,
         "height": 269
-      },
-      "heroArt": {
-        "image": {
-          "src": "/case-studies/details/synergy-hero-1.webp",
-          "width": 1000,
-          "height": 1000
-        }
       },
       "tags": [
         {
@@ -9035,7 +9107,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -9156,7 +9229,14 @@
       "related": [
         "/case-studies/mothership-parent-calendar-mobile-app",
         "/case-studies/valara-rental-management-software"
-      ]
+      ],
+      "heroArt": {
+        "image": {
+          "src": "/case-studies/details/synergy-hero-1.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      }
     },
     "/case-studies/vibeup-personal-wellness-app": {
       "label": "VibeUp",
@@ -9246,19 +9326,19 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
-          "gallery": [
-            [
-              {
-                "src": "/case-studies/details/vibeup-img3-2448x1190.webp",
-                "width": 2448,
-                "height": 1190
-              }
-            ]
-          ]
+          "banner": {
+            "image": {
+              "src": "/case-studies/details/vibeup-img3-2448x1190.webp",
+              "width": 2448,
+              "height": 1190
+            },
+            "contain": true
+          }
         },
         {
           "chapter": {
@@ -9310,29 +9390,36 @@
           }
         },
         {
-          "gallery": [
-            [
+          "gallery": {
+            "layout": "grid",
+            "columns": 2,
+            "gap": 32,
+            "gapMobile": 24,
+            "items": [
               {
-                "src": "/case-studies/details/vibeup-img4.webp",
-                "width": 2400,
-                "height": 1300
-              }
-            ],
-            [
+                "image": {
+                  "src": "/case-studies/details/vibeup-img4.webp",
+                  "width": 2400,
+                  "height": 1300
+                },
+                "colSpan": 2
+              },
               {
-                "src": "/case-studies/details/vibeup-img5.webp",
-                "width": 1168,
-                "height": 1080
-              }
-            ],
-            [
+                "image": {
+                  "src": "/case-studies/details/vibeup-img5.webp",
+                  "width": 1168,
+                  "height": 1080
+                }
+              },
               {
-                "src": "/case-studies/details/vibeup-img6.webp",
-                "width": 1168,
-                "height": 1080
+                "image": {
+                  "src": "/case-studies/details/vibeup-img6.webp",
+                  "width": 1168,
+                  "height": 1080
+                }
               }
             ]
-          ]
+          }
         },
         {
           "chapter": {
@@ -9467,7 +9554,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -9535,22 +9623,37 @@
           }
         },
         {
-          "gallery": [
-            [
+          "gallery": {
+            "layout": "grid",
+            "columns": 2,
+            "gap": 32,
+            "gapMobile": 24,
+            "items": [
               {
-                "src": "/case-studies/details/athlete-ventures-img3-2-1.webp",
-                "width": 1168,
-                "height": 1080
+                "image": {
+                  "src": "/case-studies/details/athlete-ventures-img3-1-1.webp",
+                  "width": 2400,
+                  "height": 1400
+                },
+                "colSpan": 2
+              },
+              {
+                "image": {
+                  "src": "/case-studies/details/athlete-ventures-img3-2-1.webp",
+                  "width": 1168,
+                  "height": 1080
+                }
+              },
+              {
+                "image": {
+                  "src": "/case-studies/details/athlete-ventures-img3-3-1.webp",
+                  "width": 1168,
+                  "height": 1080
+                }
               }
             ],
-            [
-              {
-                "src": "/case-studies/details/athlete-ventures-img3-3-1.webp",
-                "width": 1168,
-                "height": 1080
-              }
-            ]
-          ]
+            "columnsMobile": 1
+          }
         },
         {
           "chapter": {
@@ -9698,7 +9801,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -9925,7 +10029,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -10159,7 +10264,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -10298,13 +10404,6 @@
         "width": 336,
         "height": 416
       },
-      "heroArt": {
-        "image": {
-          "src": "/case-studies/details/iowa-hero.webp",
-          "width": 1004,
-          "height": 1062
-        }
-      },
       "tags": [
         {
           "title": "Industry",
@@ -10365,19 +10464,19 @@
                   "paragraph": "The challenge was to design a portal flexible enough to serve municipalities of all sizes, while remaining easy to use for staff with varying levels of technical expertise. The product also needed to manage a wide variety of content types, from documents to event listings."
                 }
               ]
-            ]
+            ],
+            "narrowTitle": true
           }
         },
         {
-          "gallery": [
-            [
-              {
-                "src": "/case-studies/details/image-8.png",
-                "width": 4320,
-                "height": 1851
-              }
-            ]
-          ]
+          "banner": {
+            "image": {
+              "src": "/case-studies/details/image-8.png",
+              "width": 4320,
+              "height": 1851
+            },
+            "contain": true
+          }
         },
         {
           "chapter": {
@@ -10474,7 +10573,14 @@
       "related": [
         "/case-studies/idex-corporation-risk-management-utilities-platform",
         "/case-studies/intterra-emergency-awareness-platform"
-      ]
+      ],
+      "heroArt": {
+        "image": {
+          "src": "/case-studies/details/iowa-hero.webp",
+          "width": 1004,
+          "height": 1062
+        }
+      }
     },
     "/case-studies/angelfire-sports-gaming-app": {
       "label": "AngelFire",
@@ -10486,14 +10592,6 @@
         "src": "/case-studies/details/logo-angel-fire.webp",
         "width": 641,
         "height": 115
-      },
-      "heroArt": {
-        "video": {
-          "src": "/case-studies/details/AngelFire_Anim-2025-1.mp4",
-          "width": 1000,
-          "height": 1000,
-          "poster": "/case-studies/media/angelfire-sports-gaming-app.webp"
-        }
       },
       "tags": [
         {
@@ -10582,7 +10680,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -10636,22 +10735,37 @@
           }
         },
         {
-          "gallery": [
-            [
+          "gallery": {
+            "layout": "grid",
+            "columns": 2,
+            "gap": 32,
+            "gapMobile": 24,
+            "items": [
               {
-                "src": "/case-studies/details/angelfire-img3-2.webp",
-                "width": 1168,
-                "height": 1000
+                "image": {
+                  "src": "/case-studies/details/angelfire-img3-1.webp",
+                  "width": 2400,
+                  "height": 1100
+                },
+                "colSpan": 2
+              },
+              {
+                "image": {
+                  "src": "/case-studies/details/angelfire-img3-2.webp",
+                  "width": 1168,
+                  "height": 1000
+                }
+              },
+              {
+                "image": {
+                  "src": "/case-studies/details/angelfire-img3-3.webp",
+                  "width": 1168,
+                  "height": 1000
+                }
               }
             ],
-            [
-              {
-                "src": "/case-studies/details/angelfire-img3-3.webp",
-                "width": 1168,
-                "height": 1000
-              }
-            ]
-          ]
+            "columnsMobile": 1
+          }
         },
         {
           "chapter": {
@@ -10703,7 +10817,15 @@
       "related": [
         "/case-studies/mothership-parent-calendar-mobile-app",
         "/case-studies/drop-digital-wellbeing-social-screen-time-app"
-      ]
+      ],
+      "heroArt": {
+        "video": {
+          "src": "/case-studies/details/AngelFire_Anim-2025-1.mp4",
+          "width": 1000,
+          "height": 1000,
+          "poster": "/case-studies/media/angelfire-sports-gaming-app.webp"
+        }
+      }
     },
     "/case-studies/reasons-to-believe-gamified-learning-website": {
       "label": "Reasons to Believe",
@@ -10798,19 +10920,19 @@
                 "width": 1931,
                 "height": 1370
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
-          "gallery": [
-            [
-              {
-                "src": "/case-studies/details/Frame-1-17-1.webp",
-                "width": 4246,
-                "height": 1714
-              }
-            ]
-          ]
+          "banner": {
+            "image": {
+              "src": "/case-studies/details/Frame-1-17-1.webp",
+              "width": 4246,
+              "height": 1714
+            },
+            "contain": true
+          }
         },
         {
           "chapter": {
@@ -10929,14 +11051,6 @@
         "width": 640,
         "height": 149
       },
-      "heroArt": {
-        "video": {
-          "src": "/case-studies/details/Haystack-o1_v2.mp4",
-          "width": 1000,
-          "height": 1000,
-          "poster": "/case-studies/media/haystack-dating-game-show-app.webp"
-        }
-      },
       "tags": [
         {
           "title": "Industry",
@@ -11012,7 +11126,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -11135,7 +11250,15 @@
       "related": [
         "/case-studies/mothership-parent-calendar-mobile-app",
         "/case-studies/drop-digital-wellbeing-social-screen-time-app"
-      ]
+      ],
+      "heroArt": {
+        "video": {
+          "src": "/case-studies/details/Haystack-o1_v2.mp4",
+          "width": 1000,
+          "height": 1000,
+          "poster": "/case-studies/media/haystack-dating-game-show-app.webp"
+        }
+      }
     },
     "/case-studies/playmaker-nft-basketball-platform": {
       "label": "Playmaker",
@@ -11147,13 +11270,6 @@
         "src": "/case-studies/details/logo-playmaker.webp",
         "width": 909,
         "height": 271
-      },
-      "heroArt": {
-        "image": {
-          "src": "/case-studies/details/playmaker-hero.webp",
-          "width": 1000,
-          "height": 1000
-        }
       },
       "tags": [
         {
@@ -11225,7 +11341,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -11360,7 +11477,14 @@
       "related": [
         "/case-studies/schoolhouse-moolah-classroom-economy-platform",
         "/case-studies/predictionstrike-sports-investment-platform"
-      ]
+      ],
+      "heroArt": {
+        "image": {
+          "src": "/case-studies/details/playmaker-hero.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      }
     },
     "/case-studies/mammoth-rock-investment-capitol-website": {
       "label": "Mammoth Rock",
@@ -11372,14 +11496,6 @@
         "src": "/case-studies/details/logo-mammoth-rock.webp",
         "width": 475,
         "height": 209
-      },
-      "heroArt": {
-        "video": {
-          "src": "/case-studies/details/MammothRock-o1_v2.mp4",
-          "width": 1000,
-          "height": 1000,
-          "poster": "/case-studies/media/mammoth-rock-investment-capitol-website.webp"
-        }
       },
       "tags": [
         {
@@ -11460,7 +11576,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -11597,7 +11714,16 @@
       "related": [
         "/case-studies/schoolhouse-moolah-classroom-economy-platform",
         "/case-studies/predictionstrike-sports-investment-platform"
-      ]
+      ],
+      "heroArt": {
+        "video": {
+          "src": "/case-studies/details/MammothRock-o1_v2.mp4",
+          "width": 1000,
+          "height": 1000,
+          "poster": "/case-studies/media/mammoth-rock-investment-capitol-website.webp"
+        }
+      },
+      "insetInfo": true
     },
     "/case-studies/career-capture-career-guidance-platform": {
       "label": "Career Capture",
@@ -11609,14 +11735,6 @@
         "src": "/case-studies/details/logo-career-capture.webp",
         "width": 800,
         "height": 137
-      },
-      "heroArt": {
-        "video": {
-          "src": "/case-studies/details/CareerCapture-o1_v2.mp4",
-          "width": 1000,
-          "height": 1000,
-          "poster": "/case-studies/media/career-capture-career-guidance-platform.webp"
-        }
       },
       "tags": [
         {
@@ -11701,7 +11819,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -11735,7 +11854,8 @@
                 {
                   "paragraph": "We developed an architecture that allowed users to explore industries, take assessments, and connect with mentors. The UI/UX emphasized clarity, with clean navigation and an approachable design that avoided overwhelming users. By testing throughout the process, we ensured the platform supported decision-making at every stage."
                 }
-              ]
+              ],
+              []
             ]
           }
         },
@@ -11811,7 +11931,15 @@
       "related": [
         "/case-studies/mothership-parent-calendar-mobile-app",
         "/case-studies/drop-digital-wellbeing-social-screen-time-app"
-      ]
+      ],
+      "heroArt": {
+        "video": {
+          "src": "/case-studies/details/CareerCapture-o1_v2.mp4",
+          "width": 1000,
+          "height": 1000,
+          "poster": "/case-studies/media/career-capture-career-guidance-platform.webp"
+        }
+      }
     },
     "/case-studies/jugo-virtual-collaboration-platform": {
       "label": "Jugo",
@@ -11918,19 +12046,20 @@
                 "width": 2448,
                 "height": 860
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
-          "gallery": [
-            [
-              {
-                "src": "/case-studies/details/jugo-img3.png",
-                "width": 2880,
-                "height": 1250
-              }
-            ]
-          ]
+          "banner": {
+            "image": {
+              "src": "/case-studies/details/jugo-img3.png",
+              "width": 2880,
+              "height": 1250
+            },
+            "contain": true,
+            "imageHeight": 625
+          }
         },
         {
           "chapter": {
@@ -12021,7 +12150,8 @@
       "related": [
         "/case-studies/ngyns-gynecologic-search-platform",
         "/case-studies/mothership-parent-calendar-mobile-app"
-      ]
+      ],
+      "trailingSpace": true
     },
     "/case-studies/nb44-luxury-clothing-app": {
       "label": "nb44",
@@ -12033,14 +12163,6 @@
         "src": "/case-studies/details/logo-nb44.webp",
         "width": 356,
         "height": 185
-      },
-      "heroArt": {
-        "video": {
-          "src": "/case-studies/details/Nb44-o1_v2.mp4",
-          "width": 1000,
-          "height": 1000,
-          "poster": "/case-studies/media/nb44-luxury-clothing-app.webp"
-        }
       },
       "tags": [
         {
@@ -12121,7 +12243,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -12251,7 +12374,15 @@
       "related": [
         "/case-studies/trofi-collectibles-community-marketplace",
         "/case-studies/specswap-automotive-research-marketplace"
-      ]
+      ],
+      "heroArt": {
+        "video": {
+          "src": "/case-studies/details/Nb44-o1_v2.mp4",
+          "width": 1000,
+          "height": 1000,
+          "poster": "/case-studies/media/nb44-luxury-clothing-app.webp"
+        }
+      }
     },
     "/case-studies/gitcha-real-estate-marketplace-platform": {
       "label": "Gitcha",
@@ -12263,14 +12394,6 @@
         "src": "/case-studies/details/logo-gitcha.webp",
         "width": 593,
         "height": 169
-      },
-      "heroArt": {
-        "video": {
-          "src": "/case-studies/details/Gitcha_Anim-2025-1.mp4",
-          "width": 1000,
-          "height": 1000,
-          "poster": "/case-studies/media/gitcha-real-estate-marketplace-platform.webp"
-        }
       },
       "tags": [
         {
@@ -12351,7 +12474,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -12471,7 +12595,15 @@
       "related": [
         "/case-studies/schoolhouse-moolah-classroom-economy-platform",
         "/case-studies/predictionstrike-sports-investment-platform"
-      ]
+      ],
+      "heroArt": {
+        "video": {
+          "src": "/case-studies/details/Gitcha_Anim-2025-1.mp4",
+          "width": 1000,
+          "height": 1000,
+          "poster": "/case-studies/media/gitcha-real-estate-marketplace-platform.webp"
+        }
+      }
     },
     "/case-studies/gbix-alternative-investment-platform": {
       "label": "GBix",
@@ -12483,14 +12615,6 @@
         "src": "/case-studies/details/logo-gbix.webp",
         "width": 529,
         "height": 142
-      },
-      "heroArt": {
-        "video": {
-          "src": "/case-studies/details/GBix_Anim-2025-1.mp4",
-          "width": 1000,
-          "height": 1000,
-          "poster": "/case-studies/media/gbix-alternative-investment-platform.webp"
-        }
       },
       "tags": [
         {
@@ -12562,7 +12686,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -12682,7 +12807,15 @@
       "related": [
         "/case-studies/nyc-utility-provider-mobile-app-rebuild",
         "/case-studies/idex-corporation-risk-management-utilities-platform"
-      ]
+      ],
+      "heroArt": {
+        "video": {
+          "src": "/case-studies/details/GBix_Anim-2025-1.mp4",
+          "width": 1000,
+          "height": 1000,
+          "poster": "/case-studies/media/gbix-alternative-investment-platform.webp"
+        }
+      }
     },
     "/case-studies/medspal-global-health-data-platform": {
       "label": "MedsPal",
@@ -12694,14 +12827,6 @@
         "src": "/case-studies/details/logo-meds-pal.webp",
         "width": 600,
         "height": 153
-      },
-      "heroArt": {
-        "video": {
-          "src": "/case-studies/details/MedsPal_Anim-2025-1.mp4",
-          "width": 1000,
-          "height": 1000,
-          "poster": "/case-studies/media/medspal-global-health-data-platform.webp"
-        }
       },
       "tags": [
         {
@@ -12782,7 +12907,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -12907,7 +13033,15 @@
       "related": [
         "/case-studies/ngyns-gynecologic-search-platform",
         "/case-studies/brightsteps-clinical-reports-web-platform"
-      ]
+      ],
+      "heroArt": {
+        "video": {
+          "src": "/case-studies/details/MedsPal_Anim-2025-1.mp4",
+          "width": 1000,
+          "height": 1000,
+          "poster": "/case-studies/media/medspal-global-health-data-platform.webp"
+        }
+      }
     },
     "/case-studies/culdesac-sports-debate-app": {
       "label": "Culdesac",
@@ -12919,14 +13053,6 @@
         "src": "/case-studies/details/logo-culdesac.webp",
         "width": 932,
         "height": 129
-      },
-      "heroArt": {
-        "video": {
-          "src": "/case-studies/details/Culdesac-o1_v2.mp4",
-          "width": 1000,
-          "height": 1000,
-          "poster": "/case-studies/media/culdesac-sports-debate-app.webp"
-        }
       },
       "tags": [
         {
@@ -13007,7 +13133,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -13127,7 +13254,15 @@
       "related": [
         "/case-studies/mothership-parent-calendar-mobile-app",
         "/case-studies/drop-digital-wellbeing-social-screen-time-app"
-      ]
+      ],
+      "heroArt": {
+        "video": {
+          "src": "/case-studies/details/Culdesac-o1_v2.mp4",
+          "width": 1000,
+          "height": 1000,
+          "poster": "/case-studies/media/culdesac-sports-debate-app.webp"
+        }
+      }
     },
     "/case-studies/truconnect-government-phone-enrollment-platform": {
       "label": "TruConnect",
@@ -13139,14 +13274,6 @@
         "src": "/case-studies/details/logo-truconnect.webp",
         "width": 800,
         "height": 156
-      },
-      "heroArt": {
-        "video": {
-          "src": "/case-studies/details/TruConnect-o1_v2.mp4",
-          "width": 1000,
-          "height": 1000,
-          "poster": "/case-studies/media/truconnect-government-phone-enrollment-platform.webp"
-        }
       },
       "tags": [
         {
@@ -13231,7 +13358,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -13319,7 +13447,8 @@
                   "paragraph": "The new enrollment platform launched as a cornerstone of TruConnect’s mission to expand connectivity, enabling faster enrollments, reduced errors, and greater accessibility for underserved communities. The redesigned experience produced a 40% reduction in application drop-off and allowed users to complete enrollment 50% faster on average. These improvements created a smoother, more intuitive onboarding flow—one that helped increase mobile completion rates for Lifeline and ACP programs while reducing confusion, mistakes, and the need for support intervention."
                 },
                 {
-                  "paragraph": "Beyond immediate performance gains, the platform strengthened long-term business outcomes. The streamlined onboarding experience improved customer retention and lowered acquisition costs, as fewer applicants abandoned the process mid-flow. By delivering a compliant, mobile-first, and user-friendly enrollment system, TruConnect not only expanded its impact but also positioned itself as a digital-first leader in telecom services for vulnerable and traditionally hard-to-reach populations."
+                  "paragraph": "Beyond immediate performance gains, the platform strengthened long-term business outcomes. The streamlined onboarding experience improved customer retention and lowered acquisition costs, as fewer applicants abandoned the process mid-flow. By delivering a compliant, mobile-first, and user-friendly enrollment system, TruConnect not only expanded its impact but also positioned itself as a digital-first leader in telecom services for vulnerable and traditionally hard-to-reach populations.",
+                  "trailingBreaks": 2
                 }
               ],
               [
@@ -13367,7 +13496,15 @@
       "related": [
         "/case-studies/idex-corporation-risk-management-utilities-platform",
         "/case-studies/intterra-emergency-awareness-platform"
-      ]
+      ],
+      "heroArt": {
+        "video": {
+          "src": "/case-studies/details/TruConnect-o1_v2.mp4",
+          "width": 1000,
+          "height": 1000,
+          "poster": "/case-studies/media/truconnect-government-phone-enrollment-platform.webp"
+        }
+      }
     },
     "/case-studies/pocket-real-estate-platform": {
       "label": "pocket",
@@ -13379,14 +13516,6 @@
         "src": "/case-studies/details/logo-pocket.webp",
         "width": 612,
         "height": 209
-      },
-      "heroArt": {
-        "video": {
-          "src": "/case-studies/details/Pocket_Anim-2025-1.mp4",
-          "width": 1000,
-          "height": 1000,
-          "poster": "/case-studies/media/pocket-real-estate-platform.webp"
-        }
       },
       "tags": [
         {
@@ -13463,7 +13592,18 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
+          }
+        },
+        {
+          "embed": {
+            "kind": "rive",
+            "src": "https://rive.app/s/gTwMQljpEEqmK-Mgplsn2g/embed",
+            "height": 1000,
+            "heightMobile": 500,
+            "width": 2500,
+            "background": "#fafafa"
           }
         },
         {
@@ -13509,6 +13649,16 @@
           }
         },
         {
+          "embed": {
+            "kind": "lottie",
+            "src": "https://gojilabs.com/wp-content/uploads/2024/01/Pocket_Animation_Section-4.json",
+            "height": 775,
+            "heightMobile": 375,
+            "width": 1460,
+            "background": "#fafafa"
+          }
+        },
+        {
           "chapter": {
             "title": "The Impact",
             "columns": [
@@ -13533,6 +13683,28 @@
             ],
             "shaded": true
           }
+        },
+        {
+          "embed": {
+            "kind": "lottie",
+            "src": "https://gojilabs.com/wp-content/uploads/2024/02/Pocket_Animation_Section-5-1.json",
+            "height": 370,
+            "heightMobile": 370,
+            "width": 1500,
+            "background": "linear-gradient(180deg,rgb(229,237,244) 0%,rgb(215,227,236) 100%)",
+            "padding": 80,
+            "paddingMobile": 40
+          }
+        },
+        {
+          "embed": {
+            "kind": "rive",
+            "src": "https://rive.app/s/YwKbKj0Ag0C5F91hrRdX3w/embed",
+            "height": 1000,
+            "heightMobile": 500,
+            "width": 2500,
+            "afterReview": true
+          }
         }
       ],
       "review": {
@@ -13546,7 +13718,15 @@
       },
       "related": [
         "/case-studies/gitcha-real-estate-marketplace-platform"
-      ]
+      ],
+      "heroArt": {
+        "video": {
+          "src": "/case-studies/details/Pocket_Anim-2025-1.mp4",
+          "width": 1000,
+          "height": 1000,
+          "poster": "/case-studies/media/pocket-real-estate-platform.webp"
+        }
+      }
     },
     "/case-studies/changefi-banking-app-social-equity": {
       "label": "ChangeFi",
@@ -13558,13 +13738,6 @@
         "src": "/case-studies/details/logo-change-banking.webp",
         "width": 649,
         "height": 172
-      },
-      "heroArt": {
-        "image": {
-          "src": "/case-studies/details/changefi-hero.webp",
-          "width": 1000,
-          "height": 1062
-        }
       },
       "tags": [
         {
@@ -13646,7 +13819,8 @@
                 "width": 2400,
                 "height": 1080
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -13754,7 +13928,14 @@
       "related": [
         "/case-studies/nyc-utility-provider-mobile-app-rebuild",
         "/case-studies/idex-corporation-risk-management-utilities-platform"
-      ]
+      ],
+      "heroArt": {
+        "image": {
+          "src": "/case-studies/details/changefi-hero.webp",
+          "width": 1000,
+          "height": 1062
+        }
+      }
     },
     "/case-studies/healthpod-fqhc-communication-tool": {
       "label": "HealthPod",
@@ -13766,13 +13947,6 @@
         "src": "/case-studies/details/logo-healthpod.webp",
         "width": 540,
         "height": 169
-      },
-      "heroArt": {
-        "image": {
-          "src": "/case-studies/details/healthpod-hero.webp",
-          "width": 1000,
-          "height": 1000
-        }
       },
       "tags": [
         {
@@ -13851,7 +14025,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -13971,7 +14146,14 @@
       "related": [
         "/case-studies/ngyns-gynecologic-search-platform",
         "/case-studies/mothership-parent-calendar-mobile-app"
-      ]
+      ],
+      "heroArt": {
+        "image": {
+          "src": "/case-studies/details/healthpod-hero.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      }
     },
     "/case-studies/imwca-workers-compensation-portal": {
       "label": "IMWCA",
@@ -13983,13 +14165,6 @@
         "src": "/case-studies/details/logo-imwca.webp",
         "width": 601,
         "height": 161
-      },
-      "heroArt": {
-        "image": {
-          "src": "/case-studies/details/imwca-hero.webp",
-          "width": 1000,
-          "height": 1008
-        }
       },
       "tags": [
         {
@@ -14058,7 +14233,8 @@
                 "width": 2400,
                 "height": 1000
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -14173,7 +14349,14 @@
       "related": [
         "/case-studies/idex-corporation-risk-management-utilities-platform",
         "/case-studies/intterra-emergency-awareness-platform"
-      ]
+      ],
+      "heroArt": {
+        "image": {
+          "src": "/case-studies/details/imwca-hero.webp",
+          "width": 1000,
+          "height": 1008
+        }
+      }
     },
     "/case-studies/recco-verified-review-platform": {
       "label": "Recco",
@@ -14185,13 +14368,6 @@
         "src": "/case-studies/details/logo-recco.webp",
         "width": 740,
         "height": 176
-      },
-      "heroArt": {
-        "image": {
-          "src": "/case-studies/media/recco-verified-review-platform.webp",
-          "width": 2000,
-          "height": 2000
-        }
       },
       "tags": [
         {
@@ -14249,19 +14425,20 @@
                   "paragraph": "The challenge was to design a platform that provided robust verification without adding friction for users. Recco needed to balance trust and transparency with a smooth shopping experience, ensuring adoption by both consumers and retailers."
                 }
               ]
-            ]
+            ],
+            "narrowTitle": true
           }
         },
         {
-          "gallery": [
-            [
-              {
-                "src": "/case-studies/details/unsplash_tXiMrX3Gc-g-2448x1121-1.png",
-                "width": 2448,
-                "height": 1121
-              }
-            ]
-          ]
+          "banner": {
+            "image": {
+              "src": "/case-studies/details/unsplash_tXiMrX3Gc-g-2448x1121-1.png",
+              "width": 2448,
+              "height": 1121
+            },
+            "contain": true,
+            "imageHeight": 550
+          }
         },
         {
           "chapter": {
@@ -14303,22 +14480,27 @@
           }
         },
         {
-          "gallery": [
-            [
+          "gallery": {
+            "layout": "grid",
+            "columns": 2,
+            "gap": 16,
+            "items": [
               {
-                "src": "/case-studies/details/recco-gallery-2.webp",
-                "width": 1000,
-                "height": 878
-              }
-            ],
-            [
+                "image": {
+                  "src": "/case-studies/details/recco-gallery-2.webp",
+                  "width": 1000,
+                  "height": 878
+                }
+              },
               {
-                "src": "/case-studies/details/recco-gallery-1.webp",
-                "width": 1000,
-                "height": 878
+                "image": {
+                  "src": "/case-studies/details/recco-gallery-1.webp",
+                  "width": 1000,
+                  "height": 878
+                }
               }
             ]
-          ]
+          }
         },
         {
           "chapter": {
@@ -14372,13 +14554,6 @@
         "width": 852,
         "height": 200
       },
-      "heroArt": {
-        "image": {
-          "src": "/case-studies/media/distropro-royalty-metadata-platform.webp",
-          "width": 2000,
-          "height": 2000
-        }
-      },
       "tags": [
         {
           "title": "Industry",
@@ -14424,19 +14599,19 @@
                   "paragraph": "The challenge was to build a system capable of handling large volumes of royalty data while ensuring transparency and usability for a wide range of users. Distro Pro needed to position itself as a trusted, user-first solution in an industry where skepticism toward digital platforms is common."
                 }
               ]
-            ]
+            ],
+            "narrowTitle": true
           }
         },
         {
-          "gallery": [
-            [
-              {
-                "src": "/case-studies/details/distro-img2-2448x839.webp",
-                "width": 2448,
-                "height": 839
-              }
-            ]
-          ]
+          "banner": {
+            "image": {
+              "src": "/case-studies/details/distro-img2-2448x839.webp",
+              "width": 2448,
+              "height": 839
+            },
+            "contain": true
+          }
         },
         {
           "chapter": {
@@ -14468,29 +14643,44 @@
           }
         },
         {
-          "gallery": [
-            [
+          "gallery": {
+            "layout": "grid",
+            "columns": 2,
+            "gap": 16,
+            "items": [
               {
-                "src": "/case-studies/details/distro-img3-3.webp",
-                "width": 1000,
-                "height": 1191
-              }
-            ],
-            [
+                "image": {
+                  "src": "/case-studies/details/distro-img3-3.webp",
+                  "width": 1000,
+                  "height": 1191
+                },
+                "rowSpan": 2,
+                "align": "start"
+              },
               {
-                "src": "/case-studies/details/distro-img3-1.webp",
-                "width": 1190,
-                "height": 1052
-              }
-            ],
-            [
+                "image": {
+                  "src": "/case-studies/details/distro-img3-1.webp",
+                  "width": 1190,
+                  "height": 1052
+                },
+                "background": true,
+                "padding": 0,
+                "paddingMobile": 0,
+                "width": 390
+              },
               {
-                "src": "/case-studies/details/distro-img3-2.webp",
-                "width": 1194,
-                "height": 1036
+                "image": {
+                  "src": "/case-studies/details/distro-img3-2.webp",
+                  "width": 1194,
+                  "height": 1036
+                },
+                "background": true,
+                "padding": 0,
+                "paddingMobile": 0,
+                "width": 390
               }
             ]
-          ]
+          }
         },
         {
           "chapter": {
@@ -14540,13 +14730,6 @@
         "src": "/case-studies/details/logo-kitchen-table.webp",
         "width": 240,
         "height": 240
-      },
-      "heroArt": {
-        "image": {
-          "src": "/case-studies/media/kitchen-table-community-app.webp",
-          "width": 2000,
-          "height": 2000
-        }
       },
       "tags": [
         {
@@ -14610,7 +14793,8 @@
                 "width": 1911,
                 "height": 1231
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -14646,22 +14830,27 @@
           }
         },
         {
-          "gallery": [
-            [
+          "gallery": {
+            "layout": "grid",
+            "columns": 2,
+            "gap": 16,
+            "items": [
               {
-                "src": "/case-studies/details/kitchen-img3-1.webp",
-                "width": 1102,
-                "height": 988
-              }
-            ],
-            [
+                "image": {
+                  "src": "/case-studies/details/kitchen-img3-1.webp",
+                  "width": 1102,
+                  "height": 988
+                }
+              },
               {
-                "src": "/case-studies/details/kitchen-img3-2.webp",
-                "width": 1102,
-                "height": 1018
+                "image": {
+                  "src": "/case-studies/details/kitchen-img3-2.webp",
+                  "width": 1102,
+                  "height": 1018
+                }
               }
             ]
-          ]
+          }
         },
         {
           "chapter": {
@@ -14724,13 +14913,6 @@
         "src": "/case-studies/details/logo-boon.webp",
         "width": 604,
         "height": 176
-      },
-      "heroArt": {
-        "image": {
-          "src": "/case-studies/media/boon-employee-referral-platform.webp",
-          "width": 2000,
-          "height": 2000
-        }
       },
       "tags": [
         {
@@ -14799,7 +14981,8 @@
                   ]
                 }
               ]
-            ]
+            ],
+            "narrowTitle": true
           }
         },
         {
@@ -14820,34 +15003,45 @@
                     ", we built a scalable platform designed for growth."
                   ]
                 }
-              ]
+              ],
+              []
             ]
           }
         },
         {
-          "gallery": [
-            [
+          "gallery": {
+            "layout": "grid",
+            "columns": 3,
+            "gap": 16,
+            "items": [
               {
-                "src": "/case-studies/details/boon-img3-1.webp",
-                "width": 1102,
-                "height": 1165
-              }
-            ],
-            [
+                "image": {
+                  "src": "/case-studies/details/boon-img3-1.webp",
+                  "width": 1102,
+                  "height": 1165
+                },
+                "colSpan": 2,
+                "rowSpan": 2,
+                "align": "start"
+              },
               {
-                "src": "/case-studies/details/boon-img3-2.webp",
-                "width": 1150,
-                "height": 962
-              }
-            ],
-            [
+                "image": {
+                  "src": "/case-studies/details/boon-img3-2.webp",
+                  "width": 1150,
+                  "height": 962
+                },
+                "align": "start"
+              },
               {
-                "src": "/case-studies/details/boon-img1.webp",
-                "width": 1102,
-                "height": 812
+                "image": {
+                  "src": "/case-studies/details/boon-img1.webp",
+                  "width": 1102,
+                  "height": 812
+                },
+                "align": "start"
               }
             ]
-          ]
+          }
         },
         {
           "chapter": {
@@ -14908,13 +15102,6 @@
         "width": 280,
         "height": 240
       },
-      "heroArt": {
-        "image": {
-          "src": "/case-studies/media/daypoint-time-tracking-app.webp",
-          "width": 2000,
-          "height": 2000
-        }
-      },
       "tags": [
         {
           "title": "Industry",
@@ -14968,7 +15155,8 @@
                 "width": 2448,
                 "height": 1121
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -15001,29 +15189,37 @@
           }
         },
         {
-          "gallery": [
-            [
+          "gallery": {
+            "layout": "grid",
+            "columns": 2,
+            "gap": 16,
+            "items": [
               {
-                "src": "/case-studies/details/DayPoint_CaseStudy_FeatureImage.jpg",
-                "width": 827,
-                "height": 366
-              }
-            ],
-            [
+                "image": {
+                  "src": "/case-studies/details/DayPoint_CaseStudy_FeatureImage.jpg",
+                  "width": 827,
+                  "height": 366
+                }
+              },
               {
-                "src": "/case-studies/details/daypoint6.jpg",
-                "width": 750,
-                "height": 1334
-              }
-            ],
-            [
+                "image": {
+                  "src": "/case-studies/details/daypoint6.jpg",
+                  "width": 750,
+                  "height": 1334
+                },
+                "rowSpan": 2,
+                "width": 350
+              },
               {
-                "src": "/case-studies/details/daypoint-slide.png",
-                "width": 740,
-                "height": 600
+                "image": {
+                  "src": "/case-studies/details/daypoint-slide.png",
+                  "width": 740,
+                  "height": 600
+                },
+                "width": 370
               }
             ]
-          ]
+          }
         },
         {
           "chapter": {
@@ -15074,13 +15270,6 @@
         "width": 472,
         "height": 256
       },
-      "heroArt": {
-        "image": {
-          "src": "/case-studies/media/xo-couples-wellness-app.webp",
-          "width": 2000,
-          "height": 2000
-        }
-      },
       "tags": [
         {
           "title": "Industry",
@@ -15116,15 +15305,16 @@
       "website": "http://xoapp.co",
       "sections": [
         {
-          "gallery": [
-            [
-              {
-                "src": "/case-studies/details/xo-img2.webp",
-                "width": 3080,
-                "height": 1163
-              }
-            ]
-          ]
+          "banner": {
+            "image": {
+              "src": "/case-studies/details/xo-img2.webp",
+              "width": 3080,
+              "height": 1163
+            },
+            "contain": true,
+            "color": "#f7f7f7",
+            "imageHeight": 582
+          }
         },
         {
           "chapter": {
@@ -15146,7 +15336,8 @@
                   "paragraph": "The challenge was to design a product that balanced intimacy with usability. It needed to feel personal without being intrusive, structured without being rigid, and credible without feeling clinical. The app also had to resonate with couples of different ages and cultural backgrounds while remaining simple to use."
                 }
               ]
-            ]
+            ],
+            "narrowTitle": true
           }
         },
         {
@@ -15189,22 +15380,33 @@
           }
         },
         {
-          "gallery": [
-            [
+          "gallery": {
+            "layout": "grid",
+            "columns": 2,
+            "gap": 16,
+            "items": [
               {
-                "src": "/case-studies/details/xo-img3-1.webp",
-                "width": 1357,
-                "height": 985
-              }
-            ],
-            [
+                "image": {
+                  "src": "/case-studies/details/xo-img3-1.webp",
+                  "width": 1357,
+                  "height": 985
+                },
+                "background": true,
+                "padding": 16,
+                "paddingMobile": 8
+              },
               {
-                "src": "/case-studies/details/xo-img3-2.webp",
-                "width": 1220,
-                "height": 1320
+                "image": {
+                  "src": "/case-studies/details/xo-img3-2.webp",
+                  "width": 1220,
+                  "height": 1320
+                },
+                "background": true,
+                "padding": 16,
+                "paddingMobile": 8
               }
             ]
-          ]
+          }
         },
         {
           "chapter": {
@@ -15257,13 +15459,6 @@
         "src": "/case-studies/details/logo-kaption-this.webp",
         "width": 560,
         "height": 200
-      },
-      "heroArt": {
-        "image": {
-          "src": "/case-studies/media/kaption-this-mobile-game-app.webp",
-          "width": 2000,
-          "height": 2000
-        }
       },
       "tags": [
         {
@@ -15323,7 +15518,8 @@
                 "width": 1200,
                 "height": 992
               }
-            }
+            },
+            "narrowTitle": true
           }
         },
         {
@@ -15409,7 +15605,7 @@
   },
   "related": {
     "/case-studies/nyc-utility-provider-mobile-app-rebuild": {
-      "label": "Con Edison",
+      "label": "Major East Coast Energy Provider",
       "category": "Enterprise",
       "title": "A Modern Mobile Platform for Millions of Energy Customers.",
       "summary": "A technical audit and strategy sprint that turned a major east coast utility provider's legacy mobile app into a fully scoped, 3-phase rebuild plan.",
@@ -15480,7 +15676,8 @@
         "width": 1125,
         "height": 1191,
         "alt": "Mothership"
-      }
+      },
+      "title": "Taking the Mental Load Off Parents With AI Calendar Capture."
     },
     "/case-studies/ten-tenths-motor-club": {
       "label": "Ten Tenths Motor Club",
@@ -15491,7 +15688,7 @@
         "height": 64,
         "alt": "Ten Tenths Motor Club's Logo"
       },
-      "title": "A Luxury Automotive Club Membership Platform",
+      "title": "A Luxury Automotive Club Membership Platform.",
       "metrics": [
         {
           "value": "3x",
@@ -15526,7 +15723,7 @@
         "height": 48,
         "alt": "Drop's Logo"
       },
-      "title": "Designing a Social, Ethical Approach to Digital Wellbeing",
+      "title": "Designing a Social, Ethical Approach to Digital Wellbeing.",
       "summary": "A social digital wellbeing app designed to reduce screen time through motivation, accountability, and ethical product design.",
       "image": {
         "src": "/case-studies/details/drop-card.webp",
@@ -15550,7 +15747,7 @@
         "height": 66,
         "alt": "Trofi's Logo"
       },
-      "title": "Building a Collector-First Marketplace for the Modern Collectibles Economy",
+      "title": "Building a Collector-First Marketplace for the Modern Collectibles Economy.",
       "metrics": [
         {
           "value": "2.7x",
@@ -15577,7 +15774,7 @@
       }
     },
     "/case-studies/ngyns-gynecologic-search-platform": {
-      "label": "NGynS / Visionary ASC",
+      "label": "NGynS",
       "category": "Artificial Intelligence",
       "logo": {
         "src": "/case-studies/details/logo-NGynS.webp",
@@ -15606,7 +15803,8 @@
         "width": 1125,
         "height": 1191,
         "alt": "NGynS / Visionary ASC"
-      }
+      },
+      "title": "Replacing Confusion With Clarity in Women’s Specialist Care."
     },
     "/case-studies/wingtap-digital-giving-platform": {
       "label": "Wingtap",
@@ -15617,7 +15815,7 @@
         "height": 64,
         "alt": "Wingtap's Logo"
       },
-      "title": "Turning Everyday Giving Into Sustained Social Impact",
+      "title": "Turning Everyday Giving Into Sustained Social Impact.",
       "summary": "A donor-first mobile platform that makes charitable giving feel simpler, more trustworthy, and easier to sustain through micro-donations and transparent nonprofit discovery.",
       "image": {
         "src": "/case-studies/details/wingtap-723x517-1.webp",
@@ -15641,7 +15839,7 @@
         "height": 67,
         "alt": "KCRW's Logo"
       },
-      "title": "Reimagining a Legacy Radio Station's Mobile App for the Next Generation",
+      "title": "Reimagining a Legacy Radio Station's Mobile App for the Next Generation.",
       "metrics": [
         {
           "value": "5,000",
@@ -15670,7 +15868,7 @@
         "height": 35,
         "alt": "Superfeel's Logo"
       },
-      "title": "Designing an Authentic Social Connection For a Generation",
+      "title": "Beyond the Highlight Reel: Designing for Authentic Social Connection.",
       "metrics": [
         {
           "value": "35%",
@@ -15705,7 +15903,7 @@
         "height": 256,
         "alt": "Schoolhouse Moolah's Logo"
       },
-      "title": "A Gamified Classroom Economy That Teaches Financial Literacy",
+      "title": "A Gamified Classroom Economy That Teaches Financial Literacy.",
       "metrics": [
         {
           "value": "25%",
@@ -15775,7 +15973,7 @@
         "height": 256,
         "alt": "Plaza's Logo"
       },
-      "title": "Bringing Community and Personalization to Local Food Discovery",
+      "title": "Bringing Community and Personalization to Local Food Discovery.",
       "metrics": [
         {
           "value": "46%",

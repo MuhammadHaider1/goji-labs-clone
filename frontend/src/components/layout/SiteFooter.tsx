@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import Link from "next/link";
-import { bookingCta, contactEmail, contactPhone, footerGroups, socialLinks, type NavLink } from "@/data/gojiData";
+import { bookingCta, contactPhone, footerGroups, publicContactEmail, socialLinks, type NavLink } from "@/data/gojiData";
 import Arrow from "@/components/ui/Arrow";
 import styles from "./SiteFooter.module.css";
 
@@ -79,7 +79,7 @@ export default function SiteFooter() {
           </div>
           <p className={styles.legal}>Ⓒ 2026 Goji Labs LLC | <Link href="/privacy-and-terms">Privacy &amp; Terms</Link></p>
           <address className={styles.contact}>
-            <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+            <a href={`mailto:${publicContactEmail}`}>{publicContactEmail}</a>
             <a href={contactPhone.href}>{contactPhone.label}</a>
           </address>
         </div>

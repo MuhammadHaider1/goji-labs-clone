@@ -6,8 +6,8 @@ type StudyImage = { src: string; width: number; height: number; alt?: string };
 export type StudyArt = { image: StudyImage } | { video: VideoAsset };
 
 export type RichText = string | (string | { bold: string } | (StudyLink & { newTab?: boolean }))[];
-type TextBlock = { paragraph: RichText } | { steps: RichText[] };
-export type StudyChapter = { title: string; columns: TextBlock[][]; compactColumns?: boolean; shaded?: boolean; art?: StudyArt };
+type TextBlock = { paragraph: RichText; trailingBreaks?: number } | { steps: RichText[] };
+export type StudyChapter = { title: string; columns: TextBlock[][]; compactColumns?: boolean; narrowTitle?: boolean; shaded?: boolean; art?: StudyArt };
 type Banner = {
   image: StudyImage;
   color?: string;
@@ -15,9 +15,51 @@ type Banner = {
   backgroundSize?: string;
   bordered?: boolean;
   centered?: boolean;
+  contain?: boolean;
+  imageHeight?: number;
+  height?: number;
 };
 type Result = { title: string; description?: string; value: string };
-export type StudySection = { chapter: StudyChapter } | { banner: Banner } | { gallery: StudyImage[][] } | { results: Result[] };
+export type StudyGridItem = {
+  image: StudyImage;
+  colSpan?: number;
+  rowSpan?: number;
+  width?: number;
+  background?: boolean;
+  align?: "start";
+  padding?: number;
+  paddingMobile?: number;
+};
+export type StudyGallery =
+  | StudyImage[][]
+  | {
+      layout: "grid";
+      columns: number;
+      columnsMobile?: number;
+      gap?: number;
+      gapMobile?: number;
+      items: StudyGridItem[];
+    }
+  | {
+      layout: "columns";
+      columns: StudyImage[][];
+      widths?: number[];
+      gap?: number;
+      gapMobile?: number;
+      fullBleed?: boolean;
+    };
+export type StudyEmbed = {
+  kind: "rive" | "lottie";
+  src: string;
+  height: number;
+  heightMobile?: number;
+  width?: number;
+  background?: string;
+  padding?: number;
+  paddingMobile?: number;
+  afterReview?: boolean;
+};
+export type StudySection = { chapter: StudyChapter } | { banner: Banner } | { gallery: StudyGallery; flushTop?: boolean } | { results: Result[] } | { embed: StudyEmbed };
 
 export type StudyDetail = {
   label: string;
@@ -26,12 +68,14 @@ export type StudyDetail = {
   headline: string;
   intro: string;
   logo?: StudyImage;
-  heroArt: StudyArt;
+  heroArt?: StudyArt;
   tags: { title: string; links: StudyLink[] }[];
   website?: string;
+  insetInfo?: boolean;
   sections: StudySection[];
   review?: { name: string; role?: string; portrait?: StudyImage; quote: string };
   related: string[];
+  trailingSpace?: boolean;
 };
 
 type RelatedStudy = {
@@ -45,5 +89,7 @@ type RelatedStudy = {
   mobileImage?: StudyImage;
 };
 
-export const studyDetails = new Map<string, StudyDetail>(Object.entries(content.studies));
+export const studyDetails = new Map<string, StudyDetail>(
+  Object.entries(content.studies) as unknown as [string, StudyDetail][],
+);
 export const relatedStudies: Readonly<Record<string, RelatedStudy>> = content.related;

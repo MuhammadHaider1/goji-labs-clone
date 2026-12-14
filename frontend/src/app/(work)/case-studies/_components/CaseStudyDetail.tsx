@@ -11,18 +11,20 @@ import styles from "./CaseStudyDetail.module.css";
 function StudyHero({ study }: { study: StudyDetail }) {
   const { headline, logo, heroArt, tags, website } = study;
   return (
-    <header className={`${styles.section} ${styles.hero}`}>
+    <header className={`${styles.section} ${styles.hero}`} data-inset={study.insetInfo || undefined} data-solo={!heroArt || undefined}>
       <div className={styles.inner}>
         <Link className={styles.back} href="/case-studies"><Arrow />Back to all Case Studies</Link>
-        <div className={styles.heroColumns} data-video={"video" in heroArt || undefined}>
+        <div className={styles.heroColumns} data-video={heroArt && "video" in heroArt || undefined}>
           <div className={styles.heroCopy}>
             {logo && <Image className={styles.logo} {...logo} alt={study.label} loading="eager" unoptimized />}
             <h1>{headline.replace(/\.$/, "")}{headline.endsWith(".") && <span>.</span>}</h1>
             <p>{study.intro}</p>
           </div>
-          <div className={styles.heroArt}>
-            <ProjectArt art={heroArt} label={`${study.label} product overview`} eager />
-          </div>
+          {heroArt && (
+            <div className={styles.heroArt}>
+              <ProjectArt art={heroArt} label={`${study.label} product overview`} eager />
+            </div>
+          )}
         </div>
         <div className={styles.info}>
           <dl className={styles.tagGroups}>
@@ -65,13 +67,18 @@ function ProjectReview({ study }: { study: StudyDetail }) {
 }
 
 export default function CaseStudyDetail({ study }: { study: StudyDetail }) {
+  const isAfterReview = (section: StudyDetail["sections"][number]) => "embed" in section && !!section.embed.afterReview;
+  const before = study.sections.filter((section) => !isAfterReview(section));
+  const after = study.sections.filter(isAfterReview);
   return (
     <ContentPage>
       <div className={styles.detail}>
         <article>
           <StudyHero study={study} />
-          {study.sections.map((section, index) => <StudyStory key={index} section={section} project={study.label} />)}
+          {before.map((section, index) => <StudyStory key={index} section={section} project={study.label} />)}
           <ProjectReview study={study} />
+          {after.map((section, index) => <StudyStory key={`after-${index}`} section={section} project={study.label} />)}
+          {study.trailingSpace && <div className={styles.trailingSpace} aria-hidden="true" />}
         </article>
         <RelatedStudies links={study.related} />
       </div>
