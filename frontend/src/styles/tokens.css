@@ -55,11 +55,11 @@
   --space-12: 3rem;
 
   /* Solid Goji Labs header. These roles are independent of the Hero palette. */
-  --nav-bg: #FFFFFF;
-  --nav-text: #000000;
+  --nav-bg: #1E40AF;
+  --nav-text: #FFFFFF;
   --nav-accent: #DA3750;
   --nav-muted: #696767;
-  --nav-border: var(--border-width) solid #EDECEC;
+  --nav-border: var(--border-width) solid #FFFFFF40;
   --nav-tile-border: var(--border-width) solid #E3E1E1;
   --nav-arrow-border: var(--border-width) solid #C7C4C4;
   --nav-radius: 0;
