@@ -277,13 +277,30 @@
 
 .mobileCta {
   justify-content: space-between;
-  background: var(--nav-text);
-  color: var(--nav-bg);
+  border: var(--border-width) solid currentColor;
+  background: transparent;
+  color: var(--nav-text);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.01em;
+  transition: color var(--nav-transition), background-color var(--nav-transition),
+    border-color var(--nav-transition);
+}
+
+.mobileCta .arrow {
+  width: var(--nav-cta-icon-size);
+  height: var(--nav-cta-icon-size);
+  padding: 0;
+  transition: transform var(--nav-transition);
 }
 
 .mobileCta:is(:hover, [data-active]) {
-  background: var(--nav-bg);
-  color: var(--nav-accent);
+  border-color: var(--nav-accent);
+  background: var(--nav-accent);
+  color: var(--text-inverse);
+}
+
+.mobileCta:is(:hover, [data-active]) .arrow {
+  transform: translate(2px, -2px);
 }
 
 @media (width < 783px) {
