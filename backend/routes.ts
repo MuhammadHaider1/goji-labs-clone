@@ -11,7 +11,7 @@ const submission = z.discriminatedUnion("action", [
   z.object({ action: z.literal("signup"), name: z.string().trim().min(1, "Enter your name.").max(100), email, password: newPassword }),
   z.object({ action: z.literal("login"), email, password }),
   z.object({ action: z.literal("google") }),
-  z.object({ action: z.literal("verify-email"), email, code: z.string().regex(/^\d{6}$/, "Enter the six-digit verification code.") }),
+  z.object({ action: z.literal("verify-email"), email, code: z.string().trim().regex(/^\d{6}$/, "Enter the six-digit code.") }),
   z.object({ action: z.literal("resend"), email }),
   z.object({ action: z.literal("forgot-password"), email }),
   z.object({ action: z.literal("reset-password"), token: z.string().min(1).max(1024), newPassword }),
@@ -36,6 +36,25 @@ function authError(error: { status: number; code?: string }, fallback: string) {
   if (error.status === 429) return message("Too many attempts. Wait a few minutes and try again.", 429);
   if (error.status >= 500 || error.code === "feature_not_supported") return message(unavailable, 503);
   return message(fallback, 400);
+}
+
+type Auth = ReturnType<typeof authServer>;
+
+// The 0.8 SDK exposes the OTP plugin at runtime but types part of it as unknown.
+function emailOtp(auth: Auth) {
+  return auth.emailOtp as unknown as {
+    sendVerificationOtp(input: { email: string; type: "email-verification" }): Promise<{ error: { status: number; code?: string } | null }>;
+    verifyEmail(input: { email: string; otp: string }): Promise<{ error: { status: number; code?: string } | null }>;
+  };
+}
+
+async function sendVerificationCode(auth: Auth, address: string) {
+  try {
+    const { error } = await emailOtp(auth).sendVerificationOtp({ email: address, type: "email-verification" });
+    return !error;
+  } catch {
+    return false;
+  }
 }
 
 export async function GET(request: NextRequest, context: Context) {
@@ -76,13 +95,34 @@ export async function POST(request: Request, context: Context) {
         if (error && !["user_already_exists", "email_exists"].includes(error.code ?? "")) {
           return authError(error, "Unable to create an account with those details.");
         }
-        return navigate("/verify-email");
+        if (await currentAccount()) return navigate("/account");
+        if (error) return message("An account with that email already exists. Log in instead.", 400);
+        const sent = await sendVerificationCode(auth, email);
+        return navigate(`/verify-email?email=${encodeURIComponent(email)}${sent ? "" : "&sent=0"}`);
       }
       case "login": {
         const { data, error } = await auth.signIn.email({ email: input.email, password: input.password });
-        if (error?.code === "email_not_confirmed") return navigate("/verify-email");
+        if (error?.code === "email_not_confirmed") {
+          await sendVerificationCode(auth, input.email);
+          return navigate(`/verify-email?email=${encodeURIComponent(input.email)}`);
+        }
         if (error) return authError(error, "Incorrect email or password.");
-        return navigate(data?.user.emailVerified ? "/account" : "/verify-email");
+        if (data?.user && data.user.emailVerified === false) {
+          await sendVerificationCode(auth, input.email);
+          return navigate(`/verify-email?email=${encodeURIComponent(input.email)}`);
+        }
+        return navigate("/account");
+      }
+      case "resend": {
+        const sent = await sendVerificationCode(auth, input.email);
+        if (!sent) return message("We couldn’t send a new code. Wait a minute and try again.", 503);
+        return message("We sent a new six-digit code to your email.");
+      }
+      case "verify-email": {
+        const otp = emailOtp(auth);
+        const { error } = await otp.verifyEmail({ email: input.email, otp: input.code });
+        if (error) return authError(error, "That code is invalid or expired. Request a new code and try again.");
+        return navigate("/login?verified=1");
       }
       case "google": {
         if (!config.googleEnabled) return message("Google sign-in is unavailable here. Please continue with email.", 404);
@@ -95,20 +135,6 @@ export async function POST(request: Request, context: Context) {
         if (error) return authError(error, "Couldn’t start Google sign-in. Try again or continue with email.");
         if (!data?.url) return message(unavailable, 503);
         return navigate(data.url);
-      }
-      case "resend": {
-        const { error } = await auth.sendVerificationEmail({ email: input.email });
-        if (error && error.code !== "user_not_found" && error.status !== 400) return authError(error, unavailable);
-        return message("If this account needs verification, we’ve sent a new code.");
-      }
-      case "verify-email": {
-        // The 0.8 SDK exposes this plugin at runtime but types it as unknown.
-        const otp = auth.emailOtp as {
-          verifyEmail(input: { email: string; otp: string }): Promise<{ error: { status: number } | null }>;
-        };
-        const { error } = await otp.verifyEmail({ email: input.email, otp: input.code });
-        if (error) return authError(error, "That code is invalid or expired. Request a new code and try again.");
-        return navigate("/login?verified=1");
       }
       case "forgot-password": {
         const { error } = await auth.requestPasswordReset({

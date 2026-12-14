@@ -23,7 +23,7 @@ fi
 
 "${neon[@]}" neon-auth config email-password update "${target[@]}" \
   --enabled --require-email-verification --email-verification-method otp \
-  --send-verification-email-on-sign-up --no-auto-sign-in-after-verification \
+  --no-send-verification-email-on-sign-up --no-auto-sign-in-after-verification \
   --revoke-sessions-on-password-reset
 "${neon[@]}" api "/projects/$project/branches/$branch/auth/config" -X PATCH -f 'name=Goji Labs Replica'
 "${neon[@]}" neon-auth "${domain[@]}" "${target[@]}"

@@ -14,7 +14,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
     <AccountScreen title="Log in" description="Sign in to your replica account.">
       {googleEnabled && google === "error" && <p role="alert">Google sign-in wasn’t completed. Try again or log in with email.</p>}
-      {verified === "1" && <p role="status">Email verified. You can now log in.</p>}
+      {verified === "1" && <p role="status">Email verified. Log in with your new account.</p>}
       {reset === "1" && <p role="status">Password reset. Log in with your new password.</p>}
       <p>New here? <Link href="/signup">Sign up</Link></p>
       {googleEnabled && <GoogleSignIn />}
@@ -22,7 +22,6 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
         <EmailField />
         <CurrentPasswordField name="password" label="Password" />
       </AuthForm>
-      <Link href="/verify-email">Verify your email</Link>
     </AccountScreen>
   );
 }

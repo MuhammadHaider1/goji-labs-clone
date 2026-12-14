@@ -53,7 +53,7 @@ Messages are not emailed during normal chat. The team is emailed only when a vis
    ```
 
 3. In `frontend/.env.local` (see [`frontend/.env.example`](frontend/.env.example)), set `NEON_AUTH_BASE_URL` to that branch's **Auth URL** (not the SQL connection string), generate `NEON_AUTH_COOKIE_SECRET` with `openssl rand -hex 32`, and set `AUTH_APP_ORIGIN` to the exact application origin. Restart the app. All three settings are server-only.
-4. The navbar now links to `/login` or `/account` on desktop and mobile. Email signup sends a six-digit code; `/verify-email` can resend it. `/forgot-password` sends a single-use link to `/reset-password`. `/account/security` requires the current password and signs out other sessions. Booking stays public at `/book-a-call`.
+4. The navbar now links to `/login` or `/account` on desktop and mobile. Email signup sends a six-digit code; `/verify-email` asks only for the code because the email comes from signup. `/forgot-password` sends a single-use link to `/reset-password`. `/account/security` requires the current password and signs out other sessions. Booking stays public at `/book-a-call`.
 
 ### Preview and production
 

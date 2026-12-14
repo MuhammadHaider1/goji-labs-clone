@@ -8,7 +8,7 @@ export const metadata = { title: "Create an account" };
 
 export default function SignupPage() {
   return (
-    <AccountScreen title="Create an account" description="If you sign up with email, we’ll send you a six-digit verification code.">
+    <AccountScreen title="Create an account" description="Enter your name, email address, and a password. We’ll send a six-digit code to confirm your email.">
       {authConfig()?.googleEnabled && <GoogleSignIn />}
       <AuthForm operation="signup" label="Create account">
         <AccountField label="Name" name="name" autoComplete="name" maxLength={100} />
