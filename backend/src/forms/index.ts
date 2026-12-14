@@ -2,9 +2,9 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { getCountries, getCountryCallingCode, parsePhoneNumberFromString } from "libphonenumber-js/min";
 import { z } from "zod";
-import { budgets, formSubjects, goals, templateTitles, timelines, type FormKind } from "./form-options";
-import { saveSubmission } from "./form-storage";
-import { questions, recommendation } from "./product-compass";
+import { budgets, formSubjects, goals, templateTitles, timelines, type FormKind } from "./options";
+import { saveSubmission } from "./storage";
+import { questions, recommendation } from "../product-compass";
 
 const text = (max: number) => z.string().trim().min(1).max(max);
 const email = text(254).pipe(z.email({ pattern: z.regexes.html5Email }));

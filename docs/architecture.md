@@ -19,7 +19,16 @@ Actions exports the staged tree to a disposable Node 20 build with no network or
 ## Repository structure
 
 ```text
-backend/                           Backend APIs and shared domain logic
+backend/                           Backend APIs, domain logic and DB migrations
+├── src/
+│   ├── auth/                      Managed Better Auth session helpers
+│   ├── chat/                      Phil chat provider, storage and quota
+│   ├── db/                        Pooled Postgres connection
+│   ├── forms/                     Form schemas, options and persistence
+│   ├── product-compass/           Template recommendation quiz logic
+│   └── routes.ts                  Auth route handlers
+├── migrations/                    SQL migrations
+└── scripts/                       Operational scripts (configure-auth.sh)
 frontend/
 ├── public/                        Fonts, brand assets, route artwork, videos and posters
 └── src/

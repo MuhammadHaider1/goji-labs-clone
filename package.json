@@ -8,6 +8,6 @@
     "build": "npm run build --workspace frontend",
     "start": "npm run start --workspace frontend --",
     "lint": "eslint .",
-    "typecheck": "npm run typecheck --workspace frontend"
+    "typecheck": "npm run typecheck --workspaces --if-present"
   }
 }

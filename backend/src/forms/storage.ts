@@ -1,6 +1,6 @@
 import "server-only";
-import type { FormKind } from "./form-options";
-import { database } from "./db";
+import type { FormKind } from "./options";
+import { database } from "../db";
 
 type Submission = { id: string; kind: FormKind; fields: Record<string, string | undefined>; sourcePath: string | null };
 

@@ -49,7 +49,7 @@ Messages are not emailed during normal chat. The team is emailed only when a vis
 2. Authenticate the Neon CLI as the project owner. Configure signup verification, OTP delivery, session revocation after reset, the app name and the trusted origin for **that branch**:
 
    ```sh
-   bash backend/configure-auth.sh PROJECT_ID BRANCH_ID http://localhost:3000
+   bash backend/scripts/configure-auth.sh PROJECT_ID BRANCH_ID http://localhost:3000
    ```
 
 3. In `frontend/.env.local` (see [`frontend/.env.example`](frontend/.env.example)), set `NEON_AUTH_BASE_URL` to that branch's **Auth URL** (not the SQL connection string), generate `NEON_AUTH_COOKIE_SECRET` with `openssl rand -hex 32`, and set `AUTH_APP_ORIGIN` to the exact application origin. Restart the app. All three settings are server-only.
@@ -72,14 +72,14 @@ Set the three variables in Vercel **before building** and redeploy after changin
 | Command | Purpose |
 | --- | --- |
 | `npm run lint` | Check the source with ESLint. |
-| `npm run typecheck` | Generate Next.js route types and check TypeScript. |
+| `npm run typecheck` | Generate Next.js route types and type-check both the frontend and backend workspaces. |
 | `npm run build` | Create a production build. |
 | `npm start` | Serve the production build locally after running `npm run build`. |
 
 ## Where to make changes
 
 - **Pages and articles:** [`frontend/src/app/`](frontend/src/app/) groups routes by section. `(home)/page.tsx` serves `/`; its homepage-only sections and styles live in `(home)/_components/`.
-- **Backend:** [`backend/`](backend/) owns account operations and public form submissions. Next.js route handlers expose them at `/api/auth/*` and `/api/forms/*` on the same origin.
+- **Backend:** [`backend/`](backend/) owns account operations and public form submissions. Source is grouped by domain under [`backend/src/`](backend/src/) (`auth/`, `chat/`, `db/`, `forms/`, `product-compass/`); SQL lives in [`backend/migrations/`](backend/migrations/) and operational scripts in [`backend/scripts/`](backend/scripts/). Next.js route handlers expose them at `/api/auth/*`, `/api/chat/*` and `/api/forms/*` on the same origin, importing via `@goji/backend/*`.
 - **Shared UI:** [`frontend/src/components/`](frontend/src/components/) contains site layout, overlays, reusable sections, UI primitives, forms and blog cards. Keep CSS Modules beside the component that owns them. Shared React hooks live in [`frontend/src/hooks/`](frontend/src/hooks/).
 - **Content:** Edit [`homeContent.ts`](frontend/src/data/homeContent.ts) for homepage copy and logos, [`gojiData.ts`](frontend/src/data/gojiData.ts) for navigation and footer links, and [`frontend/src/data/blog/`](frontend/src/data/blog/) for Blog and Press. The [case-study catalog](frontend/src/data/work/caseStudyArchive.json) supplies project names, descriptions and metrics; [`featuredStudies.ts`](frontend/src/data/work/featuredStudies.ts) selects the homepage lineup and artwork.
 - **Design and media:** [`frontend/src/styles/tokens.css`](frontend/src/styles/tokens.css) defines shared colors, type, and spacing. [`frontend/public/`](frontend/public/) holds fonts, images, videos, and Rive animations.
