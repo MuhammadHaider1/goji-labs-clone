@@ -19,7 +19,16 @@ Actions exports the staged tree to a disposable Node 20 build with no network or
 ## Repository structure
 
 ```text
-backend/                           Backend APIs and shared domain logic
+backend/                           Backend APIs, domain logic and DB migrations
+├── src/
+│   ├── auth/                      Managed Better Auth session helpers
+│   ├── chat/                      Phil chat provider, storage and quota
+│   ├── db/                        Pooled Postgres connection
+│   ├── forms/                     Form schemas, options and persistence
+│   ├── product-compass/           Template recommendation quiz logic
+│   └── routes.ts                  Auth route handlers
+├── migrations/                    SQL migrations
+└── scripts/                       Operational scripts (configure-auth.sh)
 frontend/
 ├── public/                        Fonts, brand assets, route artwork, videos and posters
 └── src/
@@ -82,17 +91,17 @@ The supplied header measurement is **61px, white, Switzer**. The three-bar SVG i
 
 | Role | Tokens in `src/styles/tokens.css` | Reference values |
 | --- | --- | --- |
-| Solid header | `--nav-height`, `--nav-bg`, `--nav-text`, `--nav-border` | 60px row + 1px `#EDECEC` bottom rule; white surface, black text |
+| Solid header | `--nav-height`, `--nav-bg`, `--nav-text`, `--nav-border` | 60px row + 1px `#FFFFFF40` bottom rule; `#1E40AF` blue surface, white text |
 | Alignment | `--nav-wide-width`, `--nav-gutter`, `--nav-mobile-gutter`, `--nav-logo-width` | Up to 1920px between the gutters; 40px desktop / 16px mobile gutters; 140px lockup |
 | Type | `--nav-font`, `--nav-label-font`, `--nav-label-size`, `--nav-submenu-size` | Switzer base; 16px/500 Clash Display labels and CTA; 14px/500 Switzer desktop submenu links |
 | Top links | `--nav-link-padding`, `--nav-label-leading` | 19px vertical, 16px horizontal, 22px line box; adjacent items have no extra gap |
-| Desktop CTA | `--nav-text`, `--nav-bg`, `--nav-accent`, `--nav-radius`, `--nav-cta-padding` | White on black; `#DA3750` berry hover; square corners; 6px × 12px padding. The 20px diagonal arrow sits in a 24px box, 16px after the label. |
+| Desktop CTA | `--nav-text`, `--nav-bg`, `--nav-accent`, `--nav-radius`, `--nav-cta-padding` | Outlined: transparent background, 1px `currentColor` border, `--nav-text` label; `#DA3750` berry fill with white label on hover/active; square corners; 9px × 16px padding. The 20px diagonal arrow sits in a 24px box, 8px after the label, and slides 2px up-right on hover. |
 | Dropdown tiles | `--nav-menu-width`, `--nav-tile-gap`, `--nav-tile-border`, `--nav-arrow-border`, `--nav-shadow` | 1280px grid, 16px tile padding, 40px text/icon gap; `#E3E1E1` tiles with 32px `#C7C4C4` arrow boxes. Hover inverts the tile to white on black. |
 | Mobile controls | `--nav-toggle-padding`, `--nav-icon-size`, `--nav-muted`, `--nav-drawer-header-height` | 24px menu glyph with 5px × 10px padding and a 1px rule; `#696767` child links; 80px masthead in the open menu |
 
 The Navbar shows **Log in** or **My account** using a private session-status request, leaving public marketing pages statically renderable. At **783px** and wider, hovering Services, Verticals, or Company opens a full-width panel below the header. The panel has 32px vertical padding and four tile columns; from 783–1280px it uses two columns and 12px side insets. Work is a direct link.
 
-Below 783px the closed bar has 16px block padding around the logo and hamburger. The hamburger opens a full-screen native `dialog` with the same logo, a close button, the four menu entries, and the account CTA as the final row. Only one group expands at a time. The link list scrolls independently; the modal traps focus and locks page scrolling.
+Below 783px the closed bar has 16px block padding around the logo and hamburger. The hamburger opens a full-screen native `dialog` with the same logo, a close button, the four menu entries, and the account CTA as the final row, using the same outlined style and berry hover as the desktop CTA. Only one group expands at a time. The link list scrolls independently; the modal traps focus and locks page scrolling.
 
 Group labels retain their own URLs. Activation opens a collapsed group, and activating an open label follows its link. Space toggles the focused group; Tab reaches its children. On desktop, Escape, outside clicks, and leaving the group dismiss the panel (pointer exit preserves keyboard focus inside). Escape restores focus to the owning link when focus was in the navigation. Closing the mobile dialog resets its groups and restores focus to the opener. Both views expose `aria-controls` and `aria-expanded`, reset on route or breakpoint changes, and respect reduced motion.
 

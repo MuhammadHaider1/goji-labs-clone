@@ -2,14 +2,17 @@
   "name": "@goji/backend",
   "version": "0.1.0",
   "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
   "exports": {
-    "./auth": "./auth.ts",
-    "./chat": "./chat.ts",
-    "./chat-storage": "./chat-storage.ts",
-    "./form-options": "./form-options.ts",
-    "./forms": "./forms.ts",
-    "./product-compass": "./product-compass.ts",
-    "./routes": "./routes.ts"
+    "./auth": "./src/auth/index.ts",
+    "./chat": "./src/chat/index.ts",
+    "./chat-storage": "./src/chat/storage.ts",
+    "./form-options": "./src/forms/options.ts",
+    "./forms": "./src/forms/index.ts",
+    "./product-compass": "./src/product-compass/index.ts",
+    "./routes": "./src/routes.ts"
   },
   "dependencies": {
     "@neon/auth": "0.8.2",

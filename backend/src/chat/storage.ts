@@ -1,6 +1,6 @@
 import "server-only";
 import { createHash } from "node:crypto";
-import { database, databaseConfigured } from "./db";
+import { database, databaseConfigured } from "../db";
 
 export type QuotaKind = "ai" | "handoff";
 

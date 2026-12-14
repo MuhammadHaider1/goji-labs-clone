@@ -3,7 +3,7 @@
 set -euo pipefail
 
 if [[ $# != 3 ]]; then
-  echo 'Usage: bash backend/configure-auth.sh PROJECT_ID BRANCH_ID APP_ORIGIN' >&2
+  echo 'Usage: bash backend/scripts/configure-auth.sh PROJECT_ID BRANCH_ID APP_ORIGIN' >&2
   exit 2
 fi
 project=$1

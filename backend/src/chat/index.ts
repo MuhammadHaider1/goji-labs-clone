@@ -1,8 +1,8 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { checkQuota } from "./chat-storage";
-import { saveSubmission } from "./form-storage";
-import { sendTeamNotification } from "./forms";
+import { checkQuota } from "./storage";
+import { saveSubmission } from "../forms/storage";
+import { sendTeamNotification } from "../forms";
 
 export type HandoffResult =
   | { status: "sent" }
