@@ -1,4 +1,4 @@
-.talk, .footer { background: #000; color: var(--paper); padding: var(--section-space) var(--home-gutter); }
+.talk, .footer { position: relative; z-index: 1; background: #000; color: var(--paper); padding: var(--section-space) var(--home-gutter); }
 .talk { padding-bottom: 0; text-align: center; }
 .rule { height: 1px; background: var(--hairline); }
 .invitation { position: relative; max-width: 1200px; margin: 16px auto 0; padding-block: var(--section-space); }
