@@ -27,7 +27,8 @@
 .social, .hi, .contact { display: flex; align-items: center; }
 .social, .hi { gap: 16px; color: var(--silver); }
 .hi { margin-right: 40px; }
-.social a:hover, .contact a:hover, .legal a:hover { color: var(--nav-accent); }
+.social a:hover { color: var(--nav-accent); }
+.contact a:hover, .legal a:hover { text-decoration: none; }
 .social svg { flex: none; }
 .social a:hover svg, .hi:hover svg { animation: spin .6s var(--ease-out); }
 @keyframes spin { to { transform: rotate(360deg); } }
