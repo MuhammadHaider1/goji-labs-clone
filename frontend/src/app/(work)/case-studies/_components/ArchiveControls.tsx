@@ -122,9 +122,11 @@ export default function ArchiveControls({ toolbar, filters, counts, total, searc
               <span>{options[facet][filters[facet]] ?? titles[facet]}</span>
               <svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="m1 1.5 5 5 5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </button>
-            <div id={`work-${facet}`} className={styles.panelSlot} hidden={open !== facet}>
-              <div className={styles.options} role="group" aria-label={titles[facet]}>
-                <Choices facet={facet} filters={filters} counts={counts} onChoose={(key, value) => { onChoose(key, value); closePicker(); }} />
+            <div id={`work-${facet}`} className={styles.panelSlot} data-open={open === facet || undefined}>
+              <div className={styles.panelInner}>
+                <div className={styles.options} role="group" aria-label={titles[facet]}>
+                  <Choices facet={facet} filters={filters} counts={counts} onChoose={(key, value) => { onChoose(key, value); closePicker(); }} />
+                </div>
               </div>
             </div>
           </div>

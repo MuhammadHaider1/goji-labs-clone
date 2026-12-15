@@ -8,6 +8,7 @@ import styles from "./CaseStudyArchive.module.css";
 
 export type ArchiveView = "grid" | "list";
 const pageSize = 30;
+const minLoading = 700;
 const initialLimits = { grid: pageSize, list: pageSize };
 
 export default function CaseStudyArchive({ initialFilters, initialMatches }: { initialFilters: ArchiveFilters; initialMatches: string[] }) {
@@ -16,21 +17,32 @@ export default function CaseStudyArchive({ initialFilters, initialMatches }: { i
   const [view, setView] = useState<ArchiveView>("grid");
   const [limits, setLimits] = useState(initialLimits);
   const [textMatches, setTextMatches] = useState({ query: initialFilters.search, paths: initialMatches });
+  const [settled, setSettled] = useState({ filters: initialFilters, paths: initialMatches });
   const toolbar = useRef<HTMLDivElement>(null);
   const more = useRef<HTMLButtonElement>(null);
   const timer = useRef<number | undefined>(undefined);
   const searching = Boolean(filters.search && textMatches.query !== filters.search);
-  const { results, counts } = useMemo(() => filterArchive(filters, searching ? [] : textMatches.paths), [filters, searching, textMatches]);
+  if (!searching && (settled.filters !== filters || settled.paths !== textMatches.paths)) {
+    setSettled({ filters, paths: textMatches.paths });
+  }
+  // While a search is pending, keep showing the last settled results (dimmed) instead of swapping in an empty grid.
+  const shownFilters = searching ? settled.filters : filters;
+  const shownPaths = searching ? settled.paths : textMatches.paths;
+  const { results, counts } = useMemo(() => filterArchive(shownFilters, shownPaths), [shownFilters, shownPaths]);
   const limit = limits[view];
 
   useEffect(() => {
     if (!searching) return;
     let current = true;
+    let hold: number | undefined;
     const query = filters.search;
+    const started = Date.now();
     void searchStudyText(query).catch(() => []).then((paths) => {
-      if (current) setTextMatches({ query, paths });
+      if (!current) return;
+      // The index loads locally and can resolve instantly, so keep the loading state up long enough to be seen.
+      hold = window.setTimeout(() => { if (current) setTextMatches({ query, paths }); }, Math.max(0, minLoading - (Date.now() - started)));
     });
-    return () => { current = false; };
+    return () => { current = false; window.clearTimeout(hold); };
   }, [filters.search, searching]);
 
   useEffect(() => {
@@ -109,11 +121,16 @@ export default function CaseStudyArchive({ initialFilters, initialMatches }: { i
         onChoose={(facet, value) => apply({ ...filters, [facet]: value, search: search.trim() })}
         onView={(next) => { if (next !== view) { setView(next); showStart(); } }} onReset={reset} />
       <p className="sr-only" role="status">{searching ? "Searching…" : `${results.length} ${results.length === 1 ? "case study" : "case studies"}`}</p>
-      {searching ? <p className={styles.more}>Searching…</p> : results.length ? (
-        <ArchiveResults key={JSON.stringify([view, filters])} view={view} studies={results.slice(0, limit)} />
-      ) : (
-        <p className={styles.empty}>Oops, no case studies match your criteria. <button type="button" onClick={reset}>Reset filters?</button></p>
-      )}
+      <div className={styles.stage}>
+        {results.length || searching ? (
+          <div className={styles.results} data-loading={searching ? "" : undefined} aria-busy={searching}>
+            {results.length > 0 && <ArchiveResults key={JSON.stringify([view, shownFilters])} view={view} studies={results.slice(0, limit)} />}
+          </div>
+        ) : (
+          <p className={styles.empty}>Oops, no case studies match your criteria. <button type="button" onClick={reset}>Reset filters?</button></p>
+        )}
+        {searching && <p className={styles.loading} aria-hidden="true"><span>Loading...</span></p>}
+      </div>
       {!searching && limit < results.length && (
         <button className={styles.more} type="button" ref={more} aria-label="Load more case studies"
           onClick={() => setLimits((prev) => ({ ...prev, [view]: prev[view] + pageSize }))}>Loading more</button>
