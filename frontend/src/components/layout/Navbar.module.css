@@ -79,11 +79,11 @@
 }
 
 .topControl {
+  height: calc(var(--nav-height) - var(--border-width));
   padding: var(--nav-link-padding);
   line-height: var(--nav-label-leading);
 }
 
-.topControl:is(:hover, [data-active]),
 .mobileControl:is(:hover, [data-active], [aria-expanded="true"]) {
   color: var(--nav-accent);
 }
@@ -129,10 +129,19 @@
 .dropdown {
   position: absolute;
   inset: 100% 0 auto;
-  padding-block: var(--space-8);
+  padding-block: 32px;
   border-block-start: var(--nav-border);
   background: var(--nav-bg);
   box-shadow: var(--nav-shadow);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 100ms linear, visibility 0s linear 100ms;
+}
+
+.dropdown[data-open] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 100ms linear;
 }
 
 .dropdown > ul {
@@ -145,7 +154,14 @@
 .dropdown li {
   border: var(--nav-tile-border);
   border-inline-start-width: 0;
-  animation: submenu-in var(--nav-transition);
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity var(--nav-transition), transform var(--nav-transition);
+}
+
+.dropdown[data-open] li {
+  opacity: 1;
+  transform: none;
 }
 
 .dropdown li:nth-child(4n + 1) {
@@ -158,7 +174,7 @@
   justify-content: space-between;
   gap: var(--nav-tile-gap);
   height: 100%;
-  padding: var(--space-4);
+  padding: 16px;
   font-size: var(--nav-submenu-size);
   font-weight: var(--nav-label-weight);
   line-height: var(--nav-submenu-leading);
@@ -333,11 +349,6 @@
   .mobileNav {
     display: block;
   }
-}
-
-@keyframes submenu-in {
-  from { opacity: 0; transform: translateY(calc(-1 * var(--space-2))); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {

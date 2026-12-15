@@ -118,7 +118,8 @@ function NavigationItems({ view, pathname, openGroup, setOpenGroup, onNavigate }
         >
           {mobile && expanded && <Arrow />}
         </RouteLink>
-        <div id={panelId} className={mobile ? styles.mobileLinks : styles.dropdown} hidden={!expanded}>
+        <div id={panelId} className={mobile ? styles.mobileLinks : styles.dropdown}
+          hidden={mobile ? !expanded : undefined} data-open={!mobile && expanded ? "" : undefined}>
           <ul aria-label={item.label}>
             {item.links.map((link) => (
               <li key={link.href}>
