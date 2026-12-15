@@ -84,7 +84,7 @@ export default function CompanyValues() {
                 </h3>
               </summary>
               <p>{example}</p>
-              <Image src={image} width={width} height={height} alt="" sizes="(max-width: 781px) calc(100vw - 40px), min(22vw, 407px)" />
+              <Image src={image} width={width} height={height} alt="" unoptimized sizes="(max-width: 781px) calc(100vw - 40px), min(22vw, 407px)" />
             </details>
           </li>
         ))}
