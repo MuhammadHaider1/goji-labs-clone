@@ -97,8 +97,10 @@ export async function POST(request: Request, context: Context) {
         }
         if (await currentAccount()) return navigate("/account");
         if (error) return message("An account with that email already exists. Log in instead.", 400);
-        const sent = await sendVerificationCode(auth, email);
-        return navigate(`/verify-email?email=${encodeURIComponent(email)}${sent ? "" : "&sent=0"}`);
+        // Neon Auth sends the email-verification OTP as part of sign-up when the
+        // branch requires verification with the OTP method. Requesting another
+        // code here would deliver two emails for the first sign-up.
+        return navigate(`/verify-email?email=${encodeURIComponent(email)}`);
       }
       case "login": {
         const { data, error } = await auth.signIn.email({ email: input.email, password: input.password });
